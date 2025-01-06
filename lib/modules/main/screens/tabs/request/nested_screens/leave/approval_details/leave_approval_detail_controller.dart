@@ -1,0 +1,203 @@
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
+import 'package:get/get.dart';
+import 'package:simfonia_hcis/common/constants/loading_keys.dart';
+
+import 'package:simfonia_hcis/common/constants/routes_keys.dart';
+import 'package:simfonia_hcis/common/controllers/dialog_message_controller.dart';
+import 'package:simfonia_hcis/common/controllers/loading_controller.dart';
+import 'package:simfonia_hcis/common/queries/masters/m_employee_query.dart';
+import 'package:simfonia_hcis/common/queries/transactions/requests/r_leave_query.dart';
+import 'package:simfonia_hcis/common/utils/form_helpers.dart';
+import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
+import 'package:simfonia_hcis/common/utils/keyboard_helpers.dart';
+import 'package:simfonia_hcis/common/utils/location_helpers.dart';
+import 'package:simfonia_hcis/common/utils/log.dart';
+import 'package:simfonia_hcis/common/widgets/forms/combobox/models/combobox_model.dart';
+import 'package:simfonia_hcis/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/approval_details/widgets/leave_approval_form_bottom_sheet.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/data/leave_data_controller.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
+import 'package:simfonia_hcis/common/models/dialog_message_model.dart';
+
+enum LeaveApprovalStatus { approved, rejected }
+
+class LeaveApprovalDetailController extends GetxController {
+  final loading = true.obs;
+  final isConfirmed = false.obs;
+
+  final dataC = Get.find<LeaveDataController>();
+
+  final formHelpers = FormHelpers(formData: {
+    LeaveVars.description: TextEditingController().obs,
+    LeaveVars.employeeId: <ComboBoxModel>[].obs,
+    LeaveVars.leaveApprovalId: TextEditingController().obs,
+    LeaveVars.comment: TextEditingController().obs,
+  });
+
+  final gql = GraphQLHelper();
+
+  // Location helper instance
+  final loc = LocationHelpers();
+
+  // Dialog message controller instance
+  final dialogC = Get.find<DialogMessageConttroler>();
+
+  final loadingC = Get.find<LoadingController>();
+
+  final details = <String, dynamic>{}.obs;
+  final LeaveDetails = <String, dynamic>{}.obs;
+  final approvalDetails = [].obs;
+  final employeeDetails = <String, dynamic>{}.obs;
+
+  final canCheckInCheckOut = false.obs;
+
+  // Timer for interval date & time
+  Timer? dateInterval;
+
+  @override
+  void onInit() {
+    super.onInit();
+
+    getDetails();
+    runInterval();
+  }
+
+  @override
+  onClose() {
+    if (dateInterval != null) dateInterval!.cancel();
+    // Logger().info('onClose');
+    // formHelpers.dispose();
+    super.onClose();
+  }
+
+  void runInterval() {
+    dateInterval = Timer.periodic(const Duration(seconds: 12), (_) {
+      getDetails(withLoading: false);
+    });
+  }
+
+  Future<void> getDetails({bool withLoading = true}) async {
+    final String? id = Get.parameters['id'];
+
+    if (withLoading) loading.value = true;
+
+    if (id == null) {
+      await Future.delayed(const Duration(milliseconds: 500));
+      Get.offNamed(RouteKeys().errorNotFound);
+      return;
+    }
+
+    final fetch = await gql.run(RLeaveQuery.approvalOne, variables: {'id': id});
+
+    if (fetch is! Map || fetch == null || fetch.keys.isEmpty) return;
+
+    if (fetch['__typename'] != 'LeaveApproval') {
+      Get.offNamed(RouteKeys().errorNotFound);
+      return;
+    }
+
+    Logger().info(fetch);
+
+    approvalDetails.value = [];
+    details.value = fetch;
+    LeaveDetails.value = fetch['leaveRequest'] ?? {};
+    employeeDetails.value = (fetch['leaveRequest'] ?? {})['employee'] ?? {};
+
+    if (fetch['status'] is String) {
+      isConfirmed.value = fetch['status'] !=
+          DataListWithDateAndCategoryFilterVars.getStatusQuery(
+              DataListWithDateAndCategoryFilterVars.statusRowPending);
+    }
+
+    if (withLoading) loading.value = false;
+  }
+
+  void onOpenForm(LeaveApprovalStatus status) async {
+    formHelpers.formData[LeaveVars.comment].value.text = '';
+
+    Get.bottomSheet(
+      LeaveApprovalDetailFormBottomSheet(status: status),
+      isScrollControlled: true,
+    );
+  }
+
+  void onSubmit(LeaveApprovalStatus status) async {
+    if (!formHelpers.isValidateValid()) {
+      Logger().error({
+        formHelpers.validateC.getValidate(formHelpers.getParentValidateKey()),
+        'pk'
+      });
+      return;
+    }
+    closeKeyboard();
+
+    if (dateInterval != null) dateInterval!.cancel();
+
+    final String id = Get.parameters['id'] ?? '';
+
+    final String setStatus = status == LeaveApprovalStatus.approved
+        ? DataListWithDateAndCategoryFilterVars.statusRowApprove
+        : DataListWithDateAndCategoryFilterVars.statusRowReject;
+
+    final employeIds = formHelpers.getValues()[LeaveVars.employeeId];
+
+    final vars = {
+      "input": {
+        "leaveApprovalId": int.parse(id),
+        "status":
+            DataListWithDateAndCategoryFilterVars.getStatusQuery(setStatus),
+        "comment": formHelpers.formData[LeaveVars.comment].value.text ?? '-',
+        "responsibleEmployeeId": employeIds != null && employeIds.isNotEmpty
+            ? int.parse(employeIds.toString())
+            : null,
+      }
+    };
+
+    Get.back();
+    await Future.delayed(const Duration(milliseconds: 250));
+
+    // // fetch create switch shift
+    final fetch = await gql.run(
+      RLeaveQuery.approve,
+      isMutate: true,
+      variables: vars,
+      loadingKey: LoadingKeys.global,
+    );
+
+    if (fetch is! Map || fetch == null || fetch.keys.isEmpty) return;
+
+    await Future.delayed(const Duration(milliseconds: 250));
+
+    dataC.listCategory.value = setStatus;
+
+    Get.back();
+
+    await Future.delayed(const Duration(milliseconds: 150));
+
+    dialogC.add(const DialogMessageModel(
+      title: 'Berhasil Konfirmasi Cuti',
+      message: 'Pengajuan Cuti karyawan berhasil dikonfirmasi.',
+      typeMsg: DialogMessageType.success,
+    ));
+  }
+
+  Future<List> fetchEmployees(String q) async {
+    final fetch = await gql.run(
+      MEmployeeQuery.opts,
+      isMutate: false,
+      variables: {
+        'paging': {"limit": 50},
+        'filter': {
+          "pegawaiNama": {"like": "%$q%"},
+          "pegawaiAktif": {"eq": "y"}
+        }
+      },
+    );
+
+    if (fetch is! Map || fetch == null || fetch.keys.isEmpty) return [];
+
+    return (fetch['nodes'] ?? []).toList();
+  }
+}

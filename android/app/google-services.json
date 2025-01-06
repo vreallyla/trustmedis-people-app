@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "129143002313",
+    "project_id": "hris-fcm",
+    "storage_bucket": "hris-fcm.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:129143002313:android:655f5199ad3efbb54be918",
+        "android_client_info": {
+          "package_name": "com.nmu.simfonia_hcis"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClFxEeTp5izxHE5W6GY156rcgDDamnYys"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

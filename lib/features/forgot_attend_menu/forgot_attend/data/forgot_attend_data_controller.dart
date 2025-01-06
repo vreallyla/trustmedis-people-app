@@ -1,0 +1,176 @@
+import 'package:get/get.dart';
+import 'package:simfonia_hcis/common/constants/assets.dart';
+import 'package:simfonia_hcis/common/constants/routes_keys.dart';
+import 'package:simfonia_hcis/common/controllers/auth_global_controller.dart';
+import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
+import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
+
+import 'package:simfonia_hcis/common/widgets/cards/models/card_trans_filter_model.dart';
+import 'package:simfonia_hcis/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_model.dart';
+import 'package:simfonia_hcis/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
+import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_attend/forgot_attend_vars.dart';
+
+class ForgotAttendDataController extends GetxController {
+  final Rx<String?> listCategory =
+      DataListWithDateAndCategoryFilterVars.statusRowAll.obs;
+  final Rx<DateTime> groupMonthYear = DateTime.now().obs;
+
+  final tabActive = ForgotAttendTabEnum.requester.toString().obs;
+
+  final authC = Get.find<AuthCredentialController>();
+
+  final gql = GraphQLHelper();
+
+  late Worker _everTabActive;
+
+  @override
+  void onInit() {
+    // TODO: implement onInit
+    super.onInit();
+
+    _everTabActive = ever(tabActive, (callback) {
+      if (listCategory.value !=
+          DataListWithDateAndCategoryFilterVars.statusRowAll) {
+        listCategory.value = DataListWithDateAndCategoryFilterVars.statusRowAll;
+      }
+    });
+  }
+
+  @override
+  void onClose() {
+    _everTabActive.dispose();
+    super.onClose();
+  }
+
+  void onUpdateListFilter(CardTransFilterValue resp) {
+    listCategory.value = resp.category;
+    groupMonthYear.value = resp.monthYear!;
+  }
+
+  Map<String, dynamic> onRequestFilter(
+      DataListWithDateAndCategoryFilterModel data) {
+    Map vars = {
+      "isActive": {"is": true}
+    };
+
+    String? status =
+        DataListWithDateAndCategoryFilterVars.getStatusQuery(data.category);
+
+    if (status != null) {
+      vars = {
+        'status': {'eq': status}
+      };
+    }
+
+    final [start, end] =
+        getDateBeforeAndAfterMonth(data.monthYear ?? DateTime.now());
+
+    return {
+      'filter': {
+        'and': [
+          {
+            "employeeId": {
+              'eq': authC.vars.value.employeeId,
+            }
+          },
+          ...(vars.keys.isNotEmpty ? [vars] : []),
+          {
+            'entryDate': {
+              'lt': end,
+            },
+          },
+          {
+            'entryDate': {
+              'gt': start,
+            },
+          },
+        ]
+      },
+    };
+  }
+
+  DataListWithDateAndCategoryFilterRowModel onRequestRow(
+      i, Map<String, dynamic> dt) {
+    String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
+      dt['status'],
+    );
+
+    return DataListWithDateAndCategoryFilterRowModel(
+      title: dt['type'] is String ? dt['type'] : "Pengajuan tidak diketahui",
+      subtitle1: getCurrentDate(
+          date: dt['entryDate'] is String
+              ? DateTime.parse(dt['entryDate'])
+              : null),
+      iconifyLeft: Assets.infoNoDataForgotAttend,
+      statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
+      statusValue: status,
+      onTap: () => Get.toNamed("${RouteKeys().forgotAttend}/${dt['id']}"),
+    );
+  }
+
+  Map<String, dynamic> onApprovalFilter(
+      DataListWithDateAndCategoryFilterModel data) {
+    Map vars = {
+      "isActive": {"is": true}
+    };
+
+    String? status =
+        DataListWithDateAndCategoryFilterVars.getStatusQuery(data.category);
+
+    if (status != null) {
+      vars = {
+        'status': {'eq': status}
+      };
+    }
+
+    final [start, end] =
+        getDateBeforeAndAfterMonth(data.monthYear ?? DateTime.now());
+
+    return {
+      'filter': {
+        'and': [
+          {
+            "employeeId": {
+              'eq': authC.vars.value.employeeId,
+            }
+          },
+          ...(vars.keys.isNotEmpty ? [vars] : []),
+          {
+            'createdAt': {
+              'lt': end,
+            },
+          },
+          {
+            'createdAt': {
+              'gt': start,
+            },
+          },
+        ]
+      },
+    };
+  }
+
+  DataListWithDateAndCategoryFilterRowModel onApprovalRow(
+      i, Map<String, dynamic> dt) {
+    String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
+      dt['status'],
+    );
+
+    final request = dt['forgotAttendanceRequest'] ?? {};
+    final employee = request['employee'] ?? {};
+
+    return DataListWithDateAndCategoryFilterRowModel(
+      title: employee['pegawaiNama'] ?? 'Tidak diketahui',
+      subtitle1: dt['createdAt'] != null
+          ? getCurrentDate(date: DateTime.parse(dt['createdAt']))
+          : '',
+      subtitle2: request['type'] ?? "Pengajuan tidak diketahui",
+      iconifyLeft: Assets.infoNoDataForgotAttend,
+      subtitle2Iconify: 'tabler:edit',
+      statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
+      statusValue: status,
+      onTap: () =>
+          Get.toNamed("${RouteKeys().forgotAttend}/${dt['id']}/approval"),
+    );
+  }
+}

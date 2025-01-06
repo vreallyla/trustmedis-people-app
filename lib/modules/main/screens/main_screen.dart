@@ -1,0 +1,51 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:simfonia_hcis/common/controllers/storage_controller.dart';
+import 'package:simfonia_hcis/common/utils/log.dart';
+import 'package:simfonia_hcis/modules/main/main_controller.dart';
+import 'package:simfonia_hcis/modules/main/main_vars.dart';
+import 'package:simfonia_hcis/modules/main/widgets/main_menu_bar.dart';
+
+class MainScreen extends StatefulWidget {
+  const MainScreen({super.key});
+
+  @override
+  State<MainScreen> createState() => MainScreenState();
+}
+
+class MainScreenState extends State<MainScreen> {
+  final controller = Get.find<MainController>();
+  final storage = StorageController();
+
+  static const TextStyle optionStyle =
+      TextStyle(fontSize: 30, fontWeight: FontWeight.bold);
+
+  @override
+  void initState() {
+    Logger().error(storage.getFcmCredentials(), title: 'fcm key');
+    super.initState();
+    changeTab();
+  }
+
+  changeTab() async {
+    // if (controller.menuKey.value != null) return;
+
+    final tab = Get.parameters['tab'];
+
+    String key = MainVars.tHome;
+
+    if (tab is String) {
+      key = tab;
+    }
+
+    controller.updateMenuKey(key);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Obx(() => controller.widgetContent()),
+      bottomNavigationBar: const MainMenuBar(),
+    );
+  }
+}

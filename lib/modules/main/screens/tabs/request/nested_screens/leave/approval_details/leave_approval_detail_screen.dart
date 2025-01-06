@@ -1,0 +1,101 @@
+import 'package:flutter/widgets.dart';
+import 'package:get/get.dart';
+import 'package:simfonia_hcis/common/widgets/buttons/button_back_or_submit_form.dart';
+import 'package:simfonia_hcis/common/widgets/cards/card_row_details.dart';
+import 'package:simfonia_hcis/common/widgets/cards/card_with_head.dart';
+import 'package:simfonia_hcis/common/widgets/forms/combobox/input_combobox.dart';
+import 'package:simfonia_hcis/common/widgets/forms/combobox/models/combobox_model.dart';
+import 'package:simfonia_hcis/common/widgets/forms/files/input_files_model.dart';
+import 'package:simfonia_hcis/common/widgets/layouts/scafold_transaction.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/approval_details/leave_approval_detail_controller.dart';
+
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/widgets/leave_details.dart';
+
+class LeaveApprovalDetailScreen extends StatelessWidget {
+  const LeaveApprovalDetailScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Get.put(LeaveApprovalDetailController());
+
+    return ScaffoldTransaction(
+      onRefresh: () async => await c.getDetails(),
+      title: "Detil ${LeaveVars.title}",
+      foot: Obx(
+        () => c.loading.value || c.isConfirmed.value
+            ? const SizedBox()
+            : ButtonBackOrSubmitForm(
+                onSubmit: () => c.onOpenForm(LeaveApprovalStatus.approved),
+                onBack: () => c.onOpenForm(LeaveApprovalStatus.rejected),
+                textSubmit: 'Disetujui',
+                textBack: 'Ditolak',
+              ),
+      ),
+      child: Obx(
+        () {
+          return LeaveDetails(
+            isLoading: c.loading.value,
+            employeeCode: c.employeeDetails[LeaveVars.employeeCode],
+            employeeName: c.employeeDetails[LeaveVars.employeeName],
+            divisionName: (c.employeeDetails['divisi'] ?? {})['name'],
+            subDivisionName: (c.employeeDetails['subDivisi'] ?? {})['name'],
+            leaveId: (c.LeaveDetails['leave'] ?? {})['name'],
+            dates: (c.LeaveDetails['details'] ?? [])
+                .map<String>((e) => e['date'].toString())
+                .toList(),
+            countDate: c.LeaveDetails['actualTotalDays'].toString(),
+            description: c.LeaveDetails[LeaveVars.description],
+            comment: c.details[LeaveVars.comment],
+            status: c.details[LeaveVars.status],
+            fileImage: c.LeaveDetails['file'] == null
+                ? null
+                : InputFilesModel(
+                    label:
+                        "${c.LeaveDetails['file']['originalName']}.${c.LeaveDetails['file']['extension']}",
+                    url: c.LeaveDetails['file']['pathUrl'],
+                    value: c.LeaveDetails['file']['id']),
+            cardOthers: [
+              CardWithHead(
+                titleBgGradients: headVariantGreen,
+                title: 'Pilih Pegawai Pengganti',
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // START: OVERTIME TYPE INPUT COMBOBOX
+                    if (!c.isConfirmed.value)
+                      InputComboBox(
+                        label: LeaveLabel.employeeId,
+                        isSmall: true,
+                        name: LeaveVars.employeeId,
+                        placeholder: 'Pilih Pegawai',
+                        formHelpers: c.formHelpers,
+                        values: c.formHelpers
+                            .getComboBoxValues(LeaveVars.employeeId),
+                        onFilter: (q, __) async {
+                          return ComboBoxModel.parseFromMap(
+                              valueKey: 'id',
+                              labelKey: 'pegawaiNama',
+                              data: await c.fetchEmployees(q));
+                        },
+                      )
+                    else
+                      CardRowDetail(
+                        withDivider: false,
+                        label: LeaveLabel.employeeId,
+                        value: (c.LeaveDetails['responsibleEmployee'] ??
+                                {})['pegawaiNama'] ??
+                            '-',
+                      ),
+
+                    // END: OVERTIME TYPE INPUT COMBOBOX
+                  ],
+                ),
+              )
+            ],
+          );
+        },
+      ),
+    );
+  }
+}

@@ -1,0 +1,114 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
+
+import 'package:simfonia_hcis/modules/main/screens/tabs/home/home_controller.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/home/widget/home_head.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/home/widget/home_menu_card.dart';
+import 'package:simfonia_hcis/styles/m_colors.dart';
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final ScrollController _scrollController = ScrollController();
+  final FocusNode focusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    // Scroll to the widget after a short delay to ensure the page is fully loaded
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // Check if the argument 'isFocusCard' is true
+      if (Get.arguments != null && Get.arguments['isFocusAttendCard'] == true) {
+        _scrollToFocusNode();
+      }
+    });
+  }
+
+  void _scrollToFocusNode() {
+    // Find the position of the widget with the focus node
+    final RenderBox renderBox =
+        focusNode.context!.findRenderObject() as RenderBox;
+    final position = renderBox.localToGlobal(Offset.zero);
+
+    // Scroll to the position of the widget
+    _scrollController.animateTo(
+      position.dy,
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.easeInOut,
+    );
+
+    // Request focus for the widget
+    focusNode.requestFocus();
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    focusNode.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Get.put(HomeController());
+
+    return Scaffold(
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(0.0),
+        child: AppBar(
+          systemOverlayStyle: SystemUiOverlayStyle(
+            // Status bar color
+            statusBarColor: MColors.blueIHC.l1,
+            statusBarIconBrightness: Brightness.dark,
+          ),
+        ),
+      ),
+      backgroundColor: MColors.grey.l1,
+      body: RefreshIndicator(
+        onRefresh: () async {
+          await c.reload();
+        },
+        child: ListView.builder(
+          itemCount: 1,
+          // controller: _scrollController,
+          itemBuilder: (__, ___) => Column(
+            children: [
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: spacingList[SpacingLevel.l2]!,
+                ),
+                child: Column(
+                  children: [
+                    // LOGO & NOTIF
+                    HomeHead(focusNode: focusNode),
+
+                    // GAP
+                    const MSpacingGap(
+                      level: SpacingLevel.l2,
+                    ),
+
+                    // MENU
+                    const HomeMenuCard(),
+
+                    // GAP
+                    const MSpacingGap(
+                      level: SpacingLevel.l2,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

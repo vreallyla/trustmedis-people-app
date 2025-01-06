@@ -1,0 +1,130 @@
+import 'package:flutter/material.dart';
+import 'package:simfonia_hcis/common/constants/message.dart';
+import 'package:simfonia_hcis/common/models/toast_message_model.dart';
+import 'package:simfonia_hcis/common/utils/dialog_helpers.dart';
+import 'package:simfonia_hcis/common/utils/toast_helpers.dart';
+import 'package:simfonia_hcis/common/widgets/buttons/button_vars.dart';
+import 'package:simfonia_hcis/common/widgets/spacing/m_spacing.dart';
+import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
+import 'package:simfonia_hcis/common/widgets/typography/models/m_text_model.dart';
+import 'package:simfonia_hcis/styles/m_colors.dart';
+
+enum ButtonLevel { sm, md, lg }
+
+class ButtonPrimary extends StatelessWidget {
+  const ButtonPrimary({
+    Key? key,
+    required this.textButton,
+    this.textLoading = 'Sedang Dikirim...',
+    this.width,
+    this.loadMsg,
+    this.disabledMsg,
+    this.isLoading = false,
+    this.isDisabled = false,
+    this.isDanger = false,
+    this.level = ButtonLevel.lg,
+    this.isSoft = false,
+    this.hiddenWhenKeyboardOpen = false,
+    this.child,
+    required this.onPressed,
+  }) : super(key: key);
+
+  final String textButton;
+  final String textLoading;
+  final bool isLoading;
+  final bool isDisabled;
+  final String? loadMsg;
+  final String? disabledMsg;
+  final bool hiddenWhenKeyboardOpen;
+  final bool isDanger;
+  final ButtonLevel level;
+  final bool isSoft;
+  final double? width;
+  final Widget? child;
+  final void Function()? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color bgBold = isDanger ? MColors.red.l6 : MColors.greenIHC.l6;
+    final Color bgSoft = MColors.greenIHC.l1;
+    final double height = ButtonVars.getHeight(level);
+    final MTextLevel fontSize = ButtonVars.getfontSize(level);
+
+    void beforePressed() {
+      if (!isDisabled && !isLoading && onPressed != null) {
+        onPressed!();
+      } else if (isLoading) {
+        ToastHelpers().run(
+          ToastMessageModel(
+            message: loadMsg ??
+                Message.btnLoading(
+                  textButton.toLowerCase(),
+                ),
+            typeMsg: ToastMessageType.information,
+          ),
+        );
+      } else if (isDisabled) {
+        ToastHelpers().run(
+          ToastMessageModel(
+            message: disabledMsg ??
+                Message.btnDisabled(
+                  textButton.toLowerCase(),
+                ),
+            typeMsg: ToastMessageType.information,
+          ),
+        );
+      } else {
+        DialogHelpers().commingSoon();
+      }
+    }
+
+    // ignore: non_constant_identifier_names
+    Widget Button() =>
+        MediaQuery.of(context).viewInsets.bottom > 0 && hiddenWhenKeyboardOpen
+            ? const SizedBox()
+            : ElevatedButton(
+                style: ButtonStyle(
+                    padding: MaterialStateProperty.all(
+                      const EdgeInsets.symmetric(horizontal: 0),
+                    ),
+                    shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                        RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4.0),
+                    )),
+                    backgroundColor:
+                        MaterialStateColor.resolveWith((states) => (isDisabled
+                                ? MColors.grey.l2
+                                : isSoft
+                                    ? bgSoft
+                                    : bgBold)
+                            .withOpacity(isLoading ? 0.4 : 1))),
+                onPressed: beforePressed,
+                child: MSpacing(
+                  level: SpacingLevel.l2,
+                  symmetric: MSpacingType.horizontal,
+                  child: child ??
+                      MText(
+                        text: isLoading ? (textLoading) : textButton,
+                        level: fontSize,
+                        color: (isDisabled
+                            ? MColors.grey.l5
+                            : isSoft
+                                ? bgBold
+                                : Colors.white),
+                      ),
+                ),
+              );
+
+    return width == null
+        ? SizedBox(
+            height: height,
+            child: Button(),
+          )
+        : SizedBox(
+            height: height,
+            width: width,
+            child: Button(),
+          );
+  }
+}

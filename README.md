@@ -1,93 +1,118 @@
-# trustmedis-people-app
+# HRIS Mobile Application for PT Nusantara Medika Utama (NMU)
 
+## Introduction
 
+This project is a Human Resource Information System (HRIS) mobile application developed for PT Nusantara Medika Utama (NMU). NMU is a healthcare company that provides a wide range of medical services and facilities. The HRIS mobile application is designed to streamline and automate various HR processes, making it easier for employees and HR personnel to manage tasks such as attendance, leave requests, payroll, and employee records. The application aims to enhance efficiency and improve the overall HR management experience for NMU.
 
-## Getting started
+## Features
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+The HRIS mobile application includes the following features:
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.trustmedis.com/trustmedis/trustmedis-people-app.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.trustmedis.com/trustmedis/trustmedis-people-app/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- **Attendance**: Allows employees to clock in and out, track their working hours, and view attendance records.
+- **Overtime**: Enables employees to request and log overtime hours, and allows HR to approve or reject these requests.
+- **Dispensation**: Provides a way for employees to request special permissions or dispensations for various needs.
+- **Leave Requests**: Allows employees to apply for leave, view their leave balance, and track the status of their leave requests.
+- **Shift Swapping**: Facilitates employees to request shift swaps with their colleagues and get approval from HR.
+- **Business Trips**: Enables employees to log and manage their business trips, including travel details and expenses.
+- **Others**: Includes additional HR-related functionalities to support various administrative tasks and improve overall HR management.
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+
+To get started with this HRIS mobile application, follow these steps:
+
+1. **Prerequisites**:
+
+   - Ensure you have Flutter version `3.19.0` installed. You can download it from the [official Flutter website](https://flutter.dev/docs/get-started/install).
+   - Ensure you have Dart version `3.3.0` installed. Dart is included with Flutter, but you can also download it separately from the [official Dart website](https://dart.dev/get-dart).
+
+2. **Clone the Repository**:
+   Clone the project repository to your local machine using the following command:
+
+   ```sh
+   git clone https://gitlab.com/your-username/your-project.git
+   cd your-project
+   ```
+
+3. **Clean Generated Files**: Run the following command to clean any previously generated files:
+
+```sh
+flutter pub run build_runner clean
+```
+
+4. **Generate GraphQL Models**: Run the following command to generate the GraphQL models:
+
+```sh
+dart run build_runner build
+```
+
+5. **Run the Application**: Finally, start the Flutter application using the following command:
+
+```sh
+flutter run
+```
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+To use the HRIS mobile application, follow these steps:
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+1. **Running the Application**:
+   Start the Flutter application using the following command:
+   ```sh
+   flutter run
+   ```
+2. **Accessing Features**: Once the application is running, you can access various HR features such as attendance, overtime, leave requests, shift swapping, and more through the app's user interface.
+
+## Scripts
+
+The project includes several scripts to help with development and maintenance:
+
+| Parameter                                                         | Description                                                                               |
+| :---------------------------------------------------------------- | :---------------------------------------------------------------------------------------- |
+| `npm install`                                                     | [deprecated] Installs the required npm dependencies.                                      |
+| `npm run gen:schema`                                              | [deprecated] Generates GraphQL schema from the `/graphql` endpoint (using the NodeJS way) |
+| `flutter pub run lib/download_schema.dart`                        | Generates GraphQL schema from the `/graphql` endpoint (using the Flutter way)             |
+| `flutter pub run build_runner clean`                              | Cleans any previously generated of GraphQL files.                                         |
+| `flutter pub run build_runner build --delete-conflicting-outputs` | Generates GraphQL models from the GraphQL schema files.                                   |
 
 ## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+If you would like to contribute to this project, please follow these steps:
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+1. **Fork the Repository**:
+   Fork the repository on GitLab.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+2. **Create a New Branch**:
+   Create a new branch for your feature or bugfix following this naming convention:
+
+   ```
+   <type>/hris-<task-code>_<task-name>
+   ```
+
+   - **type**: The type of change. Examples include:
+     - `feat`: New feature
+     - `fix`: Bug fix
+     - `chore`: Maintenance or chore tasks
+     - `docs`: Documentation changes
+     - `style`: Code style changes (formatting, missing semi-colons, etc.)
+     - `ref`: Code refactoring
+     - `test`: Adding or updating tests
+   - **hris-<task-code>**: The task code from the task plane (e.g., `hris-401`).
+   - **<task-name>**: A brief description of the task (e.g., `add-login-feature`).
+
+   **Example**:
+
+   ```sh
+   git checkout -b feat/hris-401_add-login-feature
+   ```
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+This project is licensed under the MIT License. See the [LICENSE](https://gitlab.trustmedis.com/trustmedis/engineering/cloud-hospital/hris-mobile/-/blob/develop/LICENSE?ref_type=heads) file for details.
+
+## Contact
+
+If you have any questions or suggestions, feel free to reach out to:
+
+| Name        | Email                                             | GitLab Repository                      |
+| ----------- | ------------------------------------------------- | -------------------------------------- |
+| Fahmi Rizky | [fahmirizky@ts.co.id](mailto:fahmirizky@ts.co.id) | [fm](https://gitlab.trustmedis.com/fm) |

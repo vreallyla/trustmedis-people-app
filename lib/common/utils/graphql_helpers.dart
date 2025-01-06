@@ -1,0 +1,612 @@
+import 'package:flutter/foundation.dart';
+import 'package:get/get.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:simfonia_hcis/common/constants/config.dart';
+import 'package:graphql/client.dart';
+import 'package:simfonia_hcis/common/constants/keys.dart';
+import 'package:simfonia_hcis/common/constants/routes_keys.dart';
+
+import 'package:simfonia_hcis/common/controllers/auth_global_controller.dart';
+import 'package:simfonia_hcis/common/controllers/dialog_message_controller.dart';
+import 'package:simfonia_hcis/common/controllers/loading_controller.dart';
+import 'package:simfonia_hcis/common/controllers/storage_controller.dart';
+import 'package:simfonia_hcis/common/controllers/validate_controller.dart';
+import 'package:simfonia_hcis/common/models/dialog_message_model.dart';
+import 'package:simfonia_hcis/common/queries/auth_query.dart';
+import 'package:simfonia_hcis/common/utils/bool_helpers.dart';
+import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
+import 'package:simfonia_hcis/common/utils/device_info_helpers.dart';
+import 'package:simfonia_hcis/common/utils/fcm_helpers.dart';
+import 'package:simfonia_hcis/common/utils/log.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
+
+class GraphQLHelper {
+  // Controllers for managing authentication, loading, dialog messages, and validation
+  final auth = Get.find<AuthCredentialController>();
+  final loadingC = Get.find<LoadingController>();
+  final dialogC = Get.find<DialogMessageConttroler>();
+  final validateC = Get.find<ValidateController>();
+
+  // HTTP link for GraphQL client
+  final HttpLink httpLink = HttpLink(
+    Config.graphql,
+  );
+
+  // Method to get GraphQL client with optional token and branch headers
+  Future<GraphQLClient> _getGraphQLClient({
+    bool useToken = true,
+    bool useBranch = false,
+    required Map<String, String> headers,
+  }) async {
+    try {
+      final String? branchCode = auth.vars.value.branch;
+
+      Logger().info(branchCode, title: 'branch code');
+
+      // Check if branch is valid
+      // if ((useBranch && branchCode == null) ||
+      //     (branchCode != null &&
+      //         branchCode.isNotEmpty &&
+      //         !BranchModel().checkBranchValid(branchCode))) {
+      //   throw 'branch code not found';
+      // }
+
+      final Link link = HttpLink(
+        Config.graphql,
+        defaultHeaders: {
+          ...(useToken
+              ? {
+                  'Authorization': 'Bearer ${auth.vars.value.token}',
+                }
+              : {}),
+          ...(useBranch
+              ? {
+                  'x-client-code': branchCode!,
+                }
+              : {}),
+          ...headers,
+        },
+      );
+
+      return GraphQLClient(
+        cache: GraphQLCache(),
+        link: link,
+      );
+    } catch (e) {
+      // Show dialog error with state management
+      dialogC.add(
+        DialogMessageModel(
+            message: e.toString(), typeMsg: DialogMessageType.error),
+      );
+      Logger().error(e.toString());
+      rethrow;
+    }
+  }
+
+  // Method to check and refresh JWT credentials
+  Future<void> checkNRefreshJwtCred() async {
+    final token = auth.vars.value.token;
+    final reqDateTime = StorageController().getLastReqJwt();
+    final DateTime dueToRefreshToken =
+        dateAddTime(from: reqDateTime, minutes: 120);
+    final DateTime startToRefreshToken =
+        dateAddTime(from: reqDateTime, minutes: 105);
+
+    Logger().info([token, reqDateTime], title: 'last token');
+
+    // Check for refresh token JWT
+    if (token == null ||
+        BoolHelpers.dateGt(from: startToRefreshToken) || // < 15 minutes
+        (BoolHelpers.dateGt(to: dueToRefreshToken) // > 25 minutes
+            ? !kDebugMode
+            : false)) return; // debug mode
+
+    await FCMHelpers().getToken();
+    await StorageController().setDeviceId();
+
+    final fetch = await run(
+      AuthQuery.refreshToken,
+      withoutRefreshJwtCred: true,
+      variables: {
+        "token": token,
+        "deviceId": StorageController().getDeviceId(),
+        "tokenFcm": StorageController().getFcmCredentials(),
+        "deviceInfo": await DeviceInfo.deviceName(),
+      },
+    );
+
+    if (fetch == null) return;
+
+    StorageController().setLastReqJwt();
+
+    final Map<String, dynamic> response = fetch;
+    final newToken = response['token'];
+
+    Logger().info(newToken, title: 'last token');
+
+    if (newToken == null && newToken is! String) return;
+
+    auth.vars.value.token = newToken;
+    StorageController().setToken(newToken);
+    Logger().info(auth.vars.value.token, title: 'set token');
+  }
+
+  // Method to run GraphQL queries and mutations
+  Future<Map<String, dynamic>?> run(String queryString,
+      {Map<String, dynamic> variables = const {},
+      String? loadingKey,
+      String? validateKey,
+      bool? useToken = true,
+      bool showQuery = false,
+      bool isMutate = false,
+      bool showError = true,
+      bool useBranch = true,
+      bool showAll = false,
+      bool withoutRefreshJwtCred = false,
+      Map<String, String> headers = const {}}) async {
+    try {
+      // Print query
+      if (showQuery || queryString.contains('mutation ')) {
+        Logger().info({
+          'url': Config.graphql,
+          'query': queryString,
+          'variables': variables
+        }, title: 'query vars');
+      }
+
+      // handle no internet
+      if (!(await InternetConnectionChecker().hasConnection)) {
+        final repeat = await Get.toNamed(RouteKeys().errorNoInternet);
+
+        if (repeat != true) throw {'message': GetKeys.keyNoOpen};
+
+        return run(
+          queryString,
+          variables: variables,
+          loadingKey: loadingKey,
+          validateKey: validateKey,
+          useToken: useToken,
+          isMutate: isMutate,
+          showError: showError,
+          useBranch: useBranch,
+          withoutRefreshJwtCred: withoutRefreshJwtCred,
+          headers: headers,
+        );
+      }
+
+      bool isValidateError = false;
+
+      // Set loading state to true if loading key is provided
+      if (loadingKey != null) loadingC.setTrue(loadingKey);
+
+      // Recursive call to refresh JWT credentials if needed
+      if (!withoutRefreshJwtCred) {
+        await checkNRefreshJwtCred();
+      }
+
+      // Set last fetch time for refresh token JWT
+      StorageController().setLastFetched();
+
+      // Remove validation errors from state management
+      if (validateKey != null) {
+        validateC.removeValidate(validateKey);
+      }
+
+      GraphQLClient client = await _getGraphQLClient(
+        useToken: useToken ?? false,
+        headers: headers,
+        useBranch: useBranch,
+      );
+
+      final QueryResult result = isMutate
+          ? await client.mutate(MutationOptions(
+              document: gql(queryString),
+              variables: variables,
+            ))
+          : await client.query(QueryOptions(
+              document: gql(queryString),
+              variables: variables,
+            ));
+
+      // Set loading state to false if loading key is provided
+      if (loadingKey != null) loadingC.setFalse(loadingKey);
+
+      // Handle successful fetch
+      if (result.data != null) {
+        final String key = (result.data!.keys)
+            .where((element) => element.toString() != '__typename')
+            .first;
+
+        Logger().info({result.data![key], key}, title: 'query response');
+
+        if (showAll) {
+          return {'data': result.data![key]};
+        }
+
+        final response = result.data![key] is List
+            ? result.data![key][0]
+            : result.data![key];
+
+        if (response == null ||
+            response['__typename'].toString().toLowerCase() == 'error') {
+          if (showError) {
+            dialogC.add(DialogMessageModel(
+                message: (response ?? {})['message'] ?? 'something errors',
+                typeMsg: DialogMessageType.error));
+          }
+          throw (response ?? {});
+        }
+
+        return response;
+      }
+
+      // Handle errors
+      String error = 'something errors';
+
+      // handle error server not reached then redirect to screen message
+      if (result.exception.toString().contains('ServerException')) {
+        if (loadingKey != null) loadingC.setFalse(loadingKey);
+
+        Get.toNamed(RouteKeys().errorServerNoReacted);
+
+        throw {'message': GetKeys.keyServerTimeout};
+      }
+
+      if (result.exception != null) {
+        Logger().error(
+          {'default': result.exception},
+          title: 'query error',
+        );
+      }
+
+      Map<String, dynamic>? rawException =
+          result.exception!.raw is List ? result.exception!.raw![0] : null;
+      Logger().error(
+        {'raw': rawException, 'rawList': result.exception!.raw},
+        title: 'query error raw',
+      );
+
+      // Case 1: GraphQL errors
+      if ((result.exception as OperationException).graphqlErrors.isNotEmpty &&
+          (result.exception as OperationException)
+              .graphqlErrors
+              .first
+              .message
+              .isNotEmpty) {
+        error = (result.exception as OperationException)
+            .graphqlErrors
+            .first
+            .message;
+      }
+
+      // Case 2: Server exceptions
+      if ((result.exception as OperationException).linkException != null &&
+          (result.exception as OperationException).linkException
+              is ServerException) {
+        final exc = ((result.exception as OperationException).linkException
+            as ServerException);
+
+        if (exc.parsedResponse != null &&
+            exc.parsedResponse!.errors!.isNotEmpty) {
+          error = exc.parsedResponse!.errors!.first.message;
+        } else if (exc.originalException != null) {
+          error = exc.originalException.toString();
+        }
+      }
+
+      // Handle validation errors
+      if (rawException != null &&
+          rawException.keys.contains('errors') &&
+          rawException['errors'] is List) {
+        // Parse list to map
+        Map<String, List<String>> validateMap = {
+          for (var v in rawException['errors'])
+            v['field']: (((v['messages'] ?? []) as List<dynamic>)
+                .map((e) => e.toString())
+                .toList())
+        };
+
+        Logger().info({validateMap, validateKey}, title: 'error map');
+
+        isValidateError = true;
+
+        // Write validation errors to state management
+        if (validateKey != null) {
+          validateC.setValidate(validateKey, validateMap);
+        }
+      }
+
+      // Redirect to login if unauthorized
+      if ((!Config.isDev &&
+              ['invalid signature', 'jwt must be provided'].contains(error)) ||
+          ['Unauthorized'].contains(error)) {
+        Future.delayed(const Duration(milliseconds: 250), () {
+          dialogC.add(const DialogMessageModel(
+            message: 'Silakan masuk lagi',
+            title: 'Sesi Habis',
+            typeMsg: DialogMessageType.error,
+          ));
+        });
+        auth.removeAuth();
+        throw {'message': GetKeys.keyUnuthorization};
+      } else if (showError && !isValidateError) {
+        if ("jwt expired" == error) {
+          Future.delayed(const Duration(milliseconds: 250), () {
+            dialogC.add(const DialogMessageModel(
+              message: 'Silakan masuk lagi',
+              title: 'Sesi Habis',
+              typeMsg: DialogMessageType.error,
+            ));
+          });
+          auth.removeAuth();
+          throw {'message': GetKeys.keyUnuthorization};
+        } else {
+          dialogC.add(DialogMessageModel(
+              message: error, typeMsg: DialogMessageType.error));
+        }
+      }
+
+      throw (rawException ?? {});
+    } catch (e, i) {
+      if (![GetKeys.keyNoOpen, GetKeys.keyUnuthorization]
+          .contains(e is Map ? e['message'] : '')) {
+        await Sentry.captureException(
+          {
+            'payload': {
+              'url': Config.graphql,
+              'query': queryString,
+              'variables': {
+                ...variables,
+                ...(variables['password'] != null ? {'password': '*****'} : {})
+              }
+            },
+            'errors': e
+          },
+          stackTrace: i,
+        );
+      }
+
+      Logger().error([e, i], title: 'error last');
+
+      return Future.error(e);
+    }
+  }
+}
+
+class GraphQLPlainHelper {
+  // Controllers for managing storage, loading, dialog messages, and validation
+  final storageC = StorageController();
+  final loadingC = Get.find<LoadingController>();
+  final dialogC = Get.find<DialogMessageConttroler>();
+  final validateC = Get.find<ValidateController>();
+
+  // HTTP link for GraphQL client
+  final HttpLink httpLink = HttpLink(
+    Config.graphql,
+  );
+
+  // Method to get GraphQL client with optional token and branch headers
+  Future<GraphQLClient> _getGraphQLClient({
+    bool useToken = true,
+    bool useBranch = false,
+    required Map<String, String> headers,
+  }) async {
+    try {
+      final String? branchCode = storageC.getBranch();
+
+      Logger().info(branchCode, title: 'branch code');
+
+      // Check if branch is valid
+      // if ((useBranch && branchCode == null) ||
+      //     (branchCode != null &&
+      //         branchCode.isNotEmpty &&
+      //         !BranchModel().checkBranchValid(branchCode))) {
+      //   throw 'branch code not found';
+      // }
+
+      final Link link = HttpLink(
+        Config.graphql,
+        defaultHeaders: {
+          ...(useToken && storageC.getToken() != null
+              ? {
+                  'Authorization': 'Bearer ${storageC.getToken()}',
+                }
+              : {}),
+          ...(useBranch && branchCode != null
+              ? {
+                  'x-client-code': branchCode,
+                }
+              : {}),
+          ...headers,
+        },
+      );
+
+      return GraphQLClient(
+        cache: GraphQLCache(),
+        link: link,
+      );
+    } catch (e) {
+      // Show dialog error with state management
+      dialogC.add(
+        DialogMessageModel(
+            message: e.toString(), typeMsg: DialogMessageType.error),
+      );
+      Logger().error(e.toString());
+      rethrow;
+    }
+  }
+
+  // Method to run GraphQL queries and mutations
+  Future<Map<String, dynamic>?> run(String queryString,
+      {Map<String, dynamic> variables = const {},
+      String? loadingKey,
+      String? validateKey,
+      bool? useToken = true,
+      bool isMutate = false,
+      bool showError = true,
+      bool useBranch = true,
+      Map<String, String> headers = const {}}) async {
+    try {
+      // Print query
+      Logger().info({queryString, variables}, title: 'query vars');
+
+      bool isValidateError = false;
+
+      // Set loading state to true if loading key is provided
+      if (loadingKey != null) loadingC.setTrue(loadingKey);
+
+      // Remove validation errors from state management
+      if (validateKey != null) {
+        validateC.removeValidate(validateKey);
+      }
+
+      GraphQLClient client = await _getGraphQLClient(
+        useToken: useToken ?? false,
+        headers: headers,
+        useBranch: useBranch,
+      );
+      final QueryResult result = isMutate
+          ? await client.mutate(MutationOptions(
+              document: gql(queryString),
+              variables: variables,
+            ))
+          : await client.query(QueryOptions(
+              document: gql(queryString),
+              variables: variables,
+            ));
+
+      // Set loading state to false if loading key is provided
+      if (loadingKey != null) loadingC.setFalse(loadingKey);
+
+      // Handle successful fetch
+      if (result.data != null) {
+        final String key = (result.data!.keys)
+            .where((element) => element.toString() != '__typename')
+            .first;
+
+        Logger().info({result.data![key], key}, title: 'query response');
+
+        final response = result.data![key] is List
+            ? result.data![key][0]
+            : result.data![key];
+
+        if (response == null ||
+            response['__typename'].toString().toLowerCase() == 'error') {
+          if (showError) {
+            dialogC.add(DialogMessageModel(
+                message: (response ?? {})['message'] ?? 'something errors',
+                typeMsg: DialogMessageType.error));
+          }
+          throw (response ?? {});
+        }
+
+        return response;
+      }
+
+      // Handle errors
+      String error = 'something errors';
+
+      Logger().error(
+        {
+          'default': result.exception,
+        },
+        title: 'query error',
+      );
+
+      Map<String, dynamic>? rawException =
+          result.exception!.raw is List ? result.exception!.raw![0] : null;
+      Logger().error(
+        {'raw': rawException, 'rawList': result.exception!.raw},
+        title: 'query error raw',
+      );
+
+      // Case 1: GraphQL errors
+      if ((result.exception as OperationException).graphqlErrors.isNotEmpty &&
+          (result.exception as OperationException)
+              .graphqlErrors
+              .first
+              .message
+              .isNotEmpty) {
+        error = (result.exception as OperationException)
+            .graphqlErrors
+            .first
+            .message;
+      }
+
+      // Case 2: Server exceptions
+      if ((result.exception as OperationException).linkException != null &&
+          (result.exception as OperationException).linkException
+              is ServerException) {
+        final exc = ((result.exception as OperationException).linkException
+            as ServerException);
+
+        if (exc.parsedResponse != null &&
+            exc.parsedResponse!.errors!.isNotEmpty) {
+          error = exc.parsedResponse!.errors!.first.message;
+        } else if (exc.originalException != null) {
+          error = exc.originalException.toString();
+        }
+      }
+
+      // Handle validation errors
+      if (rawException != null &&
+          rawException.keys.contains('errors') &&
+          rawException['errors'] is List) {
+        // Parse list to map
+        Map<String, List<String>> validateMap = {
+          for (var v in rawException['errors'])
+            v['field']: (((v['messages'] ?? []) as List<dynamic>)
+                .map((e) => e.toString())
+                .toList())
+        };
+
+        Logger().info({validateMap, validateKey}, title: 'error map');
+
+        isValidateError = true;
+
+        // Write validation errors to state management
+        if (validateKey != null) {
+          validateC.setValidate(validateKey, validateMap);
+        }
+      }
+
+      // Redirect to login if unauthorized
+      if ((!Config.isDev &&
+              ['invalid signature', 'jwt must be provided'].contains(error)) ||
+          ['Unauthorized'].contains(error)) {
+        Future.delayed(const Duration(milliseconds: 250), () {
+          dialogC.add(const DialogMessageModel(
+            message: 'Silakan masuk lagi',
+            title: 'Sesi Habis',
+            typeMsg: DialogMessageType.error,
+          ));
+        });
+        Get.offAllNamed(RouteKeys().auth);
+      } else if (showError && !isValidateError) {
+        dialogC.add(DialogMessageModel(
+            message: error, typeMsg: DialogMessageType.error));
+      }
+
+      throw (rawException ?? {});
+    } catch (e, i) {
+      await Sentry.captureException(
+        {
+          'payload': {
+            'url': Config.graphql,
+            'query': queryString,
+            'variables': {
+              ...variables,
+              ...(variables['password'] != null ? {'password': '*****'} : {})
+            }
+          },
+          'errors': e
+        },
+        stackTrace: i,
+      );
+
+      Logger().error(e, title: 'error');
+
+      return Future.error(e);
+    }
+  }
+}

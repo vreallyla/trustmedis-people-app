@@ -1,0 +1,200 @@
+import 'package:get/get.dart';
+import 'package:simfonia_hcis/common/constants/assets.dart';
+import 'package:simfonia_hcis/common/constants/routes_keys.dart';
+import 'package:simfonia_hcis/common/controllers/auth_global_controller.dart';
+import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
+import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
+
+import 'package:simfonia_hcis/common/widgets/cards/models/card_trans_filter_model.dart';
+import 'package:simfonia_hcis/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_model.dart';
+import 'package:simfonia_hcis/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/dispensation/dispensation_vars.dart';
+
+class DispensationDataController extends GetxController {
+  final Rx<String?> listCategory =
+      DataListWithDateAndCategoryFilterVars.statusRowAll.obs;
+  final Rx<DateTime> groupMonthYear = DateTime.now().obs;
+
+  final tabActive = DispensationTabEnum.requester.toString().obs;
+
+  final authC = Get.find<AuthCredentialController>();
+
+  final gql = GraphQLHelper();
+
+  late Worker _everTabActive;
+
+  @override
+  void onInit() {
+    // TODO: implement onInit
+    super.onInit();
+
+    _everTabActive = ever(tabActive, (callback) {
+      if (listCategory.value !=
+          DataListWithDateAndCategoryFilterVars.statusRowAll) {
+        listCategory.value = DataListWithDateAndCategoryFilterVars.statusRowAll;
+      }
+    });
+  }
+
+  @override
+  void onClose() {
+    _everTabActive.dispose();
+    super.onClose();
+  }
+
+  void onUpdateListFilter(CardTransFilterValue resp) {
+    listCategory.value = resp.category;
+    groupMonthYear.value = resp.monthYear!;
+  }
+
+  Map<String, dynamic> onRequestFilter(
+      DataListWithDateAndCategoryFilterModel data) {
+    Map vars = {
+      "isActive": {"is": true}
+    };
+
+    String? status =
+        DataListWithDateAndCategoryFilterVars.getStatusQuery(data.category);
+
+    if (status != null) {
+      vars = {
+        'status': {'eq': status}
+      };
+    }
+
+    final [start, end] =
+        getDateBeforeAndAfterMonth(data.monthYear ?? DateTime.now());
+
+    return {
+      'filter': {
+        'and': [
+          {
+            "employeeId": {
+              'eq': authC.vars.value.employeeId,
+            }
+          },
+          ...(vars.keys.isNotEmpty ? [vars] : []),
+          {
+            'and': [
+              {
+                'createdAt': {
+                  'lt': end,
+                },
+              },
+              {
+                'createdAt': {
+                  'gt': start,
+                },
+              },
+            ]
+          },
+        ]
+      },
+    };
+  }
+
+  DataListWithDateAndCategoryFilterRowModel onRequestRow(
+      i, Map<String, dynamic> dt) {
+    String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
+      dt['status'],
+    );
+
+    final dispen = dt['dispensation'] ?? {};
+    final startDayDate =
+        dt['startDate'] is String ? dt['startDate'].split('-')[2] : '';
+
+    return DataListWithDateAndCategoryFilterRowModel(
+      title: dispen['name'] is String ? dispen['name'] : "tidak ada keterangan",
+      subtitle1: dispen['type'] == 'Harian'
+          ? dt['startDate'] != null && dt['endDate'] != null
+              ? '${startDayDate[0] == '0' ? startDayDate.substring(1) : startDayDate}-${getCurrentDate(date: dt['endDate'] is String ? DateTime.parse(dt['endDate']) : null).split(', ')[1]}'
+              : 'Tanggal belum diset'
+          : dt['date'] is String
+              ? getCurrentDate(date: DateTime.parse(dt['date'])).split(', ')[1]
+              : 'Tanggal belum diset',
+      iconifyLeft: Assets.transDispensation,
+      statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
+      statusValue: status,
+      onTap: () => Get.toNamed("${RouteKeys().dispensation}/${dt['id']}"),
+    );
+  }
+
+  Map<String, dynamic> onApprovalFilter(
+      DataListWithDateAndCategoryFilterModel data) {
+    Map vars = {
+      "isActive": {"is": true}
+    };
+
+    String? status =
+        DataListWithDateAndCategoryFilterVars.getStatusQuery(data.category);
+
+    if (status != null) {
+      vars = {
+        'status': {'eq': status}
+      };
+    }
+
+    final [start, end] =
+        getDateBeforeAndAfterMonth(data.monthYear ?? DateTime.now());
+
+    return {
+      'filter': {
+        'and': [
+          {
+            "employeeId": {
+              'eq': authC.vars.value.employeeId,
+            }
+          },
+          ...(vars.keys.isNotEmpty ? [vars] : []),
+          {
+            'and': [
+              {
+                'createdAt': {
+                  'lt': end,
+                },
+              },
+              {
+                'createdAt': {
+                  'gt': start,
+                },
+              },
+            ]
+          },
+        ]
+      },
+    };
+  }
+
+  DataListWithDateAndCategoryFilterRowModel onApprovalRow(
+      i, Map<String, dynamic> dt) {
+    String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
+      dt['status'],
+    );
+
+    final request = dt['dispensationRequest'] ?? {};
+    final employee = request['employee'] ?? {};
+    final dispensation = request['dispensation'] ?? {};
+    final startDayDate = request['startDate'] is String
+        ? request['startDate'].split('-')[2]
+        : '';
+
+    return DataListWithDateAndCategoryFilterRowModel(
+      title: employee['pegawaiNama'] ?? 'Pegawai tidak diketahui',
+      subtitle1: dispensation['type'] == 'Harian'
+          ? request['startDate'] != null && request['endDate'] != null
+              ? '${startDayDate[0] == '0' ? startDayDate.substring(1) : startDayDate}-${getCurrentDate(date: DateTime.parse(request['endDate'])).split(', ')[1]}'
+              : 'Tanggal belum diset'
+          : request['date'] is String
+              ? getCurrentDate(date: DateTime.parse(request['date']))
+                  .split(', ')[1]
+              : 'Tanggal belum diset',
+      subtitle2: dispensation['name'] ?? "Pengajuan tidak diketahui",
+      iconifyLeft: Assets.transDispensation,
+      subtitle2Iconify: 'tabler:edit',
+      statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
+      statusValue: status,
+      onTap: () =>
+          Get.toNamed("${RouteKeys().dispensation}/${dt['id']}/approval"),
+    );
+  }
+}

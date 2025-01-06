@@ -1,0 +1,108 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:simfonia_hcis/common/constants/assets.dart';
+import 'package:simfonia_hcis/common/constants/routes_keys.dart';
+import 'package:simfonia_hcis/common/models/dialog_confirm_model.dart';
+import 'package:simfonia_hcis/common/utils/dialog_helpers.dart';
+import 'package:simfonia_hcis/common/widgets/buttons/button_card.dart';
+import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_side.dart';
+import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
+import 'package:simfonia_hcis/common/widgets/typography/models/m_text_model.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/profile_controller.dart';
+import 'package:simfonia_hcis/styles/m_colors.dart';
+
+class ProfileList extends StatelessWidget {
+  const ProfileList({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Get.find<ProfileController>();
+
+    final keys = RouteKeys();
+
+    return Container(
+      color: Colors.white,
+      child: MSpacingSide(
+        leftLevel: SpacingLevel.l2,
+        rightLevel: SpacingLevel.l2,
+        bottomLevel: SpacingLevel.l2,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // START ACCOUNT ---------------------------------------
+            const MSpacingSide(
+              topLevel: SpacingLevel.l2,
+              bottomLevel: SpacingLevel.l1,
+              child: MText(
+                text: 'Account',
+                level: MTextLevel.sm,
+                isBold: true,
+              ),
+            ),
+
+            // const MSpacingGap(level: SpacingLevel.l0),
+            ButtonCard(
+              onPressed: () => Get.toNamed(keys.profilePreview),
+              title: 'Profile',
+              imageUrl: Assets.profileMenuProfile,
+              imageBg: MColors.blue.l0,
+              imageType: ButtonCardType.assetSvg,
+              hasHr: true,
+              hasChevron: true,
+            ),
+            ButtonCard(
+              onPressed: () => Get.toNamed(keys.medicalReportPreview),
+              title: 'Medical Report',
+              imageUrl: Assets.profileMenuMedical,
+              imageBg: MColors.greenIHC.l1,
+              imageType: ButtonCardType.assetSvg,
+              hasHr: true,
+              hasChevron: true,
+            ),
+            // END ACCOUNT -----------------------------------------
+
+            // START HELP ---------------------------------------
+            // const MSpacingSide(
+            //   topLevel: SpacingLevel.l2,
+            //   bottomLevel: SpacingLevel.l1,
+            //   child: MText(
+            //     text: 'Help',
+            //     level: MTextLevel.sm,
+            //     isBold: true,
+            //   ),
+            // ),
+
+            // ButtonCard(
+            //   title: 'Help Center',
+            //   imageUrl: Assets.profileMenuHelp,
+            //   imageBg: MColors.indigo.l0,
+            //   imageType: ButtonCardType.assetSvg,
+            //   hasHr: true,
+            //   hasChevron: true,
+            // ),
+
+            ButtonCard(
+              title: 'Logout',
+              imageUrl: Assets.profileMenuLogout,
+              imageBg: MColors.red.l0,
+              imageType: ButtonCardType.assetSvg,
+              hasHr: true,
+              onPressed: () {
+                DialogHelpers().confirm(
+                  DialogConfirmModel(
+                    message: 'Are you sure to logout?',
+                    onConfirmed: c.logout,
+                    isDanger: true,
+                  ),
+                );
+              },
+            ),
+
+            // END HELP -----------------------------------------
+          ],
+        ),
+      ),
+    );
+  }
+}

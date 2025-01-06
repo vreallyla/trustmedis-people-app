@@ -1,0 +1,144 @@
+import 'package:get/get.dart';
+import 'package:simfonia_hcis/common/constants/routes_keys.dart';
+import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_attend_menu_screen.dart';
+import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_overtime/approval_details/forgot_overtime_approval_detail_screen.dart';
+import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_overtime/data/forgot_overtime_screen.dart';
+import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_overtime/new/forgot_overtime_new_screen.dart';
+import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_overtime/req_details/forgot_overtime_req_detail_screen.dart';
+// import 'package:simfonia_hcis/modules/main/screens/tabs/approval/nested_screens/leave_approval/leave_approval_detail_screen.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/approval/nested_screens/permission_confirm/permission_confirm_screen.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/approval/nested_screens/shift_switch_approval/shift_switch_approval_detail_screen.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/dispensation/approval_details/dispensation_approval_detail_screen.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/dispensation/data/dispensation_screen.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/dispensation/new/dispensation_new_screen.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/dispensation/req_details/dispensation_req_detail_screen.dart';
+import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_attend/approval_details/forgot_attend_approval_detail_screen.dart';
+import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_attend/data/forgot_attend_screen.dart';
+import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_attend/new/forgot_attend_new_screen.dart';
+import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_attend/req_details/forgot_attend_req_detail_screen.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/approval_details/leave_approval_detail_screen.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/data/leave_screen.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/new/leave_new_screen.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/req_details/leave_req_detail_screen.dart';
+
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/overtime/approval_details/overtime_approval_detail_screen.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/overtime/data/overtime_screen.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/overtime/req_details/overtime_request_detail_screen.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/overtime/new/overtime_new_screen.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_accept_detail_screen.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_req_detail_screen.dart';
+
+class TransactionRoutes {
+  final RouteKeys keys = RouteKeys();
+
+  List<GetPage> init() => [
+        GetPage(
+          name: keys.forgotAttendMenu,
+          page: () => const ForgotAttendMenuScreen(),
+        ),
+        GetPage(
+          name: keys.forgotAttend,
+          page: () => const ForgotAttendScreen(),
+        ),
+        GetPage(
+          name: keys.forgotAttendNew,
+          page: () => const ForgotAttendNewScreen(),
+        ),
+        GetPage(
+          name: keys.forgotAttendDetails,
+          page: () => const ForgotAttendReqDetailScreen(),
+        ),
+        GetPage(
+          name: keys.forgotAttendApprovalDetails,
+          page: () => const ForgotAttendApprovalDetailScreen(),
+        ),
+        GetPage(
+          name: keys.forgotOvertime,
+          page: () => const ForgotOvertimeScreen(),
+        ),
+        GetPage(
+          name: keys.forgotOvertimeNew,
+          page: () => const ForgotOvertimeNewScreen(),
+        ),
+        GetPage(
+          name: keys.forgotOvertimeDetails,
+          page: () => const ForgotOvertimeReqDetailScreen(),
+        ),
+        GetPage(
+          name: keys.forgotOvertimeApprovalDetails,
+          page: () => const ForgotOvertimeApprovalDetailScreen(),
+        ),
+        GetPage(
+          name: keys.overtime,
+          page: () => const OvertimeScreen(),
+        ),
+        GetPage(
+          name: keys.overtimeNew,
+          page: () => const OvertimeNewScreen(),
+        ),
+        GetPage(
+          name: keys.overtimeDetails,
+          page: () => const OvertimeReqDetailScreen(),
+        ),
+        GetPage(
+          name: keys.overtimeApprovalDetails,
+          page: () => const OvertimeApprovalDetailScreen(),
+        ),
+        GetPage(
+          name: keys.dispensation,
+          page: () => const DispensationScreen(),
+        ),
+        GetPage(
+          name: keys.dispensationNew,
+          page: () => const DispensationNewScreen(),
+        ),
+        GetPage(
+          name: keys.dispensationDetails,
+          page: () => const DispensationReqDetailScreen(),
+        ),
+        GetPage(
+          name: keys.dispensationApprovalDetails,
+          page: () => const DispensationApprovalDetailScreen(),
+        ),
+        GetPage(
+          name: keys.leave,
+          page: () => const LeaveScreen(),
+        ),
+        GetPage(
+          name: keys.leaveNew,
+          page: () => const LeaveNewScreen(),
+        ),
+        GetPage(
+          name: keys.leaveDetails,
+          page: () => const LeaveReqDetailScreen(),
+        ),
+        GetPage(
+          name: keys.leaveApprovalDetails,
+          page: () => const LeaveApprovalDetailScreen(),
+        ),
+        GetPage(
+          name: keys.tShiftSwitchAccept,
+          page: () => const ShiftSwitchAcceptDetailScreen(),
+        ),
+        GetPage(
+          name: keys.tShiftSwitchReqDetail,
+          page: () => const ShiftSwitchReqDetailScreen(),
+        ),
+        GetPage(
+          name: keys.tShiftSwitchApproval,
+          page: () => const ShiftSwitchApprovalDetailScreen(),
+        ),
+        GetPage(
+          name: keys.tPermissionAssignConfirm,
+          page: () => const PermissionConfirmScreen(),
+        ),
+        GetPage(
+          name: keys.tLeaveReqDetailId,
+          page: () => const LeaveReqDetailScreen(),
+        ),
+        // GetPage(
+        //   name: keys.tLeaveApproval,
+        //   page: () => const LeaveApprovalDetailScreen(),
+        // ),
+      ];
+}

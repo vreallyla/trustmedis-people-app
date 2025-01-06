@@ -1,0 +1,81 @@
+import 'package:simfonia_hcis/common/constants/storage_keys.dart';
+import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
+import 'package:simfonia_hcis/common/utils/device_info_helpers.dart';
+import 'package:simfonia_hcis/common/utils/storage_persistent_helpers.dart';
+
+class StorageController {
+  final storage = StoragePersistentHelpers();
+
+  bool isFirstLaunched() {
+    final check = storage.getData(StorageKeys.firstLaunched);
+
+    return check is bool ? check : true;
+  }
+
+  void changeFirstLaunched(bool cond) {
+    storage.setData(StorageKeys.firstLaunched, cond);
+  }
+
+  void setLastReqJwt({DateTime? value}) {
+    storage.setData(
+        StorageKeys.lastReqJwt, dateToIsoString(date: value ?? DateTime.now()));
+  }
+
+  DateTime getLastReqJwt() {
+    final String? ref = storage.getData(StorageKeys.lastReqJwt);
+    return ref == null ? DateTime.now() : DateTime.parse(ref);
+  }
+
+  void setLastFetched({DateTime? value}) {
+    storage.setData(StorageKeys.lastFetched, dateToIsoString(date: value));
+  }
+
+  DateTime getLastFetched() {
+    final String? ref = storage.getData(StorageKeys.lastFetched);
+    return ref == null ? DateTime.now() : DateTime.parse(ref);
+  }
+
+  String? getDeviceId() {
+    return storage.getData(StorageKeys.deviceId);
+  }
+
+  Future<void> setDeviceId() async {
+    if (getDeviceId() is! String) {
+      storage.setData(StorageKeys.deviceId, await DeviceInfo.id());
+    }
+  }
+
+  String? getFcmCredentials() {
+    return storage.getData(StorageKeys.fcmToken);
+  }
+
+  void setFcmCredentials(String token) {
+    storage.setData(StorageKeys.fcmToken, token);
+  }
+
+  String? getToken() {
+    final resp = storage.getData(StorageKeys.credentialJWT);
+    return resp is String ? resp : null;
+  }
+
+  void setToken(String token) {
+    storage.setData(StorageKeys.credentialJWT, token);
+  }
+
+  void removeToken() {
+    storage.removeData(StorageKeys.credentialJWT);
+  }
+
+  String? getBranch() {
+    final resp = storage.getData(StorageKeys.branchCode);
+    return resp is String ? resp : null;
+  }
+
+  void setBranch(String branchCode) {
+    storage.setData(StorageKeys.branchCode, branchCode);
+  }
+
+  void removeBranch() {
+    storage.removeData(StorageKeys.branchCode);
+  }
+}
