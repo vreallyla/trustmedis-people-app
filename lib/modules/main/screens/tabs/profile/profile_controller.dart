@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:simfonia_hcis/common/constants/loading_keys.dart';
 import 'package:simfonia_hcis/common/controllers/auth_global_controller.dart';
+import 'package:simfonia_hcis/common/controllers/loading_controller.dart';
 import 'package:simfonia_hcis/common/queries/auth_query.dart';
 import 'package:simfonia_hcis/common/queries/profile_query.dart';
+import 'package:simfonia_hcis/common/queries/upload_query.dart';
 import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
+import 'package:simfonia_hcis/common/utils/log.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/widgets/profile_photo_bottom_sheet.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mime/mime.dart';
@@ -23,6 +26,7 @@ class ProfileController extends GetxController {
   final profilePics = <XFile>[].obs;
 
   final authC = Get.find<AuthCredentialController>();
+  final loadingC = Get.find<LoadingController>();
 
   Future<void> logout() async {
     Get.back();
@@ -43,9 +47,12 @@ class ProfileController extends GetxController {
 
     if (fetch == null) return;
     final employee = fetch['pegawai'] ?? {};
-    final photo = (fetch['profilePhotoFile'] ?? {})['pathUrl'];
-    final String? email = employee['pegawaiEmail'];
+    // final photo = (fetch['profilePhotoFile'] ?? {})['pathUrl'];
+    final photo = employee?['filePhoto']?['pathUrl'];
+    final String? email = fetch['email'];
     final name = employee['pegawaiNama'];
+
+    Logger().info({photo, name, email});
 
     authC.updateProfile(
       photo: photo,
@@ -91,20 +98,58 @@ class ProfileController extends GetxController {
         contentType: MediaType(setType, ext),
       );
 
-      final fetch = await graphql.run(
-        ProfileQuery.updateProfilePic,
-        loadingKey: LoadingKeys.global,
+      loadingC.setTrue(LoadingKeys.global);
+
+      final [uploadFetch, userDetailFetch] = await Future.wait([
+        graphql.run(
+          UploadQuery.upload,
+          isMutate: true,
+          showQuery: true,
+          variables: {
+            "input": {'file': imgFile}
+          },
+        ),
+        graphql.run(
+          ProfileQuery.details,
+        )
+      ]);
+
+      if (uploadFetch == null ||
+          uploadFetch['__typename'] != 'FileManagement') {
+        loadingC.setFalse(LoadingKeys.global);
+        return;
+      }
+
+      if (userDetailFetch == null || userDetailFetch['__typename'] != 'User') {
+        loadingC.setFalse(LoadingKeys.global);
+        return;
+      }
+
+      final fileId = uploadFetch['id'].toString();
+      final employeeId = userDetailFetch['pegawai']?['id'].toString();
+
+      final updateFetch = await graphql.run(
+        ProfileQuery.updateSpesificData,
         isMutate: true,
         showQuery: true,
-        variables: {'file': imgFile},
+        variables: {
+          'input': {
+            'id': int.parse(employeeId ?? ''),
+            'update': {'filePhotoId': int.parse(fileId.toString())}
+          }
+        },
       );
 
-      if (fetch == null) return;
+      loadingC.setFalse(LoadingKeys.global);
 
-      final photo = (fetch['profilePhotoFile'] ?? {})['pathUrl'];
-      final employee = fetch['pegawai'] ?? {};
-      final name = employee['pegawaiNama'];
-      final email = employee['pegawaiEmail'];
+      if (updateFetch == null || updateFetch['__typename'] != 'Employee') {
+        loadingC.setFalse(LoadingKeys.global);
+        return;
+      }
+
+      final photo = (updateFetch['filePhoto'] )['pathUrl'];
+      final name = updateFetch['pegawaiNama'];
+      final email = updateFetch['pegawaiEmail'];
 
       authC.updateProfile(
         email: email,

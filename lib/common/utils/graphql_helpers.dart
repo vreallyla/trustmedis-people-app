@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:simfonia_hcis/common/constants/config.dart';
@@ -92,14 +91,22 @@ class GraphQLHelper {
     final DateTime startToRefreshToken =
         dateAddTime(from: reqDateTime, minutes: 105);
 
-    Logger().info([token, reqDateTime], title: 'last token');
+    Logger().info({
+      'token': token,
+      'reqDateTime': reqDateTime,
+      'hasntToken': token == null,
+      'more120': [
+        BoolHelpers.dateGt(from: startToRefreshToken),
+        startToRefreshToken
+      ], // < 15 minutes
+      'less105': [BoolHelpers.dateGt(to: dueToRefreshToken), dueToRefreshToken],
+    }, title: 'last token');
 
     // Check for refresh token JWT
     if (token == null ||
-        BoolHelpers.dateGt(from: startToRefreshToken) || // < 15 minutes
-        (BoolHelpers.dateGt(to: dueToRefreshToken) // > 25 minutes
-            ? !kDebugMode
-            : false)) return; // debug mode
+            BoolHelpers.dateGt(from: startToRefreshToken) || // < 15 minutes
+            BoolHelpers.dateGt(to: dueToRefreshToken) // > 25 minutes
+        ) return; // debug mode
 
     await FCMHelpers().getToken();
     await StorageController().setDeviceId();
@@ -243,14 +250,7 @@ class GraphQLHelper {
       // Handle errors
       String error = 'something errors';
 
-      // handle error server not reached then redirect to screen message
-      if (result.exception.toString().contains('ServerException')) {
-        if (loadingKey != null) loadingC.setFalse(loadingKey);
-
-        Get.toNamed(RouteKeys().errorServerNoReacted);
-
-        throw {'message': GetKeys.keyServerTimeout};
-      }
+   
 
       if (result.exception != null) {
         Logger().error(
@@ -319,13 +319,23 @@ class GraphQLHelper {
       // Redirect to login if unauthorized
       if ((!Config.isDev &&
               ['invalid signature', 'jwt must be provided'].contains(error)) ||
-          ['Unauthorized'].contains(error)) {
+          ['Unauthorized'].contains(error) ||
+          ['session not found'].contains(error)) {
         Future.delayed(const Duration(milliseconds: 250), () {
-          dialogC.add(const DialogMessageModel(
-            message: 'Silakan masuk lagi',
-            title: 'Sesi Habis',
-            typeMsg: DialogMessageType.error,
-          ));
+          if (['session not found'].contains(error)) {
+            dialogC.add(const DialogMessageModel(
+              message:
+                  'Sesi telah di-reset atau kadaluarsa. silakan masuk lagi',
+              title: 'Sesi tidak ditemukan',
+              typeMsg: DialogMessageType.error,
+            ));
+          } else {
+            dialogC.add(const DialogMessageModel(
+              message: 'Silakan masuk lagi',
+              title: 'Sesi Habis',
+              typeMsg: DialogMessageType.error,
+            ));
+          }
         });
         auth.removeAuth();
         throw {'message': GetKeys.keyUnuthorization};
@@ -346,6 +356,15 @@ class GraphQLHelper {
         }
       }
 
+         // handle error server not reached then redirect to screen message
+      if (result.exception.toString().contains('ServerException')) {
+        if (loadingKey != null) loadingC.setFalse(loadingKey);
+
+        Get.toNamed(RouteKeys().errorServerNoReacted);
+
+        throw {'message': GetKeys.keyServerTimeout};
+      }
+
       throw (rawException ?? {});
     } catch (e, i) {
       if (![GetKeys.keyNoOpen, GetKeys.keyUnuthorization]
@@ -358,6 +377,11 @@ class GraphQLHelper {
               'variables': {
                 ...variables,
                 ...(variables['password'] != null ? {'password': '*****'} : {})
+              },
+              'employees': {
+                'id': auth.vars.value.employeeId,
+                'name': auth.vars.value.employeeName,
+                'email': auth.vars.value.email,
               }
             },
             'errors': e
@@ -437,15 +461,17 @@ class GraphQLPlainHelper {
   }
 
   // Method to run GraphQL queries and mutations
-  Future<Map<String, dynamic>?> run(String queryString,
-      {Map<String, dynamic> variables = const {},
-      String? loadingKey,
-      String? validateKey,
-      bool? useToken = true,
-      bool isMutate = false,
-      bool showError = true,
-      bool useBranch = true,
-      Map<String, String> headers = const {}}) async {
+  Future<Map<String, dynamic>?> run(
+    String queryString, {
+    Map<String, dynamic> variables = const {},
+    String? loadingKey,
+    String? validateKey,
+    bool? useToken = true,
+    bool isMutate = false,
+    bool showError = true,
+    bool useBranch = true,
+    Map<String, String> headers = const {},
+  }) async {
     try {
       // Print query
       Logger().info({queryString, variables}, title: 'query vars');

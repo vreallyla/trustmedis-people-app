@@ -5,14 +5,11 @@ import 'package:simfonia_hcis/common/constants/loading_keys.dart';
 import 'package:simfonia_hcis/common/constants/routes_keys.dart';
 import 'package:simfonia_hcis/common/controllers/loading_controller.dart';
 import 'package:simfonia_hcis/common/widgets/buttons/button_text.dart';
-import 'package:simfonia_hcis/common/widgets/forms/combobox/input_combobox.dart';
-import 'package:simfonia_hcis/common/widgets/forms/combobox/models/combobox_model.dart';
 import 'package:simfonia_hcis/common/widgets/forms/input_text.dart';
 import 'package:simfonia_hcis/common/widgets/layouts/auth_scafold2.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
 import 'package:simfonia_hcis/modules/auth/screens/login/login_controller.dart';
-import 'package:simfonia_hcis/common/models/branch_model.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
 import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
 
@@ -65,33 +62,33 @@ class LoginScreen extends StatelessWidget {
           // END: PASSWORD
 
           // START: INPUT COMBOBOX
-          InputComboBox(
-            label: 'Unit Kerja',
-            placeholder: 'Pilih Unit Kerja',
-            prefixIcon: SvgPicture.asset(
-              Assets.iconBranch,
-              height: 16,
-              width: 16,
-            ),
-            prefixErrorIcon: SvgPicture.asset(
-              Assets.iconBranchError,
-              width: 16,
-            ),
-            hideSearchInput: true,
-            rules: const [InputComboBoxRules.required],
-            name: LoginController.kBranch,
-            formHelpers: controller.formHelpers,
-            values: controller.formHelpers
-                .getComboBoxValues(LoginController.kBranch),
-            data: BranchModel.data,
-            withoutEnterSpace: true,
-            onFilter: (_, __) async {
-              return ComboBoxModel.parseFromMap(
-                  valueKey: 'kode',
-                  labelKey: 'nama',
-                  data: await controller.branchOpts());
-            },
-          ),
+          // InputComboBox(
+          //   label: 'Unit Kerja',
+          //   placeholder: 'Pilih Unit Kerja',
+          //   prefixIcon: SvgPicture.asset(
+          //     Assets.iconBranch,
+          //     height: 16,
+          //     width: 16,
+          //   ),
+          //   prefixErrorIcon: SvgPicture.asset(
+          //     Assets.iconBranchError,
+          //     width: 16,
+          //   ),
+          //   hideSearchInput: true,
+          //   rules: const [InputComboBoxRules.required],
+          //   name: LoginController.kBranch,
+          //   formHelpers: controller.formHelpers,
+          //   values: controller.formHelpers
+          //       .getComboBoxValues(LoginController.kBranch),
+          //   data: BranchModel.data,
+          //   withoutEnterSpace: true,
+          //   onFilter: (_, __) async {
+          //     return ComboBoxModel.parseFromMap(
+          //         valueKey: 'kode',
+          //         labelKey: 'nama',
+          //         data: await controller.branchOpts());
+          //   },
+          // ),
           // END: INPUT COMBOBOX
 
           const MSpacingGap(

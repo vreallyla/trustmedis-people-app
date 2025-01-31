@@ -58,10 +58,10 @@ class DispensationApprovalDetailScreen extends StatelessWidget {
               isLoading: c.loading.value,
               employeeCode: c.employeeDetails[DispensationVars.employeeCode],
               employeeName: c.employeeDetails[DispensationVars.employeeName],
-              divisionName: (c.employeeDetails['divisi'] ?? {})['name'],
-              subDivisionName: (c.employeeDetails['subDivisi'] ?? {})['name'],
+              divisionName: (c.employeeDetails['divisi'] ?? {})['name']??'-',
+              subDivisionName: (c.employeeDetails['subDivisi'] ?? {})['name']??'-',
               dispensationId:
-                  (c.DispensationDetails['dispensation'] ?? {})['name'],
+                  (c.DispensationDetails['dispensation'] ?? {})['name']??'-',
               date: c.DispensationDetails['date'],
               countHour: kTotalHours,
               description: c.DispensationDetails[DispensationVars.description],

@@ -53,4 +53,15 @@ class MEmployeeQuery {
     }
 
     """;
+
+  static const details = r"""
+    query employeeDetails($id: ID!) {
+      employeeOne(id: $id) {
+        id
+        pegawaiNama
+        pegawaiSubDivisiId
+        pegawaiDivisiId
+      }
+    }
+  """;
 }

@@ -20,6 +20,7 @@ import 'package:simfonia_hcis/common/queries/branch_query.dart';
 import 'package:simfonia_hcis/common/utils/dialog_helpers.dart';
 import 'package:simfonia_hcis/common/utils/fcm_helpers.dart';
 import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
+import 'package:simfonia_hcis/common/utils/keyboard_helpers.dart';
 import 'package:simfonia_hcis/common/utils/log.dart';
 
 import 'package:simfonia_hcis/common/widgets/bottom_sheets/bottom_sheet_otp.dart';
@@ -32,6 +33,12 @@ class AuthController extends GetxController {
   final email = ''.obs;
   final password = ''.obs;
   final branch = ''.obs;
+  final otpValue = TextEditingController().obs;
+  final isOtpSubmitActive = true.obs;
+
+  final otpDurationInMinutes = 0.obs;
+
+  final isResetOtp = false.obs;
 
   // init graphql utils
   final gql = GraphQLHelper();
@@ -60,6 +67,8 @@ class AuthController extends GetxController {
       );
 
       if (fetch is! Map || fetch == null || fetch.keys.isEmpty) return false;
+
+      otpValue.value.text = '';
 
       DialogHelpers().run(
         DialogMessageModel(
@@ -111,6 +120,7 @@ class AuthController extends GetxController {
   }
 
   Future<bool> otpSubmit(String otp) async {
+    closeKeyboard();
     try {
       // exc: check branch code valid
       final String branchCode = branch.value;
@@ -122,7 +132,7 @@ class AuthController extends GetxController {
       final vars = {
         'email': email.value,
         'password': password.value,
-        'otp': otp,
+        'otp': otpValue.value.text,
         "deviceId": StorageController().getDeviceId(),
         "token": StorageController().getFcmCredentials(),
         "deviceInfo": await DeviceInfo.deviceName(),
@@ -151,12 +161,13 @@ class AuthController extends GetxController {
       final user = response['user'] ?? {};
       final roles = user['peran'] is Map ? [user['peran']] : [];
       final employee = user['pegawai'] ?? {};
-      final emailR = employee['pegawaiEmail'];
+      final emailR = user['email'];
       final name = employee['pegawaiNama'];
       final nik = employee['pegawaiNomor'];
-      final photo = (fetch['profilePhotoFile'] ?? {})['pathUrl'];
+      // final photo = (user['profilePhotoFile'] ?? {})['pathUrl'];
       final errorMsg = response['message'];
       final employeeId = user['pegawaiId'];
+      final photo = employee?['filePhoto']?['pathUrl'];
 
       if (errorMsg != null) {
         Logger().error(errorMsg.toString(), title: 'error validate');

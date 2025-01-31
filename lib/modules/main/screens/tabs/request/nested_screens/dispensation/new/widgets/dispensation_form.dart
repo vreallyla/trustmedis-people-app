@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+import 'package:iconify_design/iconify_design.dart';
 import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
 import 'package:simfonia_hcis/common/widgets/cards/card_with_head.dart';
 import 'package:simfonia_hcis/common/widgets/forms/combobox/input_combobox.dart';
@@ -10,9 +11,13 @@ import 'package:simfonia_hcis/common/widgets/forms/input_text.dart';
 import 'package:simfonia_hcis/common/widgets/forms/input_textarea.dart';
 import 'package:simfonia_hcis/common/widgets/forms/time/input_time.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_side.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
+import 'package:simfonia_hcis/common/widgets/typography/models/m_text_model.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/dispensation/new/dispensation_new_controller.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/dispensation/dispensation_vars.dart';
+import 'package:simfonia_hcis/styles/m_colors.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class DispensationForm extends StatelessWidget {
@@ -124,11 +129,54 @@ class DispensationForm extends StatelessWidget {
                       return ComboBoxModel.parseFromMap(
                           valueKey: 'id',
                           labelKey: 'name',
-                          othersKeys: ['type'],
+                          othersKeys: ['type', 'balance'],
                           data: await c.fetchDispensationTypes(q));
                     },
                   ),
                   // END: OVERTIME TYPE INPUT COMBOBOX
+
+                  // LABEL
+                  if (c.isDayType.value)
+                    MSpacingSide(
+                      bottomLevel: SpacingLevel.l2,
+                      child: Container(
+                        width: double.infinity,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: spacingList[SpacingLevel.l1_5]!,
+                          vertical: spacingList[SpacingLevel.l1]!,
+                        ),
+                        decoration: BoxDecoration(
+                          color: MColors.greenIHC.l3,
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(
+                              spacingList[SpacingLevel.l2]!,
+                            ),
+                          ),
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            IconifyIcon(
+                              icon: "tabler:calendar-event",
+                              color: MColors.greenIHC.l8,
+                              size: 16,
+                            ),
+                            const MSpacingGap(
+                              level: SpacingLevel.l0,
+                              symmetric: MSpacingType.horizontal,
+                            ),
+                            MText(
+                              text:
+                                  "Saldo Dispensasi: ${c.balanceDuration.value} ${c.isDayType.value ? 'Hari' : 'Jam'}",
+                              color: MColors.greenIHC.l8,
+                              isBold: true,
+                              level: MTextLevel.xs,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
 
                   // START: START INPUT DATE
                   if (c.isDayType.value)

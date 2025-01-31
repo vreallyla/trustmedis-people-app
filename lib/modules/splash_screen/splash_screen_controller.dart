@@ -99,10 +99,11 @@ class SplashScreenController extends GetxController {
 
       final roles = response['peran'] is Map ? [response['peran']] : [];
       final employee = response['pegawai'] ?? {};
-      final email = employee['pegawaiEmail'];
+      final email = response['email'];
       final name = employee['pegawaiNama'];
       final nik = employee['pegawaiNomor'];
-      final photo = (fetch['profilePhotoFile'] ?? {})['pathUrl'];
+      // final photo = (fetch['profilePhotoFile'] ?? {})['pathUrl'];
+      final photo = employee?['filePhoto']?['pathUrl'];
       final employeeId = response['pegawaiId'];
 
       // set to statemanagement

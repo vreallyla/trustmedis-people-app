@@ -52,8 +52,8 @@ class ForgotPasswordController extends GetxController {
       };
 
       // exc: check branch code valid
-      final String branchCode =
-          forgotPasswordForm.getComboBoxValues(kBranch)[0].value;
+      // final String branchCode =
+      //     forgotPasswordForm.getComboBoxValues(kBranch)[0].value;
 
       // if (!BranchModel().checkBranchValid(branchCode)) {
       //   dialog.add(
@@ -76,13 +76,13 @@ class ForgotPasswordController extends GetxController {
         useToken: false,
         showError: false,
         headers: {
-          'x-client-code': branchCode,
+          // 'x-client-code': branchCode,
         },
       );
 
       if (fetch is! Map || fetch == null || fetch.keys.isEmpty) return;
 
-      Logger().info({'x-client-code': branchCode}, title: 'branch data');
+      // Logger().info({'x-client-code': branchCode}, title: 'branch data');
 
       // DIALOG: VALID EMAIL -> OPEN OTP FORM
       DialogHelpers().run(

@@ -2,149 +2,84 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
-import 'package:simfonia_hcis/common/widgets/forms/date/input_date.dart';
-import 'package:simfonia_hcis/common/widgets/forms/input_text.dart';
 import 'package:simfonia_hcis/common/widgets/layouts/scafold_main.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_vars.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/profile_edit_controller.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_preview/profile_preview_vars.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/address_form.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/biodata_form.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/education_form.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/family_form.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/str_sip_form.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-class ProfileEditScreen extends StatefulWidget {
+class ProfileEditScreen extends StatelessWidget {
   const ProfileEditScreen({super.key});
 
   @override
-  State<ProfileEditScreen> createState() => _ProfileEditScreenState();
-}
-
-class _ProfileEditScreenState extends State<ProfileEditScreen> {
-  final controller = Get.put(ProfileEditController());
-
-  final kEmployeeNumb = ProfilePreviewVars.kEmployeNumb;
-  final kName = ProfilePreviewVars.kName;
-  final kDob = ProfilePreviewVars.kDateofBirth;
-  final kAge = ProfilePreviewVars.kAge;
-  final kPhoneNumb = ProfilePreviewVars.kPhoneNumber;
-  final kEmail = ProfilePreviewVars.kEmail;
-
-  @override
   Widget build(BuildContext context) {
-    final controller = Get.find<ProfileEditController>();
-    return PopScope(
-      canPop: false,
-      onPopInvoked: (_) {
-        if (_) {
-          return;
-        }
-        controller.closeScreen();
+    final c = Get.put(ProfileEditController());
+    final queryParams = Get.parameters; // Mendapatkan query params sebagai Map
+
+    Widget onWidgetActive() {
+      if (c.detailC.tabActive.value == ProfileDetailVars().tabs[0].value) {
+        return const BiodataForm();
+      }
+
+      if (c.detailC.tabActive.value == ProfileDetailVars().tabs[1].value) {
+        return const AddressForm();
+      }
+
+      if (c.detailC.tabActive.value == ProfileDetailVars().tabs[2].value) {
+        return const EducationDetail();
+      }
+
+      if (c.detailC.tabActive.value == ProfileDetailVars().tabs[5].value) {
+        return const FamilyForm();
+      }
+      if (c.detailC.tabActive.value == ProfileDetailVars().tabs[6].value) {
+        return const StrSipForm();
+      }
+
+      return const SizedBox();
+    }
+
+    return ScafoldMain(
+      title: queryParams['titleName'] ?? 'Edit Data',
+      backEvent: () {
+        c.detailC.onLoad();
+        Get.back();
       },
-      child: ScafoldMain(
-        title: 'Edit Profile',
-        backEvent: controller.closeScreen,
-        child: MSpacing(
-          level: SpacingLevel.l2,
-          child: Column(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Obx(
-                    () => Skeletonizer(
-                      enabled: controller.loadingPrev(),
-                      child: Column(
-                        children: [
-                          // START: EMPLOYEE NUMB
-                          InputText(
-                            rules: const [InputTextRules.required],
-                            formHelpers: controller.formHelpers,
-                            name: kEmployeeNumb,
-                            controller: controller.formHelpers
-                                .getTextController(kEmployeeNumb),
-                            label: 'Employee Number',
-                            isSmall: true,
-                            textInputAction: TextInputAction.next,
-                          ),
-                          // END: EMPLOYEE NUMB
-
-                          // START: NAME
-                          InputText(
-                            rules: const [InputTextRules.required],
-                            formHelpers: controller.formHelpers,
-                            name: kName,
-                            controller:
-                                controller.formHelpers.getTextController(kName),
-                            label: 'Name',
-                            textInputAction: TextInputAction.none,
-                            isSmall: true,
-                          ),
-                          // END: NAME
-
-                          // START: INPUT DATE
-                          InputDate(
-                            name: kDob,
-                            rules: const [InputDateRules.required],
-                            label: 'Date of Birth',
-                            isSmall: true,
-                            formHelpers: controller.formHelpers,
-                            value: controller.formHelpers.getDateValues(kDob),
-                          ),
-                          // END: INPUT DATE
-
-                          // START: AGE
-                          InputText(
-                            formHelpers: controller.formHelpers,
-                            name: kAge,
-                            controller:
-                                controller.formHelpers.getTextController(kAge),
-                            label: 'Age',
-                            disabled: true,
-                            textInputAction: TextInputAction.none,
-                            isSmall: true,
-                          ),
-                          // END: AGE
-
-                          // START: PHONE NUMBER
-                          InputText(
-                            rules: const [InputTextRules.required],
-                            formHelpers: controller.formHelpers,
-                            name: kPhoneNumb,
-                            controller: controller.formHelpers
-                                .getTextController(kPhoneNumb),
-                            label: 'Phone Number',
-                            textInputAction: TextInputAction.none,
-                            isSmall: true,
-                          ),
-                          // END: PHONE NUMBER
-
-                          // START: EMAIL
-                          InputText(
-                            rules: const [InputTextRules.required],
-                            formHelpers: controller.formHelpers,
-                            name: kEmail,
-                            controller: controller.formHelpers
-                                .getTextController(kEmail),
-                            label: 'Email',
-                            textInputAction: TextInputAction.none,
-                            isSmall: true,
-                          ),
-                          // END: EMAIL
-                        ],
-                      ),
+      child: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(spacingList[SpacingLevel.l2]!),
+                child: Obx(
+                  () => Skeletonizer(
+                      enabled: c.detailC.isLoading.value,
+                      child: onWidgetActive()),
+                ),
+              ),
+            ),
+          ),
+          Obx(
+            () => c.detailC.isLoading.value
+                ? const SizedBox()
+                : Container(
+                    padding: EdgeInsets.all(spacingList[SpacingLevel.l2]!),
+                    width: double.infinity,
+                    child: ButtonPrimary(
+                      level: ButtonLevel.md,
+                      onPressed: c.onSubmit,
+                      isLoading: c.isLoading.value,
+                      textButton: 'Simpan',
                     ),
                   ),
-                ),
-              ),
-              Obx(
-                () => ButtonPrimary(
-                  textButton: 'Save Changes',
-                  isLoading: controller.loadingSubmit(),
-                  width: double.infinity,
-                  onPressed: controller.onSubmit,
-                ),
-              ),
-            ],
           ),
-        ),
+        ],
       ),
     );
   }

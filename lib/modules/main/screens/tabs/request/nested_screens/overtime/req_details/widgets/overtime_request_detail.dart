@@ -138,13 +138,13 @@ class OvertimeReqDetails extends StatelessWidget {
                   // DIVISI
                   CardRowDetail(
                     label: OvertimeLabel.divisionName,
-                    value: (c.employeeDetails['divisi'] ?? {})['name'],
+                    value: (c.employeeDetails['divisi'] ?? {})['name'] ??'-',
                   ),
 
                   // SUB DIVISI
                   CardRowDetail(
                     label: OvertimeLabel.subDivisionName,
-                    value: (c.employeeDetails['subDivisi'] ?? {})['name'],
+                    value: (c.employeeDetails['subDivisi'] ?? {})['name'] ??'-',
                   ),
 
                   // JENIS

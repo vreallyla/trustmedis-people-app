@@ -11,6 +11,9 @@ import 'package:simfonia_hcis/common/widgets/forms/combobox/widgets/combobox_inp
 import 'package:simfonia_hcis/common/widgets/forms/combobox/widgets/combobox_opt.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/m_spacing.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
+import 'package:simfonia_hcis/common/widgets/typography/models/m_text_model.dart';
+import 'package:simfonia_hcis/common/widgets/typography/models/typography_model.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class InputComboBoxDialog extends StatefulWidget {
@@ -198,34 +201,44 @@ class _InputComboBoxDialogState extends State<InputComboBoxDialog> {
                                 level: SpacingLevel.l2,
                                 child: Skeletonizer(
                                   enabled: controller.isLoading.value,
-                                  child: ListView.builder(
-                                      padding: EdgeInsets.zero,
-                                      scrollDirection: Axis.vertical,
-                                      shrinkWrap: true,
-                                      itemCount: controller.isLoading.value
-                                          ? rowLoading
-                                          : controller.data.length,
-                                      itemBuilder:
-                                          (BuildContext context, int index) {
-                                        return Obx(
-                                          () => ComboBoxOpt(
-                                              useCheckIcon: widget.isMulti,
-                                              onPressed: () => onChoose(
-                                                  controller.data[index]),
-                                              isActive:
-                                                  controller.isLoading.value
+                                  child: !controller.isLoading.value &&
+                                          controller.data.isEmpty
+                                      ? Center(
+                                          child: MText(
+                                            text: 'Tidak ada pilihan',
+                                            level: MTextLevel.sm,
+                                            color: typographyMiddleColor,
+                                          ),
+                                        )
+                                      : ListView.builder(
+                                          padding: EdgeInsets.zero,
+                                          scrollDirection: Axis.vertical,
+                                          shrinkWrap: true,
+                                          itemCount: controller.isLoading.value
+                                              ? rowLoading
+                                              : controller.data.length,
+                                          itemBuilder: (BuildContext context,
+                                              int index) {
+                                            return Obx(
+                                              () => ComboBoxOpt(
+                                                  useCheckIcon: widget.isMulti,
+                                                  onPressed: () => onChoose(
+                                                      controller.data[index]),
+                                                  isActive: controller
+                                                          .isLoading.value
                                                       ? false
                                                       : controller.valuesTemp
                                                           .map((e) => e.value)
                                                           .contains(controller
                                                               .data[index]
                                                               .value),
-                                              text: controller.isLoading.value
-                                                  ? 'Central African Republic'
-                                                  : controller
-                                                      .data[index].label),
-                                        );
-                                      }),
+                                                  text: controller
+                                                          .isLoading.value
+                                                      ? 'Central African Republic'
+                                                      : controller
+                                                          .data[index].label),
+                                            );
+                                          }),
                                 ),
                               ),
                             ),

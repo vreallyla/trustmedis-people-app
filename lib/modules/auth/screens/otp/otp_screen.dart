@@ -3,11 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:simfonia_hcis/common/widgets/layouts/auth_scafold2.dart';
-import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
 import 'package:simfonia_hcis/modules/auth/controllers/auth_controller.dart';
 import 'package:simfonia_hcis/styles/m_colors.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
 import 'package:simfonia_hcis/common/widgets/badge/badge_basic.dart';
@@ -41,6 +39,7 @@ class _OtpScreenState extends State<OtpScreen> {
   void initState() {
     countdownEvent();
     super.initState();
+    authC.otpValue.value.text = '';
   }
 
   @override
@@ -50,7 +49,8 @@ class _OtpScreenState extends State<OtpScreen> {
   }
 
   void countdownEvent() {
-    countdown = 30;
+    // SET COUNTDOWN BASED DB CONFIG
+    countdown = authC.otpDurationInMinutes.value * 60;
 
     const oneSec = Duration(seconds: 1);
     timer = Timer.periodic(
@@ -81,6 +81,10 @@ class _OtpScreenState extends State<OtpScreen> {
     });
 
     if (!isSuccess) return;
+    authC.isResetOtp.value = true;
+    setState(() {
+      otpInvalid = false;
+    });
 
     timer.cancel();
     countdownEvent();
@@ -111,34 +115,64 @@ class _OtpScreenState extends State<OtpScreen> {
         spaceLogoNContent: 60,
         child: Column(
           children: [
-            OtpTextField(
-              numberOfFields: 5,
-              keyboardType: TextInputType.text,
-              //set to true to show as box or false to show as dash
-              showFieldAsBox: true,
-              fieldWidth: 44,
-              fieldHeight: 44,
-              clearText: true,
-              borderRadius: BorderRadius.circular(8),
-              margin: const EdgeInsets.only(right: 16.0),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 6.0),
-              focusedBorderColor:
-                  otpInvalid ? MColors.red.l4 : MColors.greenIHC.l6,
-              borderColor: otpInvalid ? MColors.red.l6 : MColors.grey.l4,
-              enabledBorderColor: otpInvalid ? MColors.red.l6 : MColors.grey.l4,
-              showCursor: false,
-              autoFocus: true,
-              textStyle: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.w600,
-              ),
-              onSubmit: (String verificationCode) {
-                Logger().info(verificationCode, title: 'submit otp');
-                setState(() {
-                  otpCode = verificationCode;
-                });
-              }, // end onSubmit
+            Obx(
+              () => TextField(
+                  onChanged: (value) {
+                    authC.isOtpSubmitActive.value = value.length < 5;
+                  },
+                  onSubmitted: (_) => submitEvent(),
+                  autofocus: true,
+                  autocorrect: false,
+                  textAlign: TextAlign.center,
+                  controller: authC.otpValue.value,
+                  style: const TextStyle(
+                    // fontWeight: FontWeight.w600,
+                    fontSize: 16,
+                    height: 1.14,
+                  ),
+                  decoration: InputDecoration(
+                    hintText: 'Masukkan Kode OTP',
+                    enabledBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: MColors.grey.l3),
+                    ),
+                  )),
             ),
+            // OtpTextField(
+            //   numberOfFields: 5,
+            //   keyboardType: TextInputType.text,
+            //   //set to true to show as box or false to show as dash
+            //   showFieldAsBox: true,
+            //   fieldWidth: 44,
+            //   fieldHeight: 44,
+            //   clearText: authC.isResetOtp.value,
+            //   borderRadius: BorderRadius.circular(8),
+            //   margin: const EdgeInsets.only(right: 16.0),
+            //   contentPadding: const EdgeInsets.symmetric(horizontal: 6.0),
+            //   focusedBorderColor:
+            //       otpInvalid ? MColors.red.l4 : MColors.greenIHC.l6,
+            //   borderColor: otpInvalid ? MColors.red.l6 : MColors.grey.l4,
+            //   enabledBorderColor: otpInvalid ? MColors.red.l6 : MColors.grey.l4,
+            //   showCursor: false,
+            //   autoFocus: true,
+            //   textStyle: const TextStyle(
+            //     fontSize: 24,
+            //     fontWeight: FontWeight.w600,
+            //   ),
+            //   onCodeChanged: (value) {
+            //     if (value.isNotEmpty) {
+            //       authC.isResetOtp.value = false;
+            //       setState(() {
+            //         otpInvalid = false;
+            //       });
+            //     }
+            //   },
+            //   onSubmit: (String verificationCode) {
+            //     Logger().info(verificationCode, title: 'submit otp');
+            //     setState(() {
+            //       otpCode = verificationCode;
+            //     });
+            //   }, // end onSubmit
+            // ),
 
             // START: GAP
             if (otpInvalid)
@@ -200,10 +234,15 @@ class _OtpScreenState extends State<OtpScreen> {
             ),
             // END: GAP
 
+            const MSpacingGap(
+              level: SpacingLevel.l3,
+            ),
+
             // START: BUTTON VERIFY
             ButtonPrimary(
               isLoading: loadSubmitBtn,
-              isDisabled: isSubmitBtnDisabled(),
+              isDisabled:
+                  isSubmitBtnDisabled() || authC.isOtpSubmitActive.value,
               width: double.infinity,
               textButton: 'Verifikasi',
               onPressed: submitEvent,

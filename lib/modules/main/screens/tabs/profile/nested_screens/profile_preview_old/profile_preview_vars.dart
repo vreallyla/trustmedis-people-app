@@ -1,11 +1,11 @@
 import 'package:collection/collection.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_preview/profile_preview_model.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_preview_old/profile_preview_model.dart';
 
 class ProfilePreviewVars {
-  static String kEmployeNumb = 'employee_number';
-  static String kName = 'name';
-  static String kDateofBirth = 'date_of_birth';
-  static String kAge = 'age';
+  static String kEmployeNumb = 'pegawaiNomor';
+  static String kName = 'pegawaiNama';
+  static String kDateofBirth = 'pegawaiTglLahir';
+  static String kAge = 'umur';
   static String kPhoneNumber = 'phone_number';
   static String kEmail = 'email';
 

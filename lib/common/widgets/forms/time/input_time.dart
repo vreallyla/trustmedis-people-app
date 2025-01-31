@@ -23,6 +23,7 @@ class InputTime extends StatefulWidget {
     this.withBottomSheet = false,
     this.isSmall = false,
     this.hideLabel = false,
+    this.disabled = false,
     this.placeholder,
     this.formHelpers,
     this.minTime,
@@ -32,6 +33,7 @@ class InputTime extends StatefulWidget {
   });
 
   final String name;
+  final bool disabled;
   final String label;
   final bool withoutEnterSpace;
   final bool withBottomSheet;
@@ -178,6 +180,8 @@ class _InputTimeState extends State<InputTime> {
                     left: 16,
                     right: 12,
                   ),
+                  backgroundColor:
+                      widget.disabled ? MColors.grey.l1 : Colors.white,
                   side: BorderSide(
                     width: 1,
                     color: widget.formHelpers != null &&
@@ -193,9 +197,11 @@ class _InputTimeState extends State<InputTime> {
                     ),
                   ),
                 ),
-                onPressed: widget.withBottomSheet
-                    ? onOpenDateBottomSheet
-                    : onOpenTimePicker,
+                onPressed: widget.disabled
+                    ? null
+                    : (widget.withBottomSheet
+                        ? onOpenDateBottomSheet
+                        : onOpenTimePicker),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

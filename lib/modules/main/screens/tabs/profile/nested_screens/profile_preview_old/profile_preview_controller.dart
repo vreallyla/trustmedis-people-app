@@ -9,7 +9,7 @@ import 'package:simfonia_hcis/common/queries/profile_query.dart';
 import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
 import 'package:simfonia_hcis/common/utils/toast_helpers.dart';
 
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_preview/profile_preview_vars.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_preview_old/profile_preview_vars.dart';
 import 'package:intl/intl.dart';
 
 class ProfilePreviewController extends GetxController {
@@ -61,7 +61,7 @@ class ProfilePreviewController extends GetxController {
     });
 
     authC.vars.update((val) {
-      val?.name = name;
+      val?.employeeName = name;
       val?.email = email;
     });
   }

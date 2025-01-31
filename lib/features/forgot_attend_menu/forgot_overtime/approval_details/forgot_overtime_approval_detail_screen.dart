@@ -34,8 +34,8 @@ class ForgotOvertimeApprovalDetailScreen extends StatelessWidget {
           isLoading: c.loading.value,
           employeeCode: c.employeeDetails[ForgotOvertimeVars.employeeCode],
           employeeName: c.employeeDetails[ForgotOvertimeVars.employeeName],
-          division: (c.employeeDetails['divisi'] ?? {})['name'],
-          subDivision: (c.employeeDetails['subDivisi'] ?? {})['name'],
+          division: (c.employeeDetails['divisi'] ?? {})['name'] ?? '-',
+          subDivision: (c.employeeDetails['subDivisi'] ?? {})['name'] ?? '-',
           checkinTime: c.forgotOvertimeDetails[ForgotOvertimeVars.checkinTime],
           checkoutTime:
               c.forgotOvertimeDetails[ForgotOvertimeVars.checkoutTime],

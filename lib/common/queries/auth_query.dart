@@ -18,11 +18,16 @@ abstract class AuthQuery {
           pegawaiNama
           pegawaiNomor 
           pegawaiEmail
+          pegawaiSubDivisiId
+          pegawaiDivisiId
           divisi {
             name
           }
           subDivisi {
             name
+          }
+          filePhoto {
+            pathUrl
           }
         }
         peran {
@@ -62,6 +67,7 @@ abstract class AuthQuery {
         ... on AuthUserResponse {
           token
           user {
+            email
             pegawaiId
             profilePhotoUrl
             profilePhotoFile {
@@ -72,6 +78,12 @@ abstract class AuthQuery {
               pegawaiNama
               pegawaiNomor
               pegawaiEmail
+              pegawaiSubDivisiId
+              pegawaiDivisiId
+              filePhotoId
+              filePhoto {
+                pathUrl
+              }
             }
             peran {
               createdAt
@@ -125,6 +137,8 @@ abstract class AuthQuery {
           pegawaiNama
           pegawaiNomor 
           pegawaiEmail
+          pegawaiSubDivisiId
+          pegawaiDivisiId
         }
          peran {
           createdAt

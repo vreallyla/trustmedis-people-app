@@ -1,0 +1,135 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:simfonia_hcis/common/constants/routes_keys.dart';
+import 'package:simfonia_hcis/common/utils/log.dart';
+import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
+import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
+
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_controller.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_vars.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/widgets/address_detail.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/widgets/biodata_detail.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/widgets/education_detail.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/widgets/family_detail.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/widgets/profile_header.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/widgets/profile_tabs.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/widgets/str_sip_detail.dart';
+
+class ProfileDetailScreen extends StatelessWidget {
+  const ProfileDetailScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Get.put(ProfileDetailController());
+
+    Widget bodyTab(String active) {
+      Logger().info('Active Tab run: $active');
+      // DATA DIRI
+      if (active == ProfileDetailVars().tabs[0].value) {
+        return const BiodataDetail();
+      }
+
+// CONTACT & ADDRESS
+      if (active == ProfileDetailVars().tabs[1].value) {
+        return const AddressDetail();
+      }
+
+// EDUCATION
+      if (active == ProfileDetailVars().tabs[2].value) {
+        return const EducationDetail();
+      }
+
+      // FAMILY RECORD
+      if (active == ProfileDetailVars().tabs[5].value) {
+        return const FamilyDetail();
+      }
+      
+      // STR & SIP
+      if (active == ProfileDetailVars().tabs[6].value) {
+        return const StrSipDetail();
+      }
+
+      return const SizedBox();
+    }
+
+    void onRedirectTo() {
+      String titleName = 'Edit Profile';
+
+// CONTACT & ADDRESS
+      if (c.tabActive == ProfileDetailVars().tabs[1].value) {
+        titleName = 'Edit Kontak & Alamat';
+      }
+
+      // EDUCATION
+      if (c.tabActive == ProfileDetailVars().tabs[2].value) {
+        titleName = 'Detil Pendidikan';
+      }
+
+      // FAMILY RECORD
+      if (c.tabActive == ProfileDetailVars().tabs[5].value) {
+        titleName = 'Detil Data Keluarga';
+      }
+
+      // STR & SIP
+      if (c.tabActive == ProfileDetailVars().tabs[6].value) {
+        titleName = 'Detil STR dan SIP';
+      }
+
+      Get.toNamed(RouteKeys().profileEdit, parameters: {
+        'tabActive': c.tabActive.value,
+        'titleName': titleName,
+      });
+    }
+
+    return Scaffold(
+      body: RefreshIndicator(
+        onRefresh: c.onLoad,
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          scrollDirection: Axis.vertical,
+          child: Column(
+            children: [
+              SizedBox(
+                width: double.infinity,
+                height: Get.height,
+                child: Column(
+                  children: [
+                    const ProfileHeader(),
+                    const ProfileTabs(),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Container(
+                          width: double.infinity,
+                          padding:
+                              EdgeInsets.all(spacingList[SpacingLevel.l2]!),
+                          child: Obx(() => bodyTab(c.tabActive.value)),
+                        ),
+                      ),
+                    ),
+                    Obx(() {
+                      if (!c.isLoading.value) {
+                        return Container(
+                          padding:
+                              EdgeInsets.all(spacingList[SpacingLevel.l2]!),
+                          width: double.infinity,
+                          child: ButtonPrimary(
+                            level: ButtonLevel.md,
+                            onPressed: onRedirectTo,
+                            textButton:
+                                c.isCreate.value ? 'Tambah Data' : 'Ubah',
+                          ),
+                        );
+                      }
+
+                      return const SizedBox();
+                    }),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

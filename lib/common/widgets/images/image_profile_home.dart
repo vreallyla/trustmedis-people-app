@@ -43,7 +43,7 @@ class ImageProfileHome extends StatelessWidget {
                 child: MText(
                   color: Colors.white,
                   isElipsis: true,
-                  text: (authC.vars.value.name ?? 'Annon'),
+                  text: (authC.vars.value.employeeName ?? 'Annon'),
                   level: MTextLevel.lg,
                   isBold: true,
                 ),

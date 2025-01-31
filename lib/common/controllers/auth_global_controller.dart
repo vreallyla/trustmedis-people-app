@@ -49,9 +49,9 @@ class AuthCredentialController extends GetxController {
     String? photo,
   }) {
     vars.update((val) {
-      val?.photo = photo;
-      val?.email = email;
-      val?.name = name;
+      if (photo != null) val?.photo = photo;
+      if (email != null) val?.email = email;
+      val?.employeeName = name;
     });
   }
 
@@ -78,7 +78,7 @@ class AuthCredentialController extends GetxController {
 
       val?.token = token;
       val?.employeeId = employeeId;
-      val?.name = name;
+      val?.employeeName = name;
       val?.email = email;
       val?.nik = nik;
       val?.photo = photo;

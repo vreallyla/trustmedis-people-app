@@ -189,9 +189,9 @@ class LeaveNewController extends GetxController {
     formHelpers.getTextController(LeaveVars.employeeName).text =
         fetch['pegawai']['pegawaiNama'];
     formHelpers.getTextController(LeaveVars.divisionName).text =
-        fetch['pegawai']['divisi']['name'];
+        fetch['pegawai']['divisi']?['name'] ?? '-';
     formHelpers.getTextController(LeaveVars.subDivisionName).text =
-        fetch['pegawai']['subDivisi']['name'];
+        fetch['pegawai']?['subDivisi']?['name'] ?? '-';
 
     isLoadDataPending.value = false;
   }

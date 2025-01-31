@@ -61,7 +61,7 @@ class PermissionConfirmController extends GetxController {
     });
 
     authC.vars.update((val) {
-      val?.name = name;
+      val?.employeeName = name;
       val?.email = email;
     });
   }

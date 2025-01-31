@@ -140,7 +140,6 @@ class ForgotAttendForm extends StatelessWidget {
                     placeholder: 'Pilih Tanggal',
                   ),
                   // END: INPUT DATE
-
                   // START: INPUT DATE
                   InputDate(
                     name: kExitDate,
@@ -163,11 +162,24 @@ class ForgotAttendForm extends StatelessWidget {
                       Expanded(
                         child: InputTime(
                           name: kCheckinTime,
+                          disabled:
+                              c.formHelpers.getComboBoxValues('type').isEmpty ||
+                                  c.formHelpers
+                                          .getComboBoxValues('type')[0]
+                                          .value ==
+                                      'Lupa jam keluar',
                           withBottomSheet: true,
                           label: ForgotAttendLabel.checkinTime,
                           isSmall: true,
                           formHelpers: c.formHelpers,
-                          rules: const [InputTimeRules.required],
+                          rules:
+                              c.formHelpers.getComboBoxValues('type').isEmpty ||
+                                      c.formHelpers
+                                              .getComboBoxValues('type')[0]
+                                              .value ==
+                                          'Lupa jam masuk'
+                                  ? [InputTimeRules.required]
+                                  : [],
                           value: c.formHelpers.getTimeValues(kCheckinTime),
                           placeholder: 'Pilih Jam',
                         ),
@@ -185,10 +197,23 @@ class ForgotAttendForm extends StatelessWidget {
                       Expanded(
                         child: InputTime(
                           name: kCheckoutTime,
+                          disabled:
+                              c.formHelpers.getComboBoxValues('type').isEmpty ||
+                                  c.formHelpers
+                                          .getComboBoxValues('type')[0]
+                                          .value ==
+                                      'Lupa jam masuk',
                           withBottomSheet: true,
                           label: ForgotAttendLabel.checkoutTime,
                           isSmall: true,
-                          rules: const [InputTimeRules.required],
+                          rules:
+                              c.formHelpers.getComboBoxValues('type').isEmpty ||
+                                      c.formHelpers
+                                              .getComboBoxValues('type')[0]
+                                              .value ==
+                                          'Lupa jam keluar'
+                                  ? [InputTimeRules.required]
+                                  : [],
                           formHelpers: c.formHelpers,
                           value: c.formHelpers.getTimeValues(kCheckoutTime),
                           placeholder: 'Pilih Jam',

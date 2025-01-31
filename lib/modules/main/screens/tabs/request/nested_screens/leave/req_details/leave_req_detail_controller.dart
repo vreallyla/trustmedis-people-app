@@ -8,6 +8,7 @@ import 'package:simfonia_hcis/common/queries/transactions/requests/r_leave_query
 
 import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
 import 'package:simfonia_hcis/common/utils/location_helpers.dart';
+import 'package:simfonia_hcis/common/utils/log.dart';
 
 class LeaveReqDetailController extends GetxController {
   final loading = true.obs;
@@ -52,32 +53,40 @@ class LeaveReqDetailController extends GetxController {
   }
 
   Future<void> getDetails({bool withLoading = true}) async {
-    final String? id = Get.parameters['id'];
+    try {
+      final String? id = Get.parameters['id'];
 
-    if (withLoading) loading.value = true;
+      if (withLoading) loading.value = true;
 
-    if (id == null) {
-      await Future.delayed(const Duration(milliseconds: 500));
-      Get.offNamed(RouteKeys().errorNotFound);
-      return;
+      if (id == null) {
+        await Future.delayed(const Duration(milliseconds: 500));
+        Get.offNamed(RouteKeys().errorNotFound);
+        return;
+      }
+
+      final fetch = await gql.run(RLeaveQuery.reqOne, variables: {'id': id});
+
+      if (fetch is! Map || fetch == null || fetch.keys.isEmpty) return;
+
+      if (fetch['__typename'] != 'LeaveRequest') {
+        Get.offNamed(RouteKeys().errorNotFound);
+        return;
+      }
+
+      employeeDetails.value = fetch['employee'] ?? {};
+      final approval = fetch['approvals'] ?? [];
+      details.value = {
+        ...(fetch),
+        "comment": approval.runtimeType == List && approval.isNotEmpty
+            ? ((fetch['approvals'] ?? [])[0] ?? {})['comment'] ?? '-'
+            : '-'
+      };
+
+      if (withLoading) loading.value = false;
+    } catch (e) {
+      Logger().error({'message': e.toString()});
+      Get.back();
     }
-
-    final fetch = await gql.run(RLeaveQuery.reqOne, variables: {'id': id});
-
-    if (fetch is! Map || fetch == null || fetch.keys.isEmpty) return;
-
-    if (fetch['__typename'] != 'LeaveRequest') {
-      Get.offNamed(RouteKeys().errorNotFound);
-      return;
-    }
-
-    employeeDetails.value = fetch['employee'] ?? {};
-    details.value = {
-      ...(fetch),
-      "comment": ((fetch['approvals'] ?? [])[0] ?? {})['comment'] ?? '-'
-    };
-
-    if (withLoading) loading.value = false;
   }
 
   // Function to handle location check event

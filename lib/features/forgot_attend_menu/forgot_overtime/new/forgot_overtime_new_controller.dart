@@ -42,6 +42,7 @@ class ForgotOvertimeNewController extends GetxController {
   final isLoadDataPending = true.obs;
   final isSubmitData = false.obs;
 
+  late Worker _everType;
   late Worker _everStartTime;
   late Worker _everEndTime;
   late Worker _everStartDate;
@@ -53,6 +54,18 @@ class ForgotOvertimeNewController extends GetxController {
 
     super.onInit();
 
+    _everType = ever(formHelpers.formData[ForgotOvertimeVars.type], (_) {
+      formHelpers.removeValidateMessage(ForgotOvertimeVars.checkinTime);
+      formHelpers.removeValidateMessage(ForgotOvertimeVars.checkoutTime);
+      if ((_ as List<ComboBoxModel>).isEmpty) {
+        formHelpers.formData[ForgotOvertimeVars.checkinTime].value = null;
+        formHelpers.formData[ForgotOvertimeVars.checkoutTime].value = null;
+      } else if ((_ as List<ComboBoxModel>)[0].value == 'Lupa Jam Masuk') {
+        formHelpers.formData[ForgotOvertimeVars.checkoutTime].value = null;
+      } else if ((_ as List<ComboBoxModel>)[0].value == 'Lupa Jam Keluar') {
+        formHelpers.formData[ForgotOvertimeVars.checkinTime].value = null;
+      }
+    });
     _everStartTime =
         ever(formHelpers.formData[ForgotOvertimeVars.checkinTime], (_) {
       if (checkTimeInputInvalid()) {
@@ -87,6 +100,7 @@ class ForgotOvertimeNewController extends GetxController {
     Logger().error(authC.vars.value.token);
 
     _everStartTime.dispose();
+    _everType.dispose();
     _everEndTime.dispose();
     formHelpers.reset();
     _everStartDate.dispose();
@@ -161,9 +175,9 @@ class ForgotOvertimeNewController extends GetxController {
     formHelpers.getTextController(ForgotOvertimeVars.employeeName).text =
         fetch['pegawai']['pegawaiNama'];
     formHelpers.getTextController(ForgotOvertimeVars.divisionName).text =
-        (fetch['pegawai']['divisi'] ?? {})['name'];
+        (fetch['pegawai']['divisi'] ?? {})['name']??'-';
     formHelpers.getTextController(ForgotOvertimeVars.subDivisionName).text =
-        (fetch['pegawai']['subDivisi'] ?? {})['name'];
+        (fetch['pegawai']['subDivisi'] ?? {})['name']??'-';
 
     isLoadDataPending.value = false;
   }

@@ -94,7 +94,7 @@ class ProfileSliderHeader extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             MTextHeading(
-                              text: authC.vars.value.name ?? 'noname',
+                              text: authC.vars.value.employeeName ?? 'noname',
                               color: Colors.white,
                               level: MTextHeadingLevel.l4,
                             ),

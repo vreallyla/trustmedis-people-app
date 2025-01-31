@@ -6,7 +6,7 @@ import 'package:simfonia_hcis/modules/main/screens/main_screen.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/medical_report_edit/medical_report_edit.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/medical_report/medical_report_screen.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/profile_edit_screen.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_preview/profile_preview_screen.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_screen.dart';
 import 'package:simfonia_hcis/modules/notification/notification_screen.dart';
 import 'package:simfonia_hcis/modules/splash_screen/splash_screen.dart';
 import 'package:simfonia_hcis/modules/onboarding/onboarding_screen.dart';
@@ -29,6 +29,7 @@ class ScreenRoutes {
           name: keys.onboarding,
           page: () => const OnboardingScreen(),
         ),
+       
         GetPage(
           name: keys.auth,
           page: () => const AuthScreen(),
@@ -43,7 +44,7 @@ class ScreenRoutes {
         ),
         GetPage(
           name: keys.profilePreview,
-          page: () => const ProfilePreviewScreen(),
+          page: () => const ProfileDetailScreen(),
         ),
         GetPage(
           name: keys.profileEdit,

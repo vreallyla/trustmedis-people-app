@@ -42,6 +42,7 @@ class ForgotAttendNewController extends GetxController {
   final isLoadDataPending = true.obs;
   final isSubmitData = false.obs;
 
+  late Worker _everType;
   late Worker _everStartTime;
   late Worker _everEndTime;
   late Worker _everStartDate;
@@ -53,6 +54,18 @@ class ForgotAttendNewController extends GetxController {
 
     super.onInit();
 
+    _everType = ever(formHelpers.formData[ForgotAttendVars.type], (_) {
+      formHelpers.removeValidateMessage(ForgotAttendVars.checkinTime);
+      formHelpers.removeValidateMessage(ForgotAttendVars.checkoutTime);
+      if ((_ as List<ComboBoxModel>).isEmpty) {
+        formHelpers.formData[ForgotAttendVars.checkinTime].value = null;
+        formHelpers.formData[ForgotAttendVars.checkoutTime].value = null;
+      } else if ((_ as List<ComboBoxModel>)[0].value == 'Lupa jam masuk') {
+        formHelpers.formData[ForgotAttendVars.checkoutTime].value = null;
+      } else if ((_ as List<ComboBoxModel>)[0].value == 'Lupa jam keluar') {
+        formHelpers.formData[ForgotAttendVars.checkinTime].value = null;
+      }
+    });
     _everStartTime =
         ever(formHelpers.formData[ForgotAttendVars.checkinTime], (_) {
       if (checkTimeInputInvalid()) {
@@ -84,7 +97,7 @@ class ForgotAttendNewController extends GetxController {
   @override
   void onClose() {
     Logger().error(authC.vars.value.token);
-
+    _everType.dispose();
     _everStartTime.dispose();
     _everEndTime.dispose();
     formHelpers.reset();
@@ -157,9 +170,9 @@ class ForgotAttendNewController extends GetxController {
     formHelpers.getTextController(ForgotAttendVars.employeeName).text =
         fetch['pegawai']['pegawaiNama'];
     formHelpers.getTextController(ForgotAttendVars.divisionName).text =
-        (fetch['pegawai']['divisi'] ?? {})['name'];
+        (fetch['pegawai']['divisi'] ?? {})['name'] ?? '-';
     formHelpers.getTextController(ForgotAttendVars.subDivisionName).text =
-        (fetch['pegawai']['subDivisi'] ?? {})['name'];
+        (fetch['pegawai']['subDivisi'] ?? {})['name'] ?? '-';
 
     isLoadDataPending.value = false;
   }

@@ -27,10 +27,11 @@ class ScafoldMain extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
+        surfaceTintColor: MColors.blueIHC.l6,
         backgroundColor: Colors.white,
         actions: actions,
         leading: backEvent == null
-            ? null
+            ? const SizedBox()
             : TextButton(
                 style: TextButton.styleFrom(
                   padding: EdgeInsets.zero,

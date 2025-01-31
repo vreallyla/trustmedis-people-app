@@ -88,10 +88,10 @@ void main() async {
           'https://e15f7c5e074e8d52696c39371aaae004@o142167.ingest.us.sentry.io/4507880805236736';
       // Set tracesSampleRate to 1.0 to capture 100% of transactions for tracing.
       // We recommend adjusting this value in production.
-      options.tracesSampleRate = 1.0;
+      options.tracesSampleRate = 0.1;
       // The sampling rate for profiling is relative to tracesSampleRate
       // Setting to 1.0 will profile 100% of sampled transactions:
-      options.profilesSampleRate = 1.0;
+      options.profilesSampleRate = 0.1;
     },
     appRunner: () {
       // Initialize the locale data

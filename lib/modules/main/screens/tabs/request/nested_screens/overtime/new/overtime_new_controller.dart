@@ -218,9 +218,9 @@ class OvertimeNewController extends GetxController {
     formHelpers.getTextController(OvertimeVars.employeeName).text =
         fetch['pegawai']['pegawaiNama'];
     formHelpers.getTextController(OvertimeVars.divisionName).text =
-        (fetch['pegawai']['divisi'] ?? {})['name'];
+        (fetch['pegawai']['divisi'] ?? {})['name']??'-';
     formHelpers.getTextController(OvertimeVars.subDivisionName).text =
-        (fetch['pegawai']['subDivisi'] ?? {})['name'];
+        (fetch['pegawai']['subDivisi'] ?? {})['name']??'-';
 
     isLoadDataPending.value = false;
   }

@@ -45,6 +45,8 @@ class DispensationNewController extends GetxController {
   final isLoadDataPending = true.obs;
   final isSubmitData = false.obs;
   final isDayType = false.obs;
+  final balanceDuration = 0.obs;
+  final isInsufficientBalance = false.obs;
 
   late Worker _everStartTime;
   late Worker _everEndTime;
@@ -58,6 +60,7 @@ class DispensationNewController extends GetxController {
     userInfo();
 
     super.onInit();
+    balanceDuration.value = 0;
 
     _everStartDate =
         ever(formHelpers.formData[DispensationVars.startDate], (_) {
@@ -102,13 +105,22 @@ class DispensationNewController extends GetxController {
             TextEditingController(text: '0 Hari');
       }
       if ((_[0].others?['type'] == 'Jam') && newCond != isDayType.value) {
+        isInsufficientBalance.value = false;
+
         formHelpers.formData[DispensationVars.date].value = null;
         formHelpers.formData[DispensationVars.startHour].value = null;
         formHelpers.formData[DispensationVars.endHour].value = null;
         formHelpers.formData[DispensationVars.countHour].value =
             TextEditingController(text: '0 Jam 0 Menit');
       }
+      Logger().info(_[0].others);
+
       isDayType.value = _[0].others?['type'] == 'Harian';
+      balanceDuration.value =
+          int.parse(_[0].others?['balance']?.toString() ?? '0');
+
+      formHelpers.removeChildValidateByKey(DispensationVars.countHour);
+      isInsufficientBalance.value = false;
     });
   }
 
@@ -135,14 +147,42 @@ class DispensationNewController extends GetxController {
   }
 
   bool checkTimeInputInvalid() {
+    // isInsufficientBalance.value = false;
+
     final startTime = formHelpers.formData[DispensationVars.startHour].value;
     final endTime = formHelpers.formData[DispensationVars.endHour].value;
 
-    formHelpers.formData[DispensationVars.countHour].value =
-        TextEditingController(
-            text: startTime == null || endTime == null
-                ? '0 Jam 0 Menit'
-                : calculateTimeDifference(startTime, endTime));
+    if (startTime == null || endTime == null) {
+      formHelpers.formData[DispensationVars.countHour].value =
+          TextEditingController(text: '0 Jam 0 Menit');
+    } else {
+      final detailCount = calculateTimeDifference(startTime, endTime);
+
+      Logger().info([
+        [
+          int.parse(detailCount.split(' ')[0].toString()),
+          balanceDuration.value
+        ],
+        ([
+          int.parse(detailCount.split(' ')[0].toString()),
+          balanceDuration.value,
+          int.parse(detailCount.split(' ')[2].toString()),
+          0
+        ])
+      ]);
+      // if (int.parse(detailCount.split(' ')[0].toString()) >
+      //         balanceDuration.value ||
+      //     (int.parse(detailCount.split(' ')[0].toString()) ==
+      //             balanceDuration.value &&
+      //         int.parse(detailCount.split(' ')[2].toString()) > 0)) {
+      //   isInsufficientBalance.value = true;
+
+      //   formHelpers.setChildValidateByKey(
+      //       DispensationVars.countHour, ['*Lama Dispensasi melebihi Saldo']);
+      // }
+      formHelpers.formData[DispensationVars.countHour].value =
+          TextEditingController(text: detailCount);
+    }
 
     final endMinutes =
         endTime is TimeOfDay ? timeOfDayToMinutes(endTime) : null;
@@ -155,6 +195,8 @@ class DispensationNewController extends GetxController {
   }
 
   bool checkDateRangeInvalid(DateTime? startDate, DateTime? endDate) {
+    isInsufficientBalance.value = false;
+
     if (startDate == null || endDate == null) {
       formHelpers.formData[DispensationVars.countHour].value =
           TextEditingController(text: '0 Hari');
@@ -171,6 +213,13 @@ class DispensationNewController extends GetxController {
           TextEditingController(text: '0 Hari');
     } else {
       final diff = end.difference(start).inDays + 1;
+
+      if (balanceDuration.value < diff) {
+        isInsufficientBalance.value = true;
+
+        formHelpers.setChildValidateByKey(
+            DispensationVars.countHour, ['*Lama Dispensasi melebihi Saldo']);
+      }
 
       formHelpers.formData[DispensationVars.countHour].value =
           TextEditingController(text: '$diff Hari');
@@ -194,9 +243,9 @@ class DispensationNewController extends GetxController {
     formHelpers.getTextController(DispensationVars.employeeName).text =
         fetch['pegawai']['pegawaiNama'];
     formHelpers.getTextController(DispensationVars.divisionName).text =
-        fetch['pegawai']['divisi']['name'];
+        fetch['pegawai']?['divisi']?['name'] ?? '-';
     formHelpers.getTextController(DispensationVars.subDivisionName).text =
-        fetch['pegawai']['subDivisi']['name'];
+        fetch['pegawai']?['subDivisi']?['name'] ?? '-';
 
     isLoadDataPending.value = false;
   }
@@ -221,16 +270,23 @@ class DispensationNewController extends GetxController {
 
   void onSubmit() async {
     if (!formHelpers.isValidateValid(
-        exceptName: isDayType.value
-            ? [
-                DispensationVars.date,
-                DispensationVars.endHour,
-                DispensationVars.startHour,
-              ]
-            : [
-                DispensationVars.endDate,
-                DispensationVars.startDate,
-              ])) return;
+            exceptName: isDayType.value
+                ? [
+                    DispensationVars.date,
+                    DispensationVars.endHour,
+                    DispensationVars.startHour,
+                  ]
+                : [
+                    DispensationVars.endDate,
+                    DispensationVars.startDate,
+                  ]) ||
+        isInsufficientBalance.value) {
+      if (isInsufficientBalance.value) {
+        formHelpers.setChildValidateByKey(
+            DispensationVars.countHour, ['*Lama Dispensasi melebihi Saldo']);
+      }
+      return;
+    }
 
     final kDispensationId = DispensationVars.dispensationId;
     final kStartDate = DispensationVars.startDate;

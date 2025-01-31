@@ -7,10 +7,15 @@ import 'package:simfonia_hcis/common/widgets/forms/combobox/input_combobox.dart'
 import 'package:simfonia_hcis/common/widgets/forms/combobox/models/combobox_model.dart';
 import 'package:simfonia_hcis/common/widgets/forms/files/input_files_model.dart';
 import 'package:simfonia_hcis/common/widgets/layouts/scafold_transaction.dart';
+import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_side.dart';
+import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
+import 'package:simfonia_hcis/common/widgets/typography/models/m_text_model.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/approval_details/leave_approval_detail_controller.dart';
 
 import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/widgets/leave_details.dart';
+import 'package:simfonia_hcis/styles/m_colors.dart';
 
 class LeaveApprovalDetailScreen extends StatelessWidget {
   const LeaveApprovalDetailScreen({super.key});
@@ -38,8 +43,8 @@ class LeaveApprovalDetailScreen extends StatelessWidget {
             isLoading: c.loading.value,
             employeeCode: c.employeeDetails[LeaveVars.employeeCode],
             employeeName: c.employeeDetails[LeaveVars.employeeName],
-            divisionName: (c.employeeDetails['divisi'] ?? {})['name'],
-            subDivisionName: (c.employeeDetails['subDivisi'] ?? {})['name'],
+            divisionName: (c.employeeDetails['divisi'] ?? {})['name']??'-',
+            subDivisionName: (c.employeeDetails['subDivisi'] ?? {})['name']??'-',
             leaveId: (c.LeaveDetails['leave'] ?? {})['name'],
             dates: (c.LeaveDetails['details'] ?? [])
                 .map<String>((e) => e['date'].toString())
@@ -67,6 +72,7 @@ class LeaveApprovalDetailScreen extends StatelessWidget {
                       InputComboBox(
                         label: LeaveLabel.employeeId,
                         isSmall: true,
+                        withoutEnterSpace: true,
                         name: LeaveVars.employeeId,
                         placeholder: 'Pilih Pegawai',
                         formHelpers: c.formHelpers,
@@ -78,8 +84,17 @@ class LeaveApprovalDetailScreen extends StatelessWidget {
                               labelKey: 'pegawaiNama',
                               data: await c.fetchEmployees(q));
                         },
-                      )
-                    else
+                      ),
+                    if (!c.isConfirmed.value)
+                      MSpacingSide(
+                        bottomLevel: SpacingLevel.l0_5,
+                        child: MText(
+                          text: 'Optional',
+                          level: MTextLevel.md,
+                          color: MColors.grey.l6,
+                        ),
+                      ),
+                    if (c.isConfirmed.value)
                       CardRowDetail(
                         withDivider: false,
                         label: LeaveLabel.employeeId,

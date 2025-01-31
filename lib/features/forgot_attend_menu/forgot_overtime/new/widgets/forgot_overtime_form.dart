@@ -167,9 +167,21 @@ class ForgotOvertimeForm extends StatelessWidget {
                           label: ForgotOvertimeLabel.checkinTime,
                           isSmall: true,
                           formHelpers: c.formHelpers,
-                          rules: const [InputTimeRules.required],
+                          rules:
+                              c.formHelpers.getComboBoxValues(kType).isEmpty ||
+                                      c.formHelpers
+                                              .getComboBoxValues(kType)[0]
+                                              .value ==
+                                          'Lupa Jam Masuk'
+                                  ? [InputTimeRules.required]
+                                  : [],
                           value: c.formHelpers.getTimeValues(kCheckinTime),
                           placeholder: 'Pilih Jam',
+                          disabled: c.formHelpers
+                                  .getComboBoxValues(kType)
+                                  .isEmpty ||
+                              c.formHelpers.getComboBoxValues(kType)[0].value ==
+                                  'Lupa Jam Keluar',
                         ),
                       ),
                       // END: INPUT START TIME
@@ -188,10 +200,22 @@ class ForgotOvertimeForm extends StatelessWidget {
                           withBottomSheet: true,
                           label: ForgotOvertimeLabel.checkoutTime,
                           isSmall: true,
-                          rules: const [InputTimeRules.required],
+                          rules:
+                              c.formHelpers.getComboBoxValues(kType).isEmpty ||
+                                      c.formHelpers
+                                              .getComboBoxValues(kType)[0]
+                                              .value ==
+                                          'Lupa Jam Keluar'
+                                  ? [InputTimeRules.required]
+                                  : [],
                           formHelpers: c.formHelpers,
                           value: c.formHelpers.getTimeValues(kCheckoutTime),
                           placeholder: 'Pilih Jam',
+                          disabled: c.formHelpers
+                                  .getComboBoxValues(kType)
+                                  .isEmpty ||
+                              c.formHelpers.getComboBoxValues(kType)[0].value ==
+                                  'Lupa Jam Masuk',
                         ),
                       ),
                       // END: INPUT END TIME

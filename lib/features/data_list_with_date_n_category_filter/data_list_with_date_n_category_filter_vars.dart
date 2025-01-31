@@ -58,18 +58,18 @@ class DataListWithDateAndCategoryFilterVars {
 
   static List<CardTransRowStatus> statusOpts = [
     CardTransRowStatus(
-      bgColor: MColors.greenIHC.l6,
-      textColor: Colors.white,
-      iconify: 'tabler:check',
-      value: statusRowApprove,
-      label: statusRowApproveLabel,
-    ),
-    CardTransRowStatus(
       bgColor: MColors.yellow.l6,
       textColor: Colors.white,
       iconify: 'tabler:clock-hour-8',
       value: statusRowPending,
       label: statusRowPendingLabel,
+    ),
+    CardTransRowStatus(
+      bgColor: MColors.greenIHC.l6,
+      textColor: Colors.white,
+      iconify: 'tabler:check',
+      value: statusRowApprove,
+      label: statusRowApproveLabel,
     ),
     CardTransRowStatus(
       bgColor: MColors.red.l6,

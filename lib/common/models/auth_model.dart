@@ -1,10 +1,9 @@
-import 'package:simfonia_hcis/common/models/branch_model.dart';
 import 'package:simfonia_hcis/common/models/role_model.dart';
 
 class AuthModel {
   String? token;
   int? employeeId;
-  String? name;
+  String? employeeName;
   String? email;
   String? nik;
   String? photo;
@@ -14,7 +13,7 @@ class AuthModel {
 
   AuthModel({
     this.token,
-    this.name,
+    this.employeeName,
     this.email,
     this.nik,
     this.photo,
@@ -26,7 +25,7 @@ class AuthModel {
   Map<String, dynamic> get toMap {
     return {
       'token': token,
-      'name': name,
+      'employeeName': employeeName,
       'email': email,
       'nik': nik,
       'photo': photo,
@@ -57,7 +56,7 @@ class AuthModel {
     }
 
     token = data['token'] is String ? data['token'] : null;
-    name = data['name'] is String ? data['name'] : null;
+    employeeName = data['employeeName'] is String ? data['employeeName'] : null;
     email = data['email'] is String ? data['email'] : null;
     nik = data['nik'] is String ? data['nik'] : null;
     photo = data['photo'] is String ? data['photo'] : null;
@@ -69,7 +68,7 @@ class AuthModel {
   void reset() {
     token = null;
     employeeId = null;
-    name = null;
+    employeeName = null;
     email = null;
     nik = null;
     photo = null;

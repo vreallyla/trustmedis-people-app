@@ -198,6 +198,7 @@ abstract class RDispensationQuery {
             isActive
             name
             type
+            balance
             updatedAt
             updatedBy
           }

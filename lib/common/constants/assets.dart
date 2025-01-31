@@ -109,6 +109,7 @@ abstract class Assets {
   static String profileMenuMedical = 'assets/icons/profile-medical.svg';
   static String profileMenuHelp = 'assets/icons/profile-help.svg';
   static String profileMenuLogout = 'assets/icons/profile-logout.svg';
+  static String profileMenuSetting = 'assets/icons/profile-gear.svg';
 
   // approval menu
   static String approvalAcceptShift = 'assets/icons/approval-accept-shift.svg';

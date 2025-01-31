@@ -15,6 +15,7 @@ import 'package:simfonia_hcis/common/controllers/validate_controller.dart';
 import 'package:simfonia_hcis/common/models/dialog_message_model.dart';
 import 'package:simfonia_hcis/common/queries/auth_query.dart';
 import 'package:simfonia_hcis/common/queries/branch_query.dart';
+import 'package:simfonia_hcis/common/queries/setting_query.dart';
 import 'package:simfonia_hcis/common/utils/dialog_helpers.dart';
 import 'package:simfonia_hcis/common/utils/form_helpers.dart';
 import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
@@ -82,23 +83,44 @@ class LoginController extends GetxController {
       };
 
       // exc: check branch code valid
-      final String branchCode = formHelpers.getComboBoxValues(kBranch)[0].value;
+      String? branchCode = (formHelpers.getComboBoxValues(kBranch).isNotEmpty)
+          ? formHelpers.getComboBoxValues(kBranch)[0].value
+          : '';
 
       ///  use graphql utils
 
-      final fetch = await gql.run(
-        AuthQuery.reqOtp,
-        validateKey: formHelpers.getParentValidateKey(),
-        loadingKey: LoadingKeys.submit,
-        isMutate: true,
-        variables: vars,
-        useBranch: false,
-        useToken: false,
-        showError: false,
-        headers: {
-          'x-client-code': branchCode,
-        },
-      );
+      final [fetch, otpData] = await Future.wait([
+        gql.run(
+          AuthQuery.reqOtp,
+          validateKey: formHelpers.getParentValidateKey(),
+          loadingKey: LoadingKeys.submit,
+          isMutate: true,
+          variables: vars,
+          useBranch: false,
+          useToken: false,
+          showError: false,
+          headers: {
+            // 'x-client-code': branchCode,
+          },
+        ),
+        gql.run(
+          SettingQuery.details,
+          isMutate: true,
+          variables: {
+            'key': 'countdown_resend_otp',
+          },
+          useBranch: false,
+          useToken: false,
+          showError: false,
+          headers: {
+            // 'x-client-code': branchCode,
+          },
+        )
+      ]);
+
+      authC.otpDurationInMinutes.value = (otpData ?? {})['value'] != null
+          ? int.parse((otpData ?? {})['value'].toString())
+          : 1;
 
       Logger().info({'x-client-code': branchCode}, title: 'branch data');
 
@@ -146,12 +168,19 @@ class LoginController extends GetxController {
           message: e is Map
               ? e['message'] ?? Message.warnGlobal()
               : Message.warnGlobal(),
-          title: e is Map &&
-                  e['message']
-                      .toString()
-                      .startsWith('Maaf, anda telah masuk dari perangkat lain.')
-              ? 'Gagal Masuk'
-              : 'Akun Tidak Ditemukan',
+          title: e is Map
+              ? e['message']
+                          .toString()
+                          .toLowerCase()
+                          .startsWith('anda sudah login di') ==
+                      true
+                  ? 'Sesi Aktif ditemukan'
+                  : (e['message'].toString().startsWith(
+                              'Maaf, anda telah masuk dari perangkat lain.') ==
+                          true
+                      ? 'Gagal Masuk'
+                      : 'Akun Tidak Ditemukan')
+              : 'Gagal Masuk',
           iconSvgPath: Assets.dialogRemove,
           typeMsg: DialogMessageType.error,
           buttonChild: const Row(

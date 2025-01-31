@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconify_design/iconify_design.dart';
@@ -7,6 +8,7 @@ import 'package:simfonia_hcis/common/constants/loading_keys.dart';
 import 'package:simfonia_hcis/common/queries/upload_query.dart';
 import 'package:simfonia_hcis/common/utils/form_helpers.dart';
 import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
+import 'package:simfonia_hcis/common/utils/log.dart';
 import 'package:simfonia_hcis/common/widgets/buttons/button_border.dart';
 import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
 import 'package:simfonia_hcis/common/widgets/dialogs/m_dialog_image_zoom.dart';
@@ -26,11 +28,12 @@ import 'package:mime/mime.dart';
 // ignore: library_prefixes
 import "package:http/http.dart" as HttpMultipartFile;
 import "package:http_parser/http_parser.dart" show MediaType;
+import 'package:url_launcher/url_launcher.dart';
 
-// TODO:: HANDLE PDF, DOC, XLS, PPT
+// TODO:: HANDLE DOC, XLS, PPT
 enum InputFileType { required, image, pdf, doc, xls, ppt }
 
-class InputFiles extends StatelessWidget {
+class InputFiles extends StatefulWidget {
   const InputFiles({
     super.key,
     required this.label,
@@ -54,15 +57,41 @@ class InputFiles extends StatelessWidget {
   final RxList<InputFilesModel> values;
 
   @override
+  State<InputFiles> createState() => _InputFilesState();
+}
+
+class _InputFilesState extends State<InputFiles> {
+  void initValidate() {
+    Map<ValidateRuleType, dynamic> rules = {};
+
+    if ((widget.rules ?? []).contains(InputFileType.required)) {
+      rules = {ValidateRuleType.required: true};
+    }
+
+    // init
+    widget.formHelpers.initValidate(ValidateRules(
+      name: widget.name,
+      label: widget.label.toLowerCase(),
+      type: ValidateType.file,
+      rules: rules,
+    ));
+  }
+
+  @override
+  void initState() {
+    initValidate();
+
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final ImagePicker imgPicker = ImagePicker();
 
     final graphql = GraphQLHelper();
 
-    void addFile(InputFilesModel row) => values.add(row);
-
     void removeFile(InputFilesModel row) =>
-        values.removeWhere((element) => element.value == row.value);
+        widget.values.removeWhere((element) => element.value == row.value);
 
     void onUpdateValues(ImageSource source) async {
       Get.back();
@@ -97,7 +126,80 @@ class InputFiles extends StatelessWidget {
         return;
       }
 
-      formHelpers.getFileValues(name).value = [
+      widget.formHelpers.getFileValues(widget.name).value = [
+        (InputFilesModel(
+          url: fetch['pathUrl'].toString(),
+          value: fetch['id'].toString(),
+          label: fetch['originalName'] + '.' + fetch['extension'],
+        ))
+      ];
+    }
+
+    void onPickFiles() async {
+      List<String> formats = [];
+      if ((widget.rules ?? []).contains(InputFileType.pdf)) {
+        formats.add('pdf');
+      }
+      if ((widget.rules ?? []).contains(InputFileType.doc)) {
+        formats.add('doc');
+        formats.add('docx');
+      }
+      if ((widget.rules ?? []).contains(InputFileType.xls)) {
+        formats.add('xls');
+        formats.add('xlsx');
+      }
+      if ((widget.rules ?? []).contains(InputFileType.ppt)) {
+        formats.add('ppt');
+        formats.add('pptx');
+      }
+
+      if ((widget.rules ?? []).contains(InputFileType.image) ||
+          formats.isEmpty) {
+        formats = [...formats, 'png', 'jpeg', 'jpg'];
+      }
+
+      FilePickerResult? result = await FilePicker.platform.pickFiles(
+        allowMultiple: true,
+        type: FileType.custom,
+        allowedExtensions: formats,
+      );
+
+      if (result == null || result.files.isEmpty) {
+        return;
+      }
+
+      // Ambil path file
+      String filePath = result.files.single.path!;
+      String fileName = result.files.single.name;
+
+      Logger().info({fileName, filePath});
+
+      // Dapatkan MIME type file (misalnya image/jpeg, application/pdf, dll.)
+      String mimeType = result.files.single.extension == 'pdf'
+          ? 'application/pdf'
+          : 'image/jpeg'; // Ganti sesuai kebutuhan
+
+      // Parse file menjadi MultipartFile
+      final file = await HttpMultipartFile.MultipartFile.fromPath(
+        'file', // Nama parameter yang diterima server
+        filePath,
+        contentType: MediaType.parse(mimeType), // MIME type
+      );
+
+      final fetch = await graphql.run(
+        UploadQuery.upload,
+        loadingKey: LoadingKeys.global,
+        isMutate: true,
+        variables: {
+          "input": {'file': file}
+        },
+      );
+
+      if (fetch == null || fetch['__typename'] != 'FileManagement') {
+        return;
+      }
+
+      widget.formHelpers.getFileValues(widget.name).value = [
         (InputFilesModel(
           url: fetch['pathUrl'].toString(),
           value: fetch['id'].toString(),
@@ -107,45 +209,80 @@ class InputFiles extends StatelessWidget {
     }
 
     void openFileOptBottomSheet() {
-      Get.bottomSheet(
-        FileOptBottomSheet(onUpdateValues: (source) => onUpdateValues(source)),
-        isScrollControlled: true,
-      );
+      if ((widget.rules ?? []).length == 1 &&
+          (widget.rules ?? []).contains(InputFileType.image)) {
+        Get.bottomSheet(
+          FileOptBottomSheet(
+              onUpdateValues: (source) => onUpdateValues(source)),
+          isScrollControlled: true,
+        );
+      } else {
+        onPickFiles();
+      }
     }
 
     String typeFormat() {
       List<String> formats = [];
 
-      if ((rules ?? []).contains(InputFileType.pdf)) {
+      if ((widget.rules ?? []).contains(InputFileType.pdf)) {
         formats.add('PDF');
       }
-      if ((rules ?? []).contains(InputFileType.doc)) {
+      if ((widget.rules ?? []).contains(InputFileType.doc)) {
         formats.add('DOC');
       }
-      if ((rules ?? []).contains(InputFileType.xls)) {
+      if ((widget.rules ?? []).contains(InputFileType.xls)) {
         formats.add('XLS');
       }
-      if ((rules ?? []).contains(InputFileType.ppt)) {
+      if ((widget.rules ?? []).contains(InputFileType.ppt)) {
         formats.add('PPT');
       }
 
-      if ((rules ?? []).contains(InputFileType.image) || formats.isEmpty) {
+      if ((widget.rules ?? []).contains(InputFileType.image) ||
+          formats.isEmpty) {
         formats = [...formats, 'PNG', 'JPEG'];
       }
 
       return formats
-          .mapIndexed<String>(
-              (i, e) => (i == (formats.length - 1) ? 'atau ' : '') + e)
+          .mapIndexed<String>((i, e) =>
+              (i == (formats.length - 1) && formats.length > 1 ? 'atau ' : '') +
+              e)
           .join(',');
+    }
+
+    void onPreviewFile(String url) async {
+      if ((widget.rules ?? []).contains(InputFileType.image) &&
+          ((widget.rules ?? []).length == 1 ||
+              (widget.rules ?? []).length == 2 &&
+                  (widget.rules ?? []).contains(InputFileType.required))) {
+        Get.dialog(MDialogImageZoom(
+          imageUrl: url,
+        ));
+      } else if ((widget.rules ?? []).contains(InputFileType.pdf) &&
+          ((widget.rules ?? []).length == 1 ||
+              (widget.rules ?? []).length == 2 &&
+                  (widget.rules ?? []).contains(InputFileType.required))) {
+        Uri uri = Uri.parse(
+            'https://docs.google.com/gview?embedded=true&zoom=fit&url=${Uri.encodeComponent(url)}');
+
+        await launchUrl(
+          uri,
+          mode: LaunchMode.inAppBrowserView,
+        );
+      } else {
+        await launchUrl(
+          Uri.parse(url),
+          mode: LaunchMode.externalApplication,
+        );
+      }
     }
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       InputLabel(
-        label: label,
-        isRequired: (rules ?? []).contains(
+        label: widget.label,
+        isRequired: (widget.rules ?? []).contains(
           InputFileType.required,
         ),
-        hideLabel: hideLabel ?? false,
+        hideLabel: widget.hideLabel ?? false,
       ),
       MText(
         text: "Format file menggunakan ${typeFormat()}",
@@ -156,21 +293,21 @@ class InputFiles extends StatelessWidget {
         topLevel: SpacingLevel.l0_5,
         child: Obx(
           () => Skeleton.replace(
-            width: values.isNotEmpty ? double.infinity : 150,
-            height: values.isNotEmpty ? null : 40,
+            width: widget.values.isNotEmpty ? double.infinity : 150,
+            height: widget.values.isNotEmpty
+                ? null
+                : 40,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ...values
+                ...widget.values
                     .map((dt) => MSpacingSide(
                           bottomLevel: SpacingLevel.l0_5,
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               InkWell(
-                                onTap: () => Get.dialog(MDialogImageZoom(
-                                  imageUrl: dt.url,
-                                )),
+                                onTap: () => onPreviewFile(dt.url),
                                 child: SizedBox(
                                   width: Get.width - 98,
                                   child: MText(
@@ -196,11 +333,12 @@ class InputFiles extends StatelessWidget {
                     .toList(),
 
                 // GAP
-                if (values.isNotEmpty)
+                if (widget.values.isNotEmpty)
                   const MSpacingGap(level: SpacingLevel.l0_5),
 
                 // BUTTON UNGGAH FILE
-                if (values.isEmpty || (values.isNotEmpty && isMultiple == true))
+                if (widget.values.isEmpty ||
+                    (widget.values.isNotEmpty && widget.isMultiple == true))
                   ButtonBorder(
                     width: 150,
                     prefixIcon: IconifyIcon(
@@ -212,17 +350,17 @@ class InputFiles extends StatelessWidget {
                     level: ButtonLevel.md,
                     onPressed: openFileOptBottomSheet,
                   ),
-              ],
+  ],
             ),
           ),
         ),
       ),
 
       // MESSAGE ERROR
-      InputMessage(helpers: formHelpers, childrenKey: name),
+      InputMessage(helpers: widget.formHelpers, childrenKey: widget.name),
 
       // GAP
-      InputSpace(withoutEnterSpace: withoutEnterSpace ?? false)
+      InputSpace(withoutEnterSpace: widget.withoutEnterSpace ?? false)
     ]);
   }
 }

@@ -184,14 +184,44 @@ class LeaveApprovalDetailController extends GetxController {
   }
 
   Future<List> fetchEmployees(String q) async {
+    final user = await gql.run(MEmployeeQuery.details,
+        useToken: true,
+        isMutate: false,
+        variables: {'id': int.parse(LeaveDetails['employeeId'].toString())});
+
+    Map<String, dynamic> employee = user is Map && user != null ? user : {};
+
     final fetch = await gql.run(
       MEmployeeQuery.opts,
       isMutate: false,
+      showQuery: true,
       variables: {
         'paging': {"limit": 50},
         'filter': {
-          "pegawaiNama": {"like": "%$q%"},
-          "pegawaiAktif": {"eq": "y"}
+          'and': [
+            {
+              "pegawaiNama": {"iLike": "%$q%"},
+              "pegawaiAktif": {"eq": "y"}
+            },
+            {
+              'and': [
+                {
+                  'pegawaiDivisiId': {
+                    'eq': employee['pegawaiDivisiId'] != null
+                        ? int.parse(employee['pegawaiDivisiId'].toString())
+                        : null
+                  },
+                },
+                {
+                  'pegawaiSubDivisiId': {
+                    'eq': employee['pegawaiSubDivisiId'] != null
+                        ? int.parse(employee['pegawaiSubDivisiId'].toString())
+                        : null
+                  },
+                }
+              ]
+            }
+          ]
         }
       },
     );

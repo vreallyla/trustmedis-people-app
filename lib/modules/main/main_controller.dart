@@ -163,12 +163,12 @@ class MainController extends GetxController {
   }
 
   List<ButtonMenuIcon> menuIconBtnSelectionBasedRoles({bool needBack = false}) {
-    List<ButtonMenuIconModel> rep = [
-      // vars.btnAttendance,
-      vars.btnPermission,
-      vars.btnLeave,
-      vars.btnOvertime,
-    ];
+    // List<ButtonMenuIconModel> rep = [
+    //   // vars.btnAttendance,
+    //   vars.btnPermission,
+    //   vars.btnLeave,
+    //   vars.btnOvertime,
+    // ];
 
     return generateShortcutList([vars.btnSwitchShift], needBack);
   }

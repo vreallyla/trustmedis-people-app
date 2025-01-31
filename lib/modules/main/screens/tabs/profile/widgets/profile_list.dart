@@ -4,6 +4,7 @@ import 'package:simfonia_hcis/common/constants/assets.dart';
 import 'package:simfonia_hcis/common/constants/routes_keys.dart';
 import 'package:simfonia_hcis/common/models/dialog_confirm_model.dart';
 import 'package:simfonia_hcis/common/utils/dialog_helpers.dart';
+import 'package:simfonia_hcis/common/utils/error_helpers.dart';
 import 'package:simfonia_hcis/common/widgets/buttons/button_card.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_side.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
@@ -35,7 +36,7 @@ class ProfileList extends StatelessWidget {
               topLevel: SpacingLevel.l2,
               bottomLevel: SpacingLevel.l1,
               child: MText(
-                text: 'Account',
+                text: 'Profil Saya',
                 level: MTextLevel.sm,
                 isBold: true,
               ),
@@ -44,7 +45,7 @@ class ProfileList extends StatelessWidget {
             // const MSpacingGap(level: SpacingLevel.l0),
             ButtonCard(
               onPressed: () => Get.toNamed(keys.profilePreview),
-              title: 'Profile',
+              title: 'Data Diri',
               imageUrl: Assets.profileMenuProfile,
               imageBg: MColors.blue.l0,
               imageType: ButtonCardType.assetSvg,
@@ -52,9 +53,9 @@ class ProfileList extends StatelessWidget {
               hasChevron: true,
             ),
             ButtonCard(
-              onPressed: () => Get.toNamed(keys.medicalReportPreview),
-              title: 'Medical Report',
-              imageUrl: Assets.profileMenuMedical,
+              onPressed: ErrorHelpers().toComingSoon,
+              title: 'Pengaturan',
+              imageUrl: Assets.profileMenuSetting,
               imageBg: MColors.greenIHC.l1,
               imageType: ButtonCardType.assetSvg,
               hasHr: true,
@@ -62,28 +63,29 @@ class ProfileList extends StatelessWidget {
             ),
             // END ACCOUNT -----------------------------------------
 
-            // START HELP ---------------------------------------
-            // const MSpacingSide(
-            //   topLevel: SpacingLevel.l2,
-            //   bottomLevel: SpacingLevel.l1,
-            //   child: MText(
-            //     text: 'Help',
-            //     level: MTextLevel.sm,
-            //     isBold: true,
-            //   ),
-            // ),
-
-            // ButtonCard(
-            //   title: 'Help Center',
-            //   imageUrl: Assets.profileMenuHelp,
-            //   imageBg: MColors.indigo.l0,
-            //   imageType: ButtonCardType.assetSvg,
-            //   hasHr: true,
-            //   hasChevron: true,
-            // ),
+            // START ACCOUNT ---------------------------------------
+            const MSpacingSide(
+              topLevel: SpacingLevel.l2,
+              bottomLevel: SpacingLevel.l1,
+              child: MText(
+                text: 'Help',
+                level: MTextLevel.sm,
+                isBold: true,
+              ),
+            ),
 
             ButtonCard(
-              title: 'Logout',
+              title: 'Pusat Bantuan',
+              imageUrl: Assets.profileMenuHelp,
+              imageBg: MColors.indigo.l0,
+              imageType: ButtonCardType.assetSvg,
+              hasHr: true,
+              hasChevron: true,
+              onPressed: ErrorHelpers().toComingSoon,
+            ),
+
+            ButtonCard(
+              title: 'Keluar',
               imageUrl: Assets.profileMenuLogout,
               imageBg: MColors.red.l0,
               imageType: ButtonCardType.assetSvg,

@@ -54,6 +54,14 @@ class FormHelpers {
         .toList();
   }
 
+  void removeValidateMessage(String childKey) {
+    validateC.removeInnerKey(_parentValidateKey, childKey);
+  }
+
+  void resetValidateMessage(String childKey) {
+    validateC.removeValidate(_parentValidateKey);
+  }
+
   /// set validate message based validate unique key [_parentValidateKey]
   /// associated from the parameter [key] & filled based [validates]
   /// when calls [validateC].getValidate([getParentValidateKey]) -> the spesific value by key will update like parameters.
@@ -261,6 +269,17 @@ class FormHelpers {
   }
 
   void initValidate(ValidateRules validateRule) {
+    if (validateRules
+        .any((ValidateRules element) => element.name == validateRule.name)) {
+      validateRules = validateRules.map((ValidateRules e) {
+        if (e.name == validateRule.name) {
+          return validateRule;
+        }
+        return e;
+      }).toList();
+      return;
+    }
+
     validateRules.add(validateRule);
   }
 
@@ -286,8 +305,11 @@ class FormHelpers {
       bool stringCheck = value is String && value.split(' ').join('').isEmpty;
       bool numberCheck =
           validateRule.type != ValidateType.money && value is num && value == 0;
+      bool fileCheck = validateRule.type != ValidateType.file &&
+          value is List &&
+          value.isNotEmpty;
 
-      return (isRequired && (stringCheck || numberCheck));
+      return (isRequired && (stringCheck || numberCheck || fileCheck));
     }
 
     bool minCheck(num value) {
@@ -400,23 +422,26 @@ class FormHelpers {
 
       case ValidateType.number:
         final isFloat = validateRule.rules[ValidateRuleType.isFloat] == true;
-        final value = isFloat
-            ? double.parse(getValueFromTextController())
-            : int.parse(getValueFromTextController());
+        final isBlank = getValueFromTextController() == '';
+        final value = isBlank
+            ? null
+            : isFloat
+                ? double.parse(getValueFromTextController())
+                : int.parse(getValueFromTextController());
 
         // required check
-        if (requiredCheck(value)) {
+        if (requiredCheck(value ?? '')) {
           response.add(message.required());
         }
 
         // check min characters
-        else if (minCheck(value)) {
+        else if (value != null && minCheck(value)) {
           response.add(
               message.min(validateRule.rules[ValidateRuleType.min].toString()));
         }
 
         // check min characters
-        else if (maxCheck(value)) {
+        else if (value != null && maxCheck(value)) {
           response.add(
               message.max(validateRule.rules[ValidateRuleType.max].toString()));
         }
@@ -480,9 +505,9 @@ class FormHelpers {
         break;
       case ValidateType.file:
         final value = getFileValues(key);
-
+        
         // required check
-        if (isRequired && value.isEmpty) {
+        if (isRequired && value.isEmpty && response.isEmpty) {
           response.add(message.required());
         }
         break;
@@ -581,6 +606,8 @@ class ValidateRules {
     required this.type,
     required this.rules,
   });
+
+  toMap() => {'name': name, 'label': label, 'type': type, 'rules': rules};
 }
 
 class ValidateMessage {

@@ -8,11 +8,11 @@ import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart
 import 'package:simfonia_hcis/common/widgets/typography/m_text_input_preview.dart';
 
 import 'package:simfonia_hcis/modules/main/main_vars.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_preview/profile_preview_controller.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_preview_old/profile_preview_controller.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-class ProfilePreviewScreen extends StatelessWidget {
-  const ProfilePreviewScreen({super.key});
+class ProfileScreen extends StatelessWidget {
+  const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

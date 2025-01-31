@@ -20,4 +20,14 @@ class ValidateController extends GetxController {
     if (!hasData(key)) return;
     validates.removeWhere((e, _) => e.toString() == key);
   }
+
+  void removeInnerKey(String key, String innerKey) {
+    if (!validates.containsKey(key)) return;
+
+    final innerMap = validates[key];
+    if (innerMap != null && innerMap.containsKey(innerKey)) {
+      innerMap.remove(innerKey);
+      validates[key] = innerMap;
+    }
+  }
 }

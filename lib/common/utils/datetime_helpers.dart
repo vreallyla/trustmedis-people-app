@@ -70,6 +70,13 @@ String getCurrentDate({DateTime? date}) {
   return formatter.format(now);
 }
 
+// Function to get current date in Indonesian format
+String getCurrentDateWithoutDayWeek({DateTime? date}) {
+  final now = date ?? DateTime.now();
+  final formatter = DateFormat('d MMMM yyyy', 'id_ID');
+  return formatter.format(now);
+}
+
 DateTime parseTz({DateTime? date, String tz = 'Asia/Jakarta'}) {
   var detroit = timezone.getLocation(tz);
   var now = timezone.TZDateTime.from(date ?? DateTime.now(), detroit);
