@@ -23,7 +23,7 @@ class StrSipDetail extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // TITTLE
-            const MTitle(value: 'STR'),
+            const MTitle(value: 'Surat Tanda Registrasi'),
 
             // NUMB
             Text2Row(
@@ -59,7 +59,7 @@ class StrSipDetail extends StatelessWidget {
             
 
               // TITTLE
-            const MTitle(value: 'SIP'),
+            const MTitle(value: 'Surat Izin Praktik'),
 
             // NUMB
             Text2Row(

@@ -87,6 +87,7 @@ class EducationDetail extends StatelessWidget {
         InputFiles(
           label: 'File Pendukung',
           rules: const [InputFileType.pdf],
+          maxFileSizeMB: 5,
           name: kCertificatePictureID,
           values: c.educationForm.getFileValues(kCertificatePictureID),
           formHelpers: c.educationForm,

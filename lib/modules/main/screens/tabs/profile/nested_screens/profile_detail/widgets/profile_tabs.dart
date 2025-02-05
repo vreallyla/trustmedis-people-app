@@ -34,7 +34,7 @@ class ProfileTabs extends StatelessWidget {
                 .mapIndexed(
                   (i, e) => InkWell(
                     onTap: () {
-                      if (![0,1,2,5,6].contains(i)) {
+                      if (![0,1,2,3,4,5].contains(i)) {
                         return ErrorHelpers().toComingSoon();
                       }
 

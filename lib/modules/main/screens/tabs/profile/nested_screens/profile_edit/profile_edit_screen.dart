@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:simfonia_hcis/common/constants/routes_keys.dart';
 import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
 import 'package:simfonia_hcis/common/widgets/layouts/scafold_main.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
@@ -8,6 +9,7 @@ import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/p
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/profile_edit_controller.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/address_form.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/biodata_form.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/certificate_traine_form.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/education_form.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/family_form.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/str_sip_form.dart';
@@ -34,10 +36,13 @@ class ProfileEditScreen extends StatelessWidget {
         return const EducationDetail();
       }
 
-      if (c.detailC.tabActive.value == ProfileDetailVars().tabs[5].value) {
+      if (c.detailC.tabActive.value == ProfileDetailVars().tabs[3].value) {
+        return const CertificateTraineForm();
+      }
+      if (c.detailC.tabActive.value == ProfileDetailVars().tabs[4].value) {
         return const FamilyForm();
       }
-      if (c.detailC.tabActive.value == ProfileDetailVars().tabs[6].value) {
+      if (c.detailC.tabActive.value == ProfileDetailVars().tabs[5].value) {
         return const StrSipForm();
       }
 
@@ -73,9 +78,18 @@ class ProfileEditScreen extends StatelessWidget {
                     width: double.infinity,
                     child: ButtonPrimary(
                       level: ButtonLevel.md,
-                      onPressed: c.onSubmit,
+                      onPressed: () => queryParams['preview'] != null
+                          ? Get.toNamed(RouteKeys().profileEdit, parameters: {
+                              'id': queryParams['id']!,
+                              ...(queryParams['type'] != null
+                                  ? {'type': queryParams['type']!}
+                                  : {}),
+                              'titleName': queryParams['titleName']!,
+                            })
+                          : c.onSubmit(),
                       isLoading: c.isLoading.value,
-                      textButton: 'Simpan',
+                      textButton:
+                          queryParams['preview'] != null ? 'Ubah' : 'Simpan',
                     ),
                   ),
           ),

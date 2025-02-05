@@ -26,6 +26,7 @@ class InputDate extends StatefulWidget {
     super.key,
     required this.name,
     required this.label,
+    this.disabled = false,
     this.withoutEnterSpace = false,
     this.withBottomSheet = false,
     this.isSmall = false,
@@ -40,6 +41,7 @@ class InputDate extends StatefulWidget {
 
   final String name;
   final String label;
+  final bool disabled;
   final bool withoutEnterSpace;
   final bool withBottomSheet;
   final bool isSmall;
@@ -226,6 +228,9 @@ class _InputDateState extends State<InputDate> {
           child: Obx(
             () => OutlinedButton(
                 style: OutlinedButton.styleFrom(
+                  backgroundColor: widget.disabled
+                      ? MColors.grey.l1
+                      : Colors.transparent, // Warna latar belakang
                   padding: const EdgeInsets.only(
                     left: 16,
                     right: 12,
@@ -245,8 +250,13 @@ class _InputDateState extends State<InputDate> {
                     ),
                   ),
                 ),
-                onPressed:
-                    widget.withBottomSheet ? onOpenDateBottomSheet : onOpenDate,
+                onPressed: () {
+                  if (widget.disabled) return;
+
+                  widget.withBottomSheet
+                      ? onOpenDateBottomSheet()
+                      : onOpenDate();
+                },
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -259,7 +269,7 @@ class _InputDateState extends State<InputDate> {
                     ),
                     Row(
                       children: [
-                        resetIcon(),
+                        if (!widget.disabled) resetIcon(),
                         SvgPicture.asset(
                           Assets.inputDateSuffix,
                           width: widget.isSmall ? 16 : 26,

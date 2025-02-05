@@ -13,6 +13,7 @@ import 'package:simfonia_hcis/common/utils/log.dart';
 import 'package:simfonia_hcis/common/utils/toast_helpers.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/address_model.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/biodata_model.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/certificate_traine_model.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/education_model.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/family_model.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/str_sip_model.dart';
@@ -44,7 +45,11 @@ class ProfileDetailController extends GetxController {
 
       isCreate.value = ProfileDetailVars()
           .tabs
-          .whereIndexed((i, _) => [5].contains(i))
+<<<<<<< HEAD
+          .whereIndexed((i, _) => [3, 4].contains(i))
+=======
+          .whereIndexed((i, _) => [3,4].contains(i))
+>>>>>>> 45cdea73a17321876977b089d3ae949cd81ac0a6
           .map<String>((e) => e.value)
           .toList()
           .contains(active);
@@ -83,13 +88,18 @@ class ProfileDetailController extends GetxController {
       await getEducation();
     }
 
+// CERTIFICATE & TRAINING
+    if (tabActive.value == ProfileDetailVars().tabs[3].value) {
+      await getCertificateTraine();
+    }
+
 // FAMILY RECORD
-    if (tabActive.value == ProfileDetailVars().tabs[5].value) {
+    if (tabActive.value == ProfileDetailVars().tabs[4].value) {
       await getFamilies();
     }
 
 // STR & SIP
-    if (tabActive.value == ProfileDetailVars().tabs[6].value) {
+    if (tabActive.value == ProfileDetailVars().tabs[5].value) {
       await getStrSip();
     }
 
@@ -144,34 +154,35 @@ class ProfileDetailController extends GetxController {
     final Map<String, dynamic> employee = response['pegawai'] ?? {};
 
     vars.value.address = AddressModel(
-      id: employee['id'],
-      countryId: employee['pegawaiNegaraId'],
-      countryName: employee['pegawaiNegara']?['negara_nama'],
-      provinceId: employee['pegawaiPropinsiId'],
-      provinceName: employee['pegawaiPropinsi']?['propinsi_nama'],
-      cityId: employee['pegawaiKotaId'],
-      cityName: employee['pegawaiKota']?['kota_nama'],
-      districtId: employee['pegawaiKecamatanId'],
-      districtName: employee['pegawaiKecamatan']?['kecamatan_nama'],
-      subdistrictId: employee['pegawaiKelurahanId'],
-      subdistrictName: employee['pegawaiKelurahan']['kelurahan_nama'],
-      streetAddress: employee['pegawaiAlamat'],
-      rt: employee['pegawaiRt'],
-      rw: employee['pegawaiRw'],
-      postcode: employee['pegawaiKodepos'],
-      email: (employee['emails'] ?? [])
-          .map<String>((dt) => dt['pegawaikontak_data'].toString())
-          .toList() as List<String>,
-      phoneProvider: (employee['contacts'] ?? [])
-          .map<AddressProviderModel>(
-            (dt) => AddressProviderModel(
-              id: dt['pegawaikontak_id'],
-              phoneNumber: dt['pegawaikontak_data'],
-              provider: dt['pegawaikontak_provider'],
-            ),
-          )
-          .toList(),
-    );
+        id: employee['id'],
+        countryId: employee['pegawaiNegaraId'],
+        countryName: employee['pegawaiNegara']?['negara_nama'],
+        provinceId: employee['pegawaiPropinsiId'],
+        provinceName: employee['pegawaiPropinsi']?['propinsi_nama'],
+        cityId: employee['pegawaiKotaId'],
+        cityName: employee['pegawaiKota']?['kota_nama'],
+        districtId: employee['pegawaiKecamatanId'],
+        districtName: employee['pegawaiKecamatan']?['kecamatan_nama'],
+        subdistrictId: employee['pegawaiKelurahanId'],
+        subdistrictName: employee['pegawaiKelurahan']?['kelurahan_nama'],
+        streetAddress: employee['pegawaiAlamat'],
+        rt: employee['pegawaiRt'],
+        rw: employee['pegawaiRw'],
+        postcode: employee['pegawaiKodepos'],
+        email: (employee['emails'])
+            .map<String>((dt) => dt['pegawaikontak_data'].toString())
+            .toList() as List<String>,
+        phoneProvider: (employee['contacts'] ?? [])
+            .map<AddressProviderModel>(
+              (dt) => AddressProviderModel(
+                id: int.parse(dt['pegawaikontak_id'].toString()),
+                phoneNumber: dt['pegawaikontak_data'],
+                provider: dt['pegawaikontak_provider'],
+              ),
+            )
+            .toList()
+   
+        );
 
     Logger().info(response);
   }
@@ -216,6 +227,65 @@ class ProfileDetailController extends GetxController {
     );
 
     Logger().info(response);
+  }
+
+  Future<void> getCertificateTraine() async {
+    final fetch = await graphql.run(
+      ProfileQuery.certificateTraineDetails,
+    );
+
+    if (fetch == null) return;
+
+    final Map<String, dynamic> response = fetch;
+    final Map<String, dynamic> employee = response['pegawai'] ?? {};
+
+    vars.value.biodata.id = employee['id'];
+
+    vars.value.certificates = (employee['licenses'] ?? [])
+        .map<CertificateTraineModel>(
+          (dt) => CertificateTraineModel(
+            licenseID: int.parse((dt?['pegawailisensi_id'] ?? 0).toString()),
+            licenseNumber: dt?['pegawailisensi_no'] ?? '',
+            licenseName: dt?['name'] ?? '',
+            effectiveDate: dt['effectiveDate'] != null
+                ? DateTime.parse(dt['effectiveDate'])
+                : DateTime.now(),
+            expiryDate: dt['expiryDate'] != null
+                ? DateTime.parse(dt['expiryDate'])
+                : DateTime.now(),
+            fileId: dt['fileId'] != null
+                ? int.parse(dt['fileId'].toString())
+                : null,
+            fileUrl: dt?['file']?['pathUrl'],
+            fileSrc: dt?['file']?['originalName'] != null
+                ? '${dt['file']['originalName']}.${dt['file']['extension']}'
+                : null,
+          ),
+        )
+        .toList();
+
+    vars.value.trainings = (employee['trainings'] ?? [])
+        .map<CertificateTraineModel>(
+          (dt) => CertificateTraineModel(
+            licenseID: int.parse((dt?['pegawailisensi_id'] ?? 0).toString()),
+            licenseNumber: dt?['pegawailisensi_no'] ?? '',
+            licenseName: dt?['name'] ?? '',
+            effectiveDate: dt['effectiveDate'] != null
+                ? DateTime.parse(dt['effectiveDate'])
+                : DateTime.now(),
+            expiryDate: dt['expiryDate'] != null
+                ? DateTime.parse(dt['expiryDate'])
+                : DateTime.now(),
+            fileId: dt['fileId'] != null
+                ? int.parse(dt['fileId'].toString())
+                : null,
+            fileUrl: dt?['file']?['pathUrl'],
+            fileSrc: dt?['file']?['originalName'] != null
+                ? '${dt['file']['originalName']}.${dt['file']['extension']}'
+                : null,
+          ),
+        )
+        .toList();
   }
 
   Future<void> getFamilies() async {

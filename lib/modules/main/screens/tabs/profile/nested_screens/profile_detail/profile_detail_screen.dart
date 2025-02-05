@@ -9,6 +9,7 @@ import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/p
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_vars.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/widgets/address_detail.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/widgets/biodata_detail.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/widgets/certificate_traine_detail.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/widgets/education_detail.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/widgets/family_detail.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/widgets/profile_header.dart';
@@ -39,13 +40,17 @@ class ProfileDetailScreen extends StatelessWidget {
         return const EducationDetail();
       }
 
+      // CERTIFICATE & TRAINING
+      if (active == ProfileDetailVars().tabs[3].value) {
+        return const CertificateTraineDetail();
+      }
       // FAMILY RECORD
-      if (active == ProfileDetailVars().tabs[5].value) {
+      if (active == ProfileDetailVars().tabs[4].value) {
         return const FamilyDetail();
       }
       
       // STR & SIP
-      if (active == ProfileDetailVars().tabs[6].value) {
+      if (active == ProfileDetailVars().tabs[5].value) {
         return const StrSipDetail();
       }
 
@@ -66,12 +71,16 @@ class ProfileDetailScreen extends StatelessWidget {
       }
 
       // FAMILY RECORD
-      if (c.tabActive == ProfileDetailVars().tabs[5].value) {
+      if (c.tabActive == ProfileDetailVars().tabs[3].value) {
+        titleName = 'Detil Sertifikat dan Pelatihan';
+      }
+      // FAMILY RECORD
+      if (c.tabActive == ProfileDetailVars().tabs[4].value) {
         titleName = 'Detil Data Keluarga';
       }
 
       // STR & SIP
-      if (c.tabActive == ProfileDetailVars().tabs[6].value) {
+      if (c.tabActive == ProfileDetailVars().tabs[5].value) {
         titleName = 'Detil STR dan SIP';
       }
 

@@ -83,48 +83,45 @@ class AddressDetail extends StatelessWidget {
             // TITTLE
             const MTitle(value: 'Kontak'),
 
-            c.vars.value.address.phoneProvider.isEmpty ||
-                    c.vars.value.address.email.isEmpty
-                ? const MText(
-                    text: '-',
-                    level: MTextLevel.md,
-                    isBold: true,
-                  )
-                : Column(
-                    children: [
-                      if (c.vars.value.address.phoneProvider.isNotEmpty)
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text2RowArray(
-                              title: 'Provider',
-                              values: c.vars.value.address.phoneProvider
-                                  .map<String?>((e) => e.provider)
-                                  .toList(),
-                            ),
-                            const MSpacingGap(
-                              level: SpacingLevel.l6,
-                              symmetric: MSpacingType.horizontal,
-                            ),
-                            Expanded(
-                              child: Text2RowArray(
-                                title: 'No. Telepon',
-                                values: c.vars.value.address.phoneProvider
-                                    .map<String?>((e) => e.provider)
-                                    .toList(),
-                              ),
-                            )
-                          ],
-                        ),
-                      if (c.vars.value.address.email.isNotEmpty)
-                        Text2RowArray(
-                          title: 'Email',
-                          values: c.vars.value.address.email
-                              .map<String?>((e) => e)
-                              .toList(),
-                        ),
-                    ],
+            if (c.vars.value.address.phoneProvider.isEmpty &&
+                c.vars.value.address.email.isEmpty)
+              const MText(
+                text: '-',
+                level: MTextLevel.md,
+                isBold: true,
+              ),
+
+            if (c.vars.value.address.phoneProvider.isNotEmpty)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text2RowArray(
+                    title: 'Provider',
+                    values: c.vars.value.address.phoneProvider
+                        .map<String?>((e) => e.provider)
+                        .toList(),
                   ),
+                  const MSpacingGap(
+                    level: SpacingLevel.l6,
+                    symmetric: MSpacingType.horizontal,
+                  ),
+                  Expanded(
+                    child: Text2RowArray(
+                      title: 'No. Telepon',
+                      values: c.vars.value.address.phoneProvider
+                          .map<String?>((e) => e.phoneNumber)
+                          .toList(),
+                    ),
+                  )
+                ],
+              ),
+              
+            if (c.vars.value.address.email.isNotEmpty)
+              Text2RowArray(
+                title: 'Email',
+                values:
+                    c.vars.value.address.email.map<String?>((e) => e).toList(),
+              ),
 
             // TITTLE
           ],

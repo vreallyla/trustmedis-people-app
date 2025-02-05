@@ -1,0 +1,45 @@
+import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
+
+class CertificateTraineModel {
+  final int? licenseID;
+  final int? fileId;
+  final String licenseNumber;
+  final String licenseName;
+  final DateTime effectiveDate;
+  final DateTime expiryDate;
+  final String? fileUrl;
+  final String? fileSrc;
+
+  CertificateTraineModel({
+    this.licenseID,
+    required this.licenseNumber,
+    required this.licenseName,
+    required this.effectiveDate,
+    required this.expiryDate,
+    this.fileId,
+    this.fileUrl,
+    this.fileSrc,
+  });
+
+  toCertificateMap() {
+    return {
+      'licenseID': licenseID,
+      'licenseNumber': licenseNumber,
+      'licenseName': licenseName,
+      'effectiveDate': dateParseToYmd(effectiveDate),
+      'expiryDate': dateParseToYmd(expiryDate),
+      'fileId': fileId,
+    };
+  }
+
+  toTraineMap() {
+    return {
+      'trainingID': licenseID,
+      'trainingNumber': licenseNumber,
+      'trainingName': licenseName,
+      'effectiveDate': dateParseToYmd(effectiveDate),
+      'expiryDate': dateParseToYmd(expiryDate),
+      'fileId': fileId,
+    };
+  }
+}

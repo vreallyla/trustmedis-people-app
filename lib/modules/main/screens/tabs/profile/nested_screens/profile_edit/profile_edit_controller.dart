@@ -2,7 +2,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:simfonia_hcis/common/constants/assets.dart';
 import 'package:simfonia_hcis/common/controllers/dialog_message_controller.dart';
+import 'package:simfonia_hcis/common/models/dialog_message_model.dart';
 import 'package:simfonia_hcis/common/queries/masters/m_branch_query.dart';
 import 'package:simfonia_hcis/common/queries/masters/m_city_query.dart';
 import 'package:simfonia_hcis/common/queries/masters/m_country_query.dart';
@@ -19,6 +21,7 @@ import 'package:simfonia_hcis/common/utils/keyboard_helpers.dart';
 import 'package:simfonia_hcis/common/utils/log.dart';
 import 'package:simfonia_hcis/common/widgets/forms/combobox/models/combobox_model.dart';
 import 'package:simfonia_hcis/common/widgets/forms/files/input_files_model.dart';
+import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/certificate_traine_model.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/family_model.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_controller.dart';
 import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_vars.dart';
@@ -66,6 +69,17 @@ class ProfileEditController extends GetxController {
     ProfileDetailVars.kPostCode: TextEditingController().obs,
   });
 
+  final certificateTraineName = ''.obs;
+  final certificateTraineNumb = ''.obs;
+  final certificateTraineForm = FormHelpers(formData: {
+    ProfileDetailVars.kTypeCertificateTraine: <ComboBoxModel>[].obs,
+    ProfileDetailVars.kLicenseNumber: TextEditingController().obs,
+    ProfileDetailVars.kLicenseName: TextEditingController().obs,
+    ProfileDetailVars.kEffectiveDate: (null as DateTime?).obs as Rx<DateTime?>,
+    ProfileDetailVars.kExpiryDate: (null as DateTime?).obs as Rx<DateTime?>,
+    ProfileDetailVars.kFileId: <InputFilesModel>[].obs,
+  });
+
   final familyForm = FormHelpers(formData: {
     ProfileDetailVars.kChildNumber: TextEditingController().obs,
     ProfileDetailVars.kDateOfBirth: (null as DateTime?).obs as Rx<DateTime?>,
@@ -84,6 +98,10 @@ class ProfileEditController extends GetxController {
     ProfileDetailVars.kUniversityID: <ComboBoxModel>[].obs,
   });
 
+  final isStrActive = true.obs;
+  final isSipActive = true.obs;
+  final isStrFilled = false.obs;
+  final isSipFilled = false.obs;
   final strForm = FormHelpers(formData: {
     ProfileDetailVars.kPermitNumber: TextEditingController().obs,
     ProfileDetailVars.kExpiredDate: (null as DateTime?).obs as Rx<DateTime?>,
@@ -108,8 +126,13 @@ class ProfileEditController extends GetxController {
 
   late Worker _everStrIssuedDateChanges;
   late Worker _everStrExpiredDateChanges;
+  late Worker _everStrActiveChanges;
   late Worker _everSipIssuedDateChanges;
   late Worker _everSipExpiredDateChanges;
+  late Worker _everSipActiveChanges;
+
+  late Worker _everCertificateEffectiveDateChanges;
+  late Worker _everCertificateExpiredChanges;
 
   @override
   void onInit() {
@@ -141,6 +164,24 @@ class ProfileEditController extends GetxController {
       addressForm.getComboBoxValues(ProfileDetailVars.kSubDistrict).value = [];
     });
 
+    // CERTIFICATE & TRAINING
+    _everCertificateEffectiveDateChanges = ever(
+        certificateTraineForm.getDateValues(ProfileDetailVars.kEffectiveDate),
+        (__) {
+      if (checkCertificateTrainingDateInvalid()) {
+        certificateTraineForm.formData[ProfileDetailVars.kExpiryDate]!.value =
+            null;
+      }
+    });
+    _everCertificateExpiredChanges =
+        ever(certificateTraineForm.getDateValues(ProfileDetailVars.kExpiryDate),
+            (__) {
+      if (checkCertificateTrainingDateInvalid()) {
+        certificateTraineForm
+            .formData[ProfileDetailVars.kEffectiveDate]!.value = null;
+      }
+    });
+
 // FAMILY RECORD
     _everFamilyMemberStatusChanges =
         ever(familyForm.getComboBoxValues(ProfileDetailVars.kMemberStatus),
@@ -164,6 +205,11 @@ class ProfileEditController extends GetxController {
         strForm.formData[ProfileDetailVars.kIssuedDate]!.value = null;
       }
     });
+    _everStrActiveChanges = ever(isStrActive, (cond) {
+      if (!cond) {
+        strForm.reset();
+      }
+    });
     _everSipIssuedDateChanges =
         ever(sipForm.getDateValues(ProfileDetailVars.kIssuedDate), (__) {
       if (checkStrSipDateInvalid("SIP")) {
@@ -174,6 +220,11 @@ class ProfileEditController extends GetxController {
         ever(sipForm.getDateValues(ProfileDetailVars.kExpiredDate), (__) {
       if (checkStrSipDateInvalid("SIP")) {
         sipForm.formData[ProfileDetailVars.kIssuedDate]!.value = null;
+      }
+    });
+    _everSipActiveChanges = ever(isSipActive, (cond) {
+      if (!cond) {
+        sipForm.reset();
       }
     });
   }
@@ -191,10 +242,13 @@ class ProfileEditController extends GetxController {
     if (detailC.tabActive.value == ProfileDetailVars().tabs[2].value) {
       onLoadEducationDetail();
     }
-    if (detailC.tabActive.value == ProfileDetailVars().tabs[5].value) {
+    if (detailC.tabActive.value == ProfileDetailVars().tabs[3].value) {
+      onLoadCertificateDetail();
+    }
+    if (detailC.tabActive.value == ProfileDetailVars().tabs[4].value) {
       onLoadFamilyDetail();
     }
-    if (detailC.tabActive.value == ProfileDetailVars().tabs[6].value) {
+    if (detailC.tabActive.value == ProfileDetailVars().tabs[5].value) {
       onLoadStrSipDetail();
     }
   }
@@ -211,6 +265,8 @@ class ProfileEditController extends GetxController {
     biodataForm.dispose();
     addressForm.dispose();
 
+    certificateTraineForm.dispose();
+    familyForm.dispose();
     educationForm.dispose();
 
     strForm.dispose();
@@ -219,6 +275,11 @@ class ProfileEditController extends GetxController {
     _everStrExpiredDateChanges.dispose();
     _everSipIssuedDateChanges.dispose();
     _everSipExpiredDateChanges.dispose();
+    _everStrActiveChanges.dispose();
+    _everSipActiveChanges.dispose();
+
+    _everCertificateEffectiveDateChanges.dispose();
+    _everCertificateExpiredChanges.dispose();
 
     super.onClose();
   }
@@ -230,6 +291,25 @@ class ProfileEditController extends GetxController {
     final endDate = type == 'STR'
         ? strForm.formData[ProfileDetailVars.kExpiredDate].value
         : sipForm.formData[ProfileDetailVars.kExpiredDate].value;
+
+    DateTime? firstDate = startDate != null
+        ? DateTime(startDate.year, startDate.month, startDate.day)
+        : null;
+
+    DateTime? secondDate = endDate != null
+        ? DateTime(endDate.year, endDate.month, endDate.day)
+        : null;
+
+    return (firstDate != null &&
+        secondDate != null &&
+        firstDate.isAfter(secondDate));
+  }
+
+  bool checkCertificateTrainingDateInvalid() {
+    final startDate =
+        certificateTraineForm.formData[ProfileDetailVars.kEffectiveDate].value;
+    final endDate =
+        certificateTraineForm.formData[ProfileDetailVars.kExpiryDate].value;
 
     DateTime? firstDate = startDate != null
         ? DateTime(startDate.year, startDate.month, startDate.day)
@@ -378,6 +458,59 @@ class ProfileEditController extends GetxController {
         data?.graduationYear ?? '';
   }
 
+  void onLoadCertificateDetail() {
+    id.value = detailC.vars.value.biodata.id ?? '0';
+
+    if (queryParams['id'] == null) return;
+
+    final bool isCertificate = queryParams['type'] == 'certificate';
+    final String nameType = isCertificate ? 'Sertifikat' : 'Pelatihan';
+
+    final certificateRefs = detailC.vars.value.certificates;
+    final trainingRefs = detailC.vars.value.trainings;
+
+    final CertificateTraineModel? data = (isCertificate
+            ? certificateRefs
+            : trainingRefs)
+        .firstWhereOrNull((e) => e.licenseID == int.parse(queryParams['id']!));
+
+// TODO: SHOW MESSAGE DATA NOT FOUND
+    if (data == null) {
+      return;
+    }
+
+    certificateTraineForm
+        .getTextController(ProfileDetailVars.kLicenseNumber)
+        .text = data.licenseNumber;
+    certificateTraineName.value = data.licenseNumber;
+    certificateTraineForm
+        .getTextController(ProfileDetailVars.kLicenseName)
+        .text = data.licenseName;
+    certificateTraineNumb.value = data.licenseName;
+    certificateTraineForm
+        .getComboBoxValues(ProfileDetailVars.kTypeCertificateTraine)
+        .value = [ComboBoxModel(value: nameType, label: nameType)];
+
+    certificateTraineForm
+        .getDateValues(ProfileDetailVars.kEffectiveDate)
+        .value = data.effectiveDate;
+
+    certificateTraineForm.getDateValues(ProfileDetailVars.kExpiryDate).value =
+        data.expiryDate;
+
+    if (data.fileId != null && data.fileUrl != null && data.fileSrc != null) {
+      certificateTraineForm.formData[ProfileDetailVars.kFileId]!.value = [
+        InputFilesModel(
+          value: data.fileId!.toString(),
+          label: data.fileSrc!,
+          url: data.fileUrl!,
+        )
+      ];
+    }
+
+    Logger().error([data.fileId, data.fileSrc]);
+  }
+
   void onLoadFamilyDetail() {
     id.value = detailC.vars.value.biodata.id ?? '0';
 
@@ -414,14 +547,13 @@ class ProfileEditController extends GetxController {
   }
 
   void onLoadStrSipDetail() {
-
-
     id.value = (detailC.vars.value.str?.userId ?? '0').toString();
 
     final strRefs = detailC.vars.value.str;
     final sipRefs = detailC.vars.value.sip;
 
-
+    isStrFilled.value = strRefs?.permitID != null;
+    isSipFilled.value = sipRefs?.permitID != null;
 
 // START STR
     if (strRefs?.permitDocumentID != null &&
@@ -733,10 +865,13 @@ class ProfileEditController extends GetxController {
     if (detailC.tabActive.value == ProfileDetailVars().tabs[2].value) {
       onSubmitEducation();
     }
-    if (detailC.tabActive.value == ProfileDetailVars().tabs[5].value) {
+    if (detailC.tabActive.value == ProfileDetailVars().tabs[3].value) {
+      onSubmitCertificateTraine();
+    }
+    if (detailC.tabActive.value == ProfileDetailVars().tabs[4].value) {
       onSubmitFamily();
     }
-    if (detailC.tabActive.value == ProfileDetailVars().tabs[6].value) {
+    if (detailC.tabActive.value == ProfileDetailVars().tabs[5].value) {
       onSubmitStrSip();
     }
   }
@@ -947,6 +1082,90 @@ class ProfileEditController extends GetxController {
     }
   }
 
+  onSubmitCertificateTraine() async {
+    try {
+      if (!certificateTraineForm.isValidateValid()) return;
+
+      isLoading.value = true;
+
+      await Future.delayed(const Duration(milliseconds: 250));
+
+      final data = certificateTraineForm.getValues();
+
+      final kTypeCertificateTraine = ProfileDetailVars.kTypeCertificateTraine;
+      final kLicenseNumber = ProfileDetailVars.kLicenseNumber;
+      final kLicenseName = ProfileDetailVars.kLicenseName;
+      final kEffectiveDate = ProfileDetailVars.kEffectiveDate;
+      final kExpiryDate = ProfileDetailVars.kExpiryDate;
+      final kFileId = ProfileDetailVars.kFileId;
+      final bool isCertificate = 'certificate' == queryParams['type'];
+      final bool isSetCertificate =
+          'Sertifikat' == data[kTypeCertificateTraine];
+
+      final updateData = CertificateTraineModel(
+        licenseID:
+            isCertificate == isSetCertificate && queryParams['id'] != null
+                ? int.parse(queryParams['id']!)
+                : null,
+        fileId: (data[kFileId] ?? []).length > 0
+            ? int.parse(data[kFileId][0].toString())
+            : null,
+        licenseNumber: data[kLicenseNumber],
+        licenseName: data[kLicenseName],
+        effectiveDate:
+            certificateTraineForm.getDateValues(kEffectiveDate).value!,
+        expiryDate: certificateTraineForm.getDateValues(kExpiryDate).value!,
+      );
+
+      final certificateRefs = detailC.vars.value.certificates
+          .where((ref) =>
+              !(ref.licenseID.toString() == queryParams['id'].toString() &&
+                  isCertificate))
+          .map<Map<String, dynamic>>((dt) => dt.toCertificateMap())
+          .toList();
+
+      final trainingRefs = detailC.vars.value.trainings
+          .where((ref) =>
+              !(ref.licenseID.toString() == queryParams['id'].toString() &&
+                  !isCertificate))
+          .map<Map<String, dynamic>>((dt) => dt.toTraineMap())
+          .toList();
+
+      final vars = {
+        'licenses': [
+          ...certificateRefs,
+          ...(isSetCertificate ? [updateData.toCertificateMap()] : [])
+        ],
+        'trainings': [
+          ...trainingRefs,
+          ...(!isSetCertificate ? [updateData.toTraineMap()] : [])
+        ],
+      };
+
+      await gql.run(
+        ProfileQuery.updateSpesificData,
+        variables: {
+          'input': {'id': int.parse(id.value), 'update': vars}
+        },
+        isMutate: true,
+        showQuery: true,
+        useToken: true,
+      );
+
+      detailC.onLoad();
+      await Future.delayed(const Duration(milliseconds: 150));
+      isLoading.value = false;
+      Get.back();
+      if (queryParams['id'] != null) {
+        Get.back();
+      }
+    } catch (e) {
+      isLoading.value = false;
+
+      Logger().error(e);
+    }
+  }
+
   onSubmitFamily() async {
     try {
       if (!familyForm.isValidateValid()) return;
@@ -1014,7 +1233,19 @@ class ProfileEditController extends GetxController {
 
   onSubmitStrSip() async {
     try {
-      if (!strForm.isValidateValid() || !sipForm.isValidateValid()) {
+      final bool strValid = strForm.isValidateValid();
+      final bool sipValid = sipForm.isValidateValid();
+      if (!sipValid || !strValid) {
+        return;
+      }
+
+      if (!isStrActive.value && !isSipActive.value) {
+        dialogC.add(DialogMessageModel(
+          message: 'Harap isi minimal salah satu STR atau SIP',
+          title: 'Simpan Gagal',
+          typeMsg: DialogMessageType.error,
+          iconSvgPath: Assets.dialogRemove,
+        ));
         return;
       }
 
@@ -1046,10 +1277,14 @@ class ProfileEditController extends GetxController {
       final vars = {
         'permits': [
           ...refs.where((e) {
-            final str = detailC.vars.value.str?.permitID == e['id'] &&
-                e[kType] == 'STR';
-            final sip = detailC.vars.value.sip?.permitID == e['id'] &&
-                e[kType] == 'SIP';
+            final str = isStrActive.value &&
+                detailC.vars.value.str?.permitID ==
+                    int.parse(e['id'].toString()) &&
+                e[kType]?.toUpperCase() == 'STR';
+            final sip = isSipActive.value &&
+                detailC.vars.value.sip?.permitID ==
+                    int.parse(e['id'].toString()) &&
+                e[kType]?.toUpperCase() == 'SIP';
 
             return !str && !sip;
           }).map((e) {
@@ -1058,36 +1293,49 @@ class ProfileEditController extends GetxController {
             return {
               kExpiredDate: e[kExpiredDate],
               kIssuedDate: e[kIssuedDate],
-              kPermitDocumentID: doc['id']!=null?int.parse(e['id'].toString()):null,
-              kPermitID: e['id']!=null?int.parse(e['id'].toString()):null,
+              kPermitDocumentID:
+                  doc['id'] != null ? int.parse(doc['id'].toString()) : null,
+              kPermitID: e['id'] != null ? int.parse(e['id'].toString()) : null,
               kPermitNumber: e[kPermitNumber],
               kType: e[kType],
             };
           }).toList(),
-          {
-            kExpiredDate: strData[kExpiredDate],
-            kIssuedDate: strData[kIssuedDate],
-            kPermitDocumentID: (strData[kPermitDocumentID] ?? []).length == 0
-                ? detailC.vars.value.str?.permitDocumentID
-                : int.parse(strData[kPermitDocumentID][0].toString()),
-            kPermitID: strData[kPermitID] != null
-                ? int.parse(strData[kPermitID])
-                : null,
-            kPermitNumber: strData[kPermitNumber],
-            kType: 'STR',
-          },
-          {
-            kExpiredDate: sipData[kExpiredDate],
-            kIssuedDate: sipData[kIssuedDate],
-            kPermitDocumentID: (sipData[kPermitDocumentID] ?? []).length == 0
-                ? detailC.vars.value.sip?.permitDocumentID
-                : int.parse(sipData[kPermitDocumentID][0].toString()),
-            kPermitID: sipData[kPermitID] != null
-                ? int.parse(sipData[kPermitID])
-                : null,
-            kPermitNumber: strData[kPermitNumber],
-            kType: 'SIP',
-          },
+          ...(isStrActive.value
+              ? [
+                  {
+                    kExpiredDate: strData[kExpiredDate],
+                    kIssuedDate: strData[kIssuedDate],
+                    kPermitDocumentID: (strData[kPermitDocumentID] ?? [])
+                                .length ==
+                            0
+                        ? detailC.vars.value.str?.permitDocumentID
+                        : int.parse(strData[kPermitDocumentID][0].toString()),
+                    kPermitID: strData[kPermitID] != null
+                        ? int.parse(strData[kPermitID])
+                        : null,
+                    kPermitNumber: strData[kPermitNumber],
+                    kType: 'STR',
+                  }
+                ]
+              : []),
+          ...(isSipActive.value
+              ? [
+                  {
+                    kExpiredDate: sipData[kExpiredDate],
+                    kIssuedDate: sipData[kIssuedDate],
+                    kPermitDocumentID: (sipData[kPermitDocumentID] ?? [])
+                                .length ==
+                            0
+                        ? detailC.vars.value.sip?.permitDocumentID
+                        : int.parse(sipData[kPermitDocumentID][0].toString()),
+                    kPermitID: sipData[kPermitID] != null
+                        ? int.parse(sipData[kPermitID])
+                        : null,
+                    kPermitNumber: sipData[kPermitNumber],
+                    kType: 'SIP',
+                  }
+                ]
+              : []),
         ],
       };
 

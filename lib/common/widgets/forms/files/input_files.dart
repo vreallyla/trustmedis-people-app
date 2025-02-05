@@ -1,10 +1,15 @@
+import 'dart:convert';
+
 import 'package:collection/collection.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconify_design/iconify_design.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:simfonia_hcis/common/constants/assets.dart';
 import 'package:simfonia_hcis/common/constants/loading_keys.dart';
+import 'package:simfonia_hcis/common/controllers/dialog_message_controller.dart';
+import 'package:simfonia_hcis/common/models/dialog_message_model.dart';
 import 'package:simfonia_hcis/common/queries/upload_query.dart';
 import 'package:simfonia_hcis/common/utils/form_helpers.dart';
 import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
@@ -37,7 +42,9 @@ class InputFiles extends StatefulWidget {
   const InputFiles({
     super.key,
     required this.label,
+    this.maxFileSizeMB,
     this.hideLabel = false,
+    this.disabled = false,
     this.rules = const [InputFileType.image],
     required this.name,
     this.withoutEnterSpace = false,
@@ -49,11 +56,13 @@ class InputFiles extends StatefulWidget {
   final String label;
 
   final String name;
+  final num? maxFileSizeMB;
   final bool? hideLabel;
   final List<InputFileType>? rules;
   final FormHelpers formHelpers;
   final bool? withoutEnterSpace;
   final bool? isMultiple;
+  final bool disabled;
   final RxList<InputFilesModel> values;
 
   @override
@@ -61,6 +70,8 @@ class InputFiles extends StatefulWidget {
 }
 
 class _InputFilesState extends State<InputFiles> {
+  final msg = Get.find<DialogMessageConttroler>();
+
   void initValidate() {
     Map<ValidateRuleType, dynamic> rules = {};
 
@@ -82,6 +93,20 @@ class _InputFilesState extends State<InputFiles> {
     initValidate();
 
     super.initState();
+  }
+
+  @override
+  void didUpdateWidget(covariant InputFiles oldWidget) {
+    if (jsonEncode([
+          oldWidget.rules.toString(),
+        ]) !=
+        jsonEncode([
+          widget.rules.toString(),
+        ])) {
+      initValidate();
+    }
+    
+    super.didUpdateWidget(oldWidget);
   }
 
   @override
@@ -165,6 +190,29 @@ class _InputFilesState extends State<InputFiles> {
       );
 
       if (result == null || result.files.isEmpty) {
+        return;
+      }
+
+      final maxSizeInBytes = (widget.maxFileSizeMB ?? 0) * 1024 * 1024; // 5 MB
+
+      if (!formats.contains(result.files[0].extension!.toLowerCase()) ||
+          (widget.maxFileSizeMB != null &&
+              maxSizeInBytes < result.files[0].size)) {
+        String maxNotice = '';
+
+        Logger().info({maxSizeInBytes, result.files[0].size});
+
+        if (widget.maxFileSizeMB != null) {
+          maxNotice = ' dengan max ${widget.maxFileSizeMB}MB';
+        }
+
+        msg.add(DialogMessageModel(
+          message:
+              'Format file yang digunakan adalah ${formats.join(', ').toUpperCase() + maxNotice}',
+          title: 'File Tidak Diterima',
+          typeMsg: DialogMessageType.error,
+          iconSvgPath: Assets.dialogRemove,
+        ));
         return;
       }
 
@@ -294,9 +342,7 @@ class _InputFilesState extends State<InputFiles> {
         child: Obx(
           () => Skeleton.replace(
             width: widget.values.isNotEmpty ? double.infinity : 150,
-            height: widget.values.isNotEmpty
-                ? null
-                : 40,
+            height: widget.values.isNotEmpty ? null : 40,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -340,6 +386,7 @@ class _InputFilesState extends State<InputFiles> {
                 if (widget.values.isEmpty ||
                     (widget.values.isNotEmpty && widget.isMultiple == true))
                   ButtonBorder(
+                    isDisabled: widget.disabled,
                     width: 150,
                     prefixIcon: IconifyIcon(
                       icon: 'tabler:paperclip',
@@ -350,7 +397,7 @@ class _InputFilesState extends State<InputFiles> {
                     level: ButtonLevel.md,
                     onPressed: openFileOptBottomSheet,
                   ),
-  ],
+              ],
             ),
           ),
         ),

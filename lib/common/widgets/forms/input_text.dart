@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -116,6 +118,19 @@ class _InputTextState extends State<InputText> {
     initValidate();
 
     super.initState();
+  }
+
+  @override
+  void didUpdateWidget(covariant InputText oldWidget) {
+    if (jsonEncode([
+          oldWidget.rules.toString(),
+        ]) !=
+        jsonEncode([
+          widget.rules.toString(),
+        ])) {
+      initValidate();
+    }
+    super.didUpdateWidget(oldWidget);
   }
 
   @override

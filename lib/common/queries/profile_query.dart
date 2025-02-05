@@ -308,6 +308,42 @@ abstract class ProfileQuery {
     }
 ''';
 
+  static String certificateTraineDetails = '''
+    query getAddress {
+      me {
+        pegawai {
+          id
+          licenses(filter: { pegawailisensi_jenis: { eq: 0 } }, sorting: []) {
+            pegawailisensi_id
+            pegawailisensi_no
+            name
+            expiryDate
+            effectiveDate
+            fileId
+            file {
+              pathUrl
+              originalName
+              extension 
+            }
+          }
+          trainings(filter: { pegawailisensi_jenis: { eq: 1 } }, sorting: []) {
+            pegawailisensi_id
+            pegawailisensi_no
+            name
+            expiryDate
+            effectiveDate
+            fileId
+            file {
+              pathUrl
+              originalName
+              extension
+            }
+          }
+        }
+      }
+    }
+''';
+
   static String familyDetails = '''
     query getFamilies {
       me {
