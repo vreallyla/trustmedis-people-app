@@ -4,6 +4,8 @@ stages:
 
 .android_docker_image:
   image: ghcr.io/cirruslabs/flutter:3.19.0
+  services:
+    - docker:dind
   tags:
     - flutter-builder
 
