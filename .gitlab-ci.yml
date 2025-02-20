@@ -1,11 +1,9 @@
+image: ghcr.io/cirruslabs/flutter:3.27.3
 stages:
   - build
   - deploy
 
 .android_docker_image:
-  image: ghcr.io/cirruslabs/flutter:3.27.3
-  services:
-    - docker:dind
   tags:
     - flutter-builder
 
