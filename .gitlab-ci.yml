@@ -10,7 +10,9 @@ stages:
 .build_android_template:
   extends: .android_docker_image
   before_script:
-    - echo "$PLAYSTORE_KEYSTORE" | base64 --decode > android/app/google-play-key.json # decode google play key from env
+    # - echo "$PLAYSTORE_KEYSTORE" | base64 --decode > android/app/google-play-key.json # decode google play key from env
+    - export PATH="$PATH:/opt/flutter/bin"
+    - flutter doctor
     - echo "$ANDROID_KEYSTORE" | base64 --decode > android/app/careezy-keystore.jks # decode android keystore from env
     - echo "$KEY_PROPERTIES" | base64 --decode > android/key.properties # decode key properties from env
     - flutter clean # clean the build file, in case any caching file.
@@ -19,6 +21,7 @@ stages:
 
 build_dev_apk:
   stage: build
+  image: ghcr.io/cirruslabs/flutter:3.19.0
   extends: .build_android_template
   script:
     - flutter build apk --debug
