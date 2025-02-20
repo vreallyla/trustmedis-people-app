@@ -3,7 +3,9 @@ stages:
   - deploy
 
 .android_docker_image:
-  image: ghcr.io/cirruslabs/flutter:3.19.0
+  image: docker:latest
+  services:
+    - docker:dind
   tags:
     - flutter-builder
 
@@ -20,9 +22,6 @@ stages:
 build_dev_apk:
   stage: build
   extends: .build_android_template
-  image: docker:latest
-  services:
-    - docker:dind
   script:
     - flutter build apk --debug
   artifacts:
