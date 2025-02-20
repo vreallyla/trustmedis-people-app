@@ -15,7 +15,9 @@ stages:
     - echo "$KEY_PROPERTIES" | base64 -d > android/key.properties # decode key properties from env
     - flutter clean # clean the build file, in case any caching file.
     - flutter pub get # to get dependencies installed
-    - ./android/gradlew clean # clean gradle cache
+    - ls -l android/
+    - chmod +x android/gradlew
+    - cd android && ./gradlew clean # clean gradle cache
 
 build_dev_apk:
   stage: build
