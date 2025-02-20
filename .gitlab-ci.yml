@@ -3,7 +3,7 @@ stages:
   - deploy
 
 .android_docker_image:
-  image: ghcr.io/cirruslabs/flutter:3.19.0
+  image: ghcr.io/cirruslabs/flutter:3.27.3
   services:
     - docker:dind
   tags:
