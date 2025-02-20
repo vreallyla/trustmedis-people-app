@@ -12,10 +12,10 @@ stages:
   extends: .android_docker_image
   before_script:
     - echo "Checking if Flutter is installed..."
-    - which flutter || echo "Flutter not found in PATH"
+    - if ! which flutter; then echo "Flutter not found in PATH"; fi
     - echo "Current PATH: $PATH"
-    - ls -l /opt/flutter
-    - ls -l /usr/local/flutter
+    - ls -l /opt/flutter || echo "/opt/flutter directory does not exist"
+    - ls -l /usr/local/flutter || echo "/usr/local/flutter directory does not exist"
     - flutter doctor
 
 build_dev_apk:
