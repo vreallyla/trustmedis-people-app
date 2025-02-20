@@ -13,8 +13,8 @@ stages:
   extends: .android_docker_image
   before_script:
     # - echo "$PLAYSTORE_KEYSTORE" | base64 --decode > android/app/google-play-key.json # decode google play key from env
-    - echo "$ANDROID_KEYSTORE" | base64 -d > android/app/careezy-keystore.jks # decode android keystore from env
-    - echo "$KEY_PROPERTIES" | base64 -d > android/key.properties # decode key properties from env
+    - echo "$ANDROID_KEYSTORE" | base64 --decode > android/app/careezy-keystore.jks # decode android keystore from env
+    - echo "$KEY_PROPERTIES" | base64 --decode > android/key.properties # decode key properties from env
     - flutter clean # clean the build file, in case any caching file.
     - flutter pub get # to get dependencies installed
     - ./android/gradlew clean # clean gradle cache
