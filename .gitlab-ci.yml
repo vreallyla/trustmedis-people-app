@@ -8,6 +8,7 @@ stages:
     - flutter-builder
 
 .build_android_template:
+  image: ghcr.io/cirruslabs/flutter:3.19.0
   extends: .android_docker_image
   before_script:
     # - echo "$PLAYSTORE_KEYSTORE" | base64 --decode > android/app/google-play-key.json # decode google play key from env
