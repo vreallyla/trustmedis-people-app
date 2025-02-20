@@ -3,7 +3,7 @@ stages:
   - deploy
 
 .android_docker_image:
-  image: ghcr.io/cirruslabs/flutter:stable
+  image: ghcr.io/cirruslabs/flutter:3.19.0
   tags:
     - flutter-builder
 
