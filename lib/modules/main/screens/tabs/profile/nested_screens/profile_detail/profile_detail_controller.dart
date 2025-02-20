@@ -45,11 +45,7 @@ class ProfileDetailController extends GetxController {
 
       isCreate.value = ProfileDetailVars()
           .tabs
-<<<<<<< HEAD
-          .whereIndexed((i, _) => [3, 4].contains(i))
-=======
           .whereIndexed((i, _) => [3,4].contains(i))
->>>>>>> 45cdea73a17321876977b089d3ae949cd81ac0a6
           .map<String>((e) => e.value)
           .toList()
           .contains(active);

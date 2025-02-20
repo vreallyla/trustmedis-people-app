@@ -1,0 +1,67 @@
+stages:
+  - build
+  - deploy
+
+.android_docker_image:
+  image: ghcr.io/cirruslabs/flutter:3.19.0
+  tags:
+    - flutter-builder
+
+.build_android_template:
+  extends: .android_docker_image
+  before_script:
+    - echo "$PLAYSTORE_KEYSTORE" | base64 --decode > android/app/google-play-key.json # decode google play key from env
+    - echo "$ANDROID_KEYSTORE" | base64 --decode > android/app/careezy-keystore.jks # decode android keystore from env
+    - echo "$KEY_PROPERTIES" | base64 --decode > android/key.properties # decode key properties from env
+    - flutter clean # clean the build file, in case any caching file.
+    - flutter pub get # to get dependencies installed
+    - ./android/gradlew clean # clean gradle cache
+
+build_dev_apk:
+  stage: build
+  extends: .build_android_template
+  script:
+    - flutter build apk --debug
+  artifacts:
+    paths:
+      - build/app/outputs/flutter-apk/app-debug.apk
+    when: on_success
+    access: all
+    expire_in: 2 days
+  only:
+    - main
+
+build_smoketest_apk:
+  stage: build
+  extends: .build_android_template
+  script:
+    - flutter build apk
+  artifacts:
+    paths:
+      - build/app/outputs/flutter-apk/app-release.apk
+    when: on_success
+    access: all
+    expire_in: 1 week
+  only:
+    - smoketest
+
+build_release:
+  stage: build
+  extends: .build_android_template
+  script:
+    - flutter build appbundle
+  artifacts:
+    paths:
+      - build/app/outputs/bundle/release/app-release.aab
+    when: on_success
+    access: all
+    expire_in: never
+  only:
+    - tags
+# TODO: Implement fastlane to automate publish in google playstore
+# deploy_playstore:
+#   stage: deploy
+#   dependencies:
+#     - build_release
+#   script:
+#     - cd android && bundle exec fastlane playstore_internal_release
