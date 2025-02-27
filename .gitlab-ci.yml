@@ -18,11 +18,12 @@ stages:
     - flutter pub get # to get dependencies installed
 
 .upload_gdrive_template:
-  image: rclone/rclone:latest
+  image: alpine:latest
   tags:
     - flutter-builder
   before_script:
     - echo "$GDRIVE_API_KEYSTORE" | base64 -d > gdrive_key.json # decode gdrive keystore
+    - apk add --no-cache rclone bash
 
 variables:
   APP_NAME: "$APP_NAME"
@@ -50,7 +51,7 @@ upload_dev_apk:
   script:
     - rclone config create gdrive drive scope drive service_account_file gdrive_key.json
     - chmod +x upload_apk.sh
-    - ./upload_apk.sh "$APP_NAME" "$BUILD_DIR"
+    - bash ./upload_apk.sh "$APP_NAME" "$BUILD_DIR"
   only:
     - main
 
