@@ -47,9 +47,9 @@ upload_dev_apk:
   variables:
     BUILD_DIR: "./app-debug.apk"
   script:
-    - echo "Using App Name: $APP_NAME"
     - rclone config create gdrive drive scope drive service_account_file gdrive_key.json
     - chmod +x upload_apk.sh
+    - echo "Using App Name $APP_NAME"
     - bash ./upload_apk.sh "$APP_NAME" "$BUILD_DIR"
   only:
     - main
@@ -76,9 +76,9 @@ upload_smoketest_apk:
   variables:
     BUILD_DIR: "./app-release.apk"
   script:
-    - echo "Using App Name: $APP_NAME"
     - rclone config create gdrive drive scope drive service_account_file gdrive_key.json
     - chmod +x upload_apk.sh
+    - echo "Using App Name $APP_NAME"
     - bash ./upload_apk.sh "$APP_NAME" "$BUILD_DIR"
   only:
     - smoketest
