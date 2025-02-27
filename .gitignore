@@ -46,6 +46,9 @@ app.*.map.json
 # FIREBASE CREDENTIALS
 android/google-services.json
 
+# GOOGLE DRIVE API CREDENTIALS
+gdrive_key.json
+
 .fvm/
 pubspec.lock
 
@@ -53,3 +56,7 @@ node_modules/
 
 lib/graphql/schema.graphql
 lib/graphql/schema.graphql.dart
+
+# Environment Variables
+.env*
+!.env.example

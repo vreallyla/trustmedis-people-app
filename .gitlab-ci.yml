@@ -1,5 +1,6 @@
 stages:
   - build
+  - upload
   - deploy
 
 .android_docker_image:
@@ -15,21 +16,41 @@ stages:
     - echo "$KEY_PROPERTIES" | base64 -d > android/key.properties # decode key properties from env
     - flutter clean # clean the build file, in case any caching file.
     - flutter pub get # to get dependencies installed
-    # - ls -l android/
-    # - chmod +x android/gradlew
-    # - cd android && ./gradlew clean # clean gradle cache
+
+.upload_gdrive_template:
+  image: rclone/rclone:latest
+  tags:
+    - flutter-builder
+  before_script:
+    - echo "$GDRIVE_API_KEYSTORE" | base64 -d > gdrive_key.json # decode gdrive keystore
+
+variables:
+  APP_NAME: "$APP_NAME"
 
 build_dev_apk:
   stage: build
   extends: .build_android_template
   script:
     - flutter build apk --debug
+    - mv build/app/outputs/flutter-apk/app-debug.apk ./app-debug.apk
   artifacts:
     paths:
-      - build/app/outputs/flutter-apk/app-debug.apk
+      - app-debug.apk
     when: on_success
     access: all
-    expire_in: 2 days
+    expire_in: 2 hrs
+  only:
+    - main
+
+upload_dev_apk:
+  stage: upload
+  extends: .upload_gdrive_template
+  variables:
+    BUILD_DIR: "./app-debug.apk"
+  script:
+    - rclone config create gdrive drive scope drive service_account_file gdrive_key.json
+    - chmod +x upload_apk.sh
+    - ./upload_apk.sh "$APP_NAME" "$BUILD_DIR"
   only:
     - main
 
@@ -38,12 +59,24 @@ build_smoketest_apk:
   extends: .build_android_template
   script:
     - flutter build apk
+    - mv build/app/outputs/flutter-apk/app-release.apk ./app-release.apk
   artifacts:
     paths:
-      - build/app/outputs/flutter-apk/app-release.apk
+      - app-release.apk
     when: on_success
     access: all
     expire_in: 1 week
+  only:
+    - smoketest
+
+upload_smoketest_apk:
+  stage: upload
+  extends: .upload_gdrive_template
+  variables:
+    BUILD_DIR: "./app-release.apk"
+  script:
+    - chmod +x upload_apk.sh
+    - ./upload_apk.sh "$APP_NAME" "$BUILD_DIR"
   only:
     - smoketest
 
@@ -52,9 +85,11 @@ build_release:
   extends: .build_android_template
   script:
     - flutter build appbundle
+    - TAG_NAME=$(echo "$CI_COMMIT_REF_NAME" | sed 's/\./_/g')
+    - mv build/app/outputs/bundle/release/app-release.aab "app-release-${TAG_NAME}.aab"
   artifacts:
     paths:
-      - build/app/outputs/bundle/release/app-release.aab
+      - app-release-*.aab
     when: on_success
     access: all
     expire_in: never
