@@ -25,9 +25,6 @@ stages:
     - echo "$GDRIVE_API_KEYSTORE" | base64 -d > gdrive_key.json # decode gdrive keystore
     - apk add --no-cache rclone bash
 
-variables:
-  APP_NAME: "$APP_NAME"
-
 build_dev_apk:
   stage: build
   extends: .build_android_template
@@ -35,6 +32,7 @@ build_dev_apk:
     - flutter build apk --debug
     - mv build/app/outputs/flutter-apk/app-debug.apk ./app-debug.apk
   artifacts:
+    name: "app-debug"
     paths:
       - app-debug.apk
     when: on_success
@@ -49,6 +47,7 @@ upload_dev_apk:
   variables:
     BUILD_DIR: "./app-debug.apk"
   script:
+    - echo "Using App Name: $APP_NAME"
     - rclone config create gdrive drive scope drive service_account_file gdrive_key.json
     - chmod +x upload_apk.sh
     - bash ./upload_apk.sh "$APP_NAME" "$BUILD_DIR"
@@ -62,6 +61,7 @@ build_smoketest_apk:
     - flutter build apk
     - mv build/app/outputs/flutter-apk/app-release.apk ./app-release.apk
   artifacts:
+    name: "app-release"
     paths:
       - app-release.apk
     when: on_success
@@ -76,8 +76,10 @@ upload_smoketest_apk:
   variables:
     BUILD_DIR: "./app-release.apk"
   script:
+    - echo "Using App Name: $APP_NAME"
+    - rclone config create gdrive drive scope drive service_account_file gdrive_key.json
     - chmod +x upload_apk.sh
-    - ./upload_apk.sh "$APP_NAME" "$BUILD_DIR"
+    - bash ./upload_apk.sh "$APP_NAME" "$BUILD_DIR"
   only:
     - smoketest
 
