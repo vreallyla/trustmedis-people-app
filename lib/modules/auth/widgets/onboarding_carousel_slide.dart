@@ -1,7 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/m_spacing.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_side.dart';
@@ -47,7 +46,7 @@ class _OnboardingCarouselSlideState extends State<OnboardingCarouselSlide> {
 
   @override
   Widget build(BuildContext context) {
-    final height = Get.width * 1.04;
+    final height = Get.height * 0.60;
 
     CarouselController buttonCarouselController = CarouselController();
 
@@ -106,15 +105,14 @@ class _OnboardingCarouselSlideState extends State<OnboardingCarouselSlide> {
             ),
           ),
         ),
-        Positioned(
+        Positioned.fill(
           top: 0,
           right: 0,
-          child: SvgPicture.asset(
+          child: Image.asset(
             dt.overlayAsset,
+            fit: BoxFit.cover,
+            opacity: const AlwaysStoppedAnimation(.3),
           ),
-        ),
-        SvgPicture.asset(
-          dt.imageAsset,
         ),
       ],
     );

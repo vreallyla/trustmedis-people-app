@@ -48,9 +48,8 @@ abstract class Assets {
   static String logoBg1 = 'assets/logo-bg-1.svg';
   static String logoBg2 = 'assets/logo-bg-2.svg';
   static String logo = 'assets/logo.svg';
-  static String logoSplashScreen = 'assets/simfonia-logo.webp';
+  static String logoSplashScreen = 'assets/careezy-logo.svg';
   static String logo1 = 'assets/logo-1.png';
-  static String logo2 = 'assets/logo-2.png';
   static String splashColors = 'assets/splash-colors.png';
   static String splashColors2 = 'assets/splash-colors-2.png';
   static String logoColorfull = 'assets/logo-colorfull.svg';
@@ -140,6 +139,7 @@ abstract class Assets {
   static String toastError2 = 'assets/icons/toast-time-2.svg';
   static String toastWarning = 'assets/icons/toast-warning.svg';
   static String toastWarning2 = 'assets/icons/toast-warning-2.svg';
+  static String careezyWhite = 'assets/icons/careezy-white.svg';
 
   // ava mockup
   static String mockupAva = 'assets/mockups/ava.jpeg';
@@ -174,9 +174,13 @@ abstract class Assets {
   static String onboarding3 = 'assets/onboarding/onboarding-3.svg';
 
   // onboarding
-  static String overlay1 = 'assets/overlays/overlay-logo-1.svg';
-  static String overlay2 = 'assets/overlays/overlay-logo-2.svg';
-  static String overlay3 = 'assets/overlays/overlay-logo-3.svg';
+  static String overlaySplash = 'assets/overlays/overlay-splash.png';
+  static String overlayImage1 = 'assets/overlays/overlay-onboard-1.png';
+  static String overlayImage2 = 'assets/overlays/overlay-onboard-2.png';
+
+  // Auth Screen
+  static String headerImage = 'assets/screens/auth/header-image.png';
+  static String headerImageGrey = 'assets/screens/auth/header-image-grey.png';
 
   // error
   static String errorComingSoon = 'assets/icons/error_coming_soon.png';

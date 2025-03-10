@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
+import 'package:iconify_design/iconify_design.dart';
 import 'package:simfonia_hcis/common/constants/assets.dart';
 import 'package:simfonia_hcis/common/constants/keys.dart';
 import 'package:simfonia_hcis/common/constants/loading_keys.dart';
-
 import 'package:simfonia_hcis/common/constants/message.dart';
-
 import 'package:simfonia_hcis/common/constants/routes_keys.dart';
 import 'package:simfonia_hcis/common/controllers/auth_global_controller.dart';
 import 'package:simfonia_hcis/common/controllers/dialog_message_controller.dart';
@@ -14,18 +12,18 @@ import 'package:simfonia_hcis/common/controllers/loading_controller.dart';
 import 'package:simfonia_hcis/common/controllers/storage_controller.dart';
 import 'package:simfonia_hcis/common/models/dialog_message_model.dart';
 import 'package:simfonia_hcis/common/models/role_model.dart';
-
 import 'package:simfonia_hcis/common/queries/auth_query.dart';
 import 'package:simfonia_hcis/common/queries/branch_query.dart';
+import 'package:simfonia_hcis/common/utils/device_info_helpers.dart';
 import 'package:simfonia_hcis/common/utils/dialog_helpers.dart';
 import 'package:simfonia_hcis/common/utils/fcm_helpers.dart';
 import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
 import 'package:simfonia_hcis/common/utils/keyboard_helpers.dart';
 import 'package:simfonia_hcis/common/utils/log.dart';
-
 import 'package:simfonia_hcis/common/widgets/bottom_sheets/bottom_sheet_otp.dart';
+import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
 import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
-import 'package:simfonia_hcis/common/utils/device_info_helpers.dart';
 
 class AuthController extends GetxController {
   final onboardingCarouselIndex = 0.obs;
@@ -203,9 +201,8 @@ class AuthController extends GetxController {
 
       DialogHelpers().run(
         DialogMessageModel(
-          message:
-              'Sekarang Anda dapat menikmati semua fitur untuk pekerjaan sehari-hari Anda.',
-          title: 'Berhasil Masuk',
+          message: 'Mulai eksplorasi Trustmedis People.',
+          title: 'Anda Berhasil Masuk',
           typeMsg: DialogMessageType.success,
           canClose: false,
           buttonChild: const Row(
@@ -213,9 +210,17 @@ class AuthController extends GetxController {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               MText(
-                text: 'Mulai',
+                text: 'Mulai Sekarang',
                 color: Colors.white,
               ),
+              MSpacingGap(
+                symmetric: MSpacingType.horizontal,
+                level: SpacingLevel.l5,
+              ),
+              IconifyIcon(
+                icon: 'tabler:arrow-right',
+                color: Colors.white,
+              )
             ],
           ),
           onConfirmed: () {

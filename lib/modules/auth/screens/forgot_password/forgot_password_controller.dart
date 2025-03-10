@@ -87,8 +87,8 @@ class ForgotPasswordController extends GetxController {
       // DIALOG: VALID EMAIL -> OPEN OTP FORM
       DialogHelpers().run(
         DialogMessageModel(
-          message: 'Telah Dikirim, cek email anda untuk melihat verifikasi.',
-          title: 'Permintaan Reset Password',
+          message: 'Cek email Anda untuk melihat verifikasi.',
+          title: 'Verifikasi Terkirim',
           typeMsg: DialogMessageType.success,
           canClose: false,
           iconSvgPath: Assets.dialogOtp,

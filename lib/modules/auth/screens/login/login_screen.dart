@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:simfonia_hcis/common/constants/assets.dart';
 import 'package:simfonia_hcis/common/constants/loading_keys.dart';
 import 'package:simfonia_hcis/common/constants/routes_keys.dart';
 import 'package:simfonia_hcis/common/controllers/loading_controller.dart';
+import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
 import 'package:simfonia_hcis/common/widgets/buttons/button_text.dart';
 import 'package:simfonia_hcis/common/widgets/forms/input_text.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/auth_scafold2.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:simfonia_hcis/common/widgets/layouts/auth_layout.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/modules/auth/screens/login/login_controller.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
+import 'package:simfonia_hcis/modules/auth/screens/login/login_controller.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -21,7 +21,7 @@ class LoginScreen extends StatelessWidget {
     final controller = Get.put(LoginController());
     final loadingC = Get.find<LoadingController>();
 
-    return AuthScafold2(
+    return AuthLayout(
       title: 'Masuk',
       subtitle: 'Masuk ke akun untuk menikmati fitur HRIS',
       child: Column(
@@ -38,7 +38,7 @@ class LoginScreen extends StatelessWidget {
             controller: controller.formHelpers.getTextController(
               LoginController.vUsername,
             ),
-            label: 'Email atau Username',
+            label: 'Email',
             placeholder: 'Masukan Email',
           ),
           // END: USERNAME
