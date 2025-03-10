@@ -32,7 +32,7 @@ build_dev_apk:
     - flutter build apk --debug
     - mv build/app/outputs/flutter-apk/app-debug.apk ./app-debug.apk
   artifacts:
-    name: "app-debug"
+    name: "app-debug.apk"
     paths:
       - app-debug.apk
     when: on_success
@@ -61,7 +61,7 @@ build_smoketest_apk:
     - flutter build apk
     - mv build/app/outputs/flutter-apk/app-release.apk ./app-release.apk
   artifacts:
-    name: "app-release"
+    name: "app-release.apk"
     paths:
       - app-release.apk
     when: on_success

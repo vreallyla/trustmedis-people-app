@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/m_spacing.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
@@ -24,6 +25,13 @@ class OnboardingCarouselDesc extends StatelessWidget {
           () => Column(
             // mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              SvgPicture.asset(
+                carouselData[controller.onboardingCarouselIndex.value]
+                    .imageAsset,
+              ),
+              const MSpacingGap(
+                level: SpacingLevel.l4,
+              ),
               MText(
                 text: carouselData[controller.onboardingCarouselIndex.value]
                     .title,

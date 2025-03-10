@@ -55,16 +55,16 @@ abstract class MColors {
   //   l9: const Color(0xFF1B5D0F),
   // );
   static final MColorShades greenIHC = MColorShades(
-    l0: const Color(0xFFFBFEF6),
-    l1: const Color(0xFFF7FDED),
-    l2: const Color(0xFFEFFCDC),
-    l3: const Color(0xFFDCFABA),
-    l4: const Color(0xFFBFF195),
-    l5: const Color(0xFFA2E376),
-    l6: const Color(0xFF79D24C),
-    l7: const Color(0xFF59B437),
-    l8: const Color(0xFF3D9726),
-    l9: const Color(0xFF267918),
+    l0: const Color(0xFFF4FEF5),
+    l1: const Color(0xFFE9FDEC),
+    l2: const Color(0xFFD4FBDA),
+    l3: const Color(0xFFAAF7BF),
+    l4: const Color(0xFF7BE9A4),
+    l5: const Color(0xFF57D492),
+    l6: const Color(0xFF28B87A),
+    l7: const Color(0xFF1D9E73),
+    l8: const Color(0xFF14846A),
+    l9: const Color(0xFF0C6A5E),
   );
 
   // BLUE IHC COLOR
@@ -82,16 +82,16 @@ abstract class MColors {
   //   l9: const Color(0xFF04133C),
   // );
   static final MColorShades blueIHC = MColorShades(
-    l0: const Color(0xFFF5F7FD),
-    l1: const Color(0xFFEBEFFC),
-    l2: const Color(0xFFD7DEFA),
-    l3: const Color(0xFFB0BDF5),
-    l4: const Color(0xFF8394E3),
-    l5: const Color(0xFF5E6FC8),
-    l6: const Color(0xFF3041A4),
-    l7: const Color(0xFF23308D),
-    l8: const Color(0xFF182376),
-    l9: const Color(0xFF0F175F),
+    l0: const Color(0xFFF4FBFD),
+    l1: const Color(0xFFE4FEFB),
+    l2: const Color(0xFFCAE9F7),
+    l3: const Color(0xFF98D0F0),
+    l4: const Color(0xFF5FA3D4),
+    l5: const Color(0xFF3472A9),
+    l6: const Color(0xFF093B70),
+    l7: const Color(0xFF062D60),
+    l8: const Color(0xFF042250),
+    l9: const Color(0xFF021740),
   );
 
   // RED COLOR

@@ -6,7 +6,7 @@ import 'package:simfonia_hcis/common/constants/loading_keys.dart';
 import 'package:simfonia_hcis/common/controllers/loading_controller.dart';
 import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
 import 'package:simfonia_hcis/common/widgets/forms/input_text.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/auth_scafold2.dart';
+import 'package:simfonia_hcis/common/widgets/layouts/auth_layout.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
 import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
 import 'package:simfonia_hcis/modules/auth/screens/forgot_password/forgot_password_controller.dart';
@@ -20,10 +20,10 @@ class ForgotPasswordScreen extends StatelessWidget {
     final loadingC = Get.find<LoadingController>();
     // final authC = Get.find<AuthController>();
 
-    return AuthScafold2(
+    return AuthLayout(
         title: 'Lupa Kata Sandi',
-        subtitle: 'Perbarui kata sandi dengan email yang valid',
-        spaceLogoNContent: 60,
+        subtitle: 'Perbarui kata sandi menggunakan email yang valid',
+        isSecondary: true,
         child: Column(
           children: [
             // START: USERNAME
@@ -43,7 +43,7 @@ class ForgotPasswordScreen extends StatelessWidget {
               hideCaptWhileError: true,
               label: 'Email',
               placeholder: 'Masukan Email',
-              captText: 'Masukkan email Anda yang terdaftar',
+              captText: 'Masukkan email kamu yang terdaftar',
             ),
             // END: USERNAME
 

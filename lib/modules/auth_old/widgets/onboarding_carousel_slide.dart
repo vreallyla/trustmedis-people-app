@@ -106,11 +106,12 @@ class _OnboardingCarouselSlideState extends State<OnboardingCarouselSlide> {
             ),
           ),
         ),
-        Positioned(
+        Positioned.fill(
           top: 0,
           right: 0,
-          child: SvgPicture.asset(
+          child: Image.asset(
             dt.overlayAsset,
+            fit: BoxFit.cover,
           ),
         ),
         SvgPicture.asset(

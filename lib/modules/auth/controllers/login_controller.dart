@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
-
 import 'package:simfonia_hcis/common/constants/assets.dart';
 import 'package:simfonia_hcis/common/constants/keys.dart';
 import 'package:simfonia_hcis/common/constants/loading_keys.dart';
@@ -127,9 +125,8 @@ class LoginController extends GetxController {
 
       DialogHelpers().run(
         DialogMessageModel(
-          message:
-              'Kode OTP telah berhasil terkirim ke email. Silakan cek pesan masuk Anda.',
-          title: 'OTP Berhasil Terkirim',
+          message: 'Cek email untuk melihat kode OTP.',
+          title: 'Kode OTP Terkirim',
           typeMsg: DialogMessageType.success,
           iconSvgPath: Assets.dialogOtp,
           canClose: false,

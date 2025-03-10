@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
 import 'package:simfonia_hcis/modules/auth/controllers/auth_controller.dart';
 import 'package:simfonia_hcis/modules/auth/widgets/auth_footer.dart';
 import 'package:simfonia_hcis/modules/auth/widgets/button_open_login_form.dart';
@@ -17,39 +14,71 @@ class AuthScreen extends StatelessWidget {
     final _ = Get.put(AuthController());
 
     return Scaffold(
-      body: SafeArea(
-        child: Container(
-          color: Colors.white,
-          child: const Column(
-            children: [
-              Expanded(
-                  child: SingleChildScrollView(
-                scrollDirection: Axis.vertical,
-                child: Column(
+      body: Stack(
+        children: [
+          const OnboardingCarouselSlide(),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20,
+              ),
+              child: Container(
+                margin: const EdgeInsets.only(
+                    bottom: 140), // Adjust for floating effect
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: const Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    // CAROUSEL IMAGE SLIDE
-                    OnboardingCarouselSlide(),
-
-                    // GAP
-                    MSpacingGap(
-                      level: SpacingLevel.l3,
-                    ),
-
-                    // CAROUSEL TEXT DESC
                     OnboardingCarouselDesc(),
 
                     // BUTTON TRIGGER: LOGIN FORM
                     ButtonOpenLoginForm(),
                   ],
                 ),
-              )),
-
-              // FOOTER: TERM & CONDITION
-              AuthFooter(),
-            ],
+              ),
+            ),
           ),
-        ),
+          const Positioned(
+            bottom: 10,
+            left: 0,
+            right: 0,
+            child: AuthFooter(),
+          )
+        ],
       ),
+      // body: SafeArea(
+      //   child: Container(
+      //     color: Colors.white,
+      //     child: Column(
+      //       children: [
+      //         Expanded(
+      //           child: SingleChildScrollView(
+      //             scrollDirection: Axis.vertical,
+      //             child: Column(
+      //               children: [
+
+      //                 // CAROUSEL IMAGE SLIDE
+
+      //                 // GAP
+      //                 // const MSpacingGap(
+      //                 //   level: SpacingLevel.l3,
+      //                 // ),
+      //               ],
+      //             ),
+      //           ),
+      //         ),
+      //         // CAROUSEL TEXT DESC
+
+      //         // FOOTER: TERM & CONDITION
+      //       ],
+      //     ),
+      //   ),
+      // ),
     );
   }
 }

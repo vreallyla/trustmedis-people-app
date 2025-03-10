@@ -24,36 +24,81 @@ class SplashScreen extends StatelessWidget {
           ),
         ),
       ),
-      body: SingleChildScrollView(
-        scrollDirection: Axis.vertical,
-        child: Obx(
-          () => AnimatedOpacity(
-            opacity: _.switchFade.value,
-            duration: _.fadeTime,
-            child: SizedBox(
-              width: double.infinity,
-              height: Get.height,
-              child: Column(children: [
-                Expanded(
-                  child: Center(
-                    child: MSpacingSide(
-                      topLevel: SpacingLevel.l8,
-                      child: Image.asset(
-                        Assets.logoSplashScreen,
-                        width: Get.width * 0.75,
+      backgroundColor: Colors.white,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              Assets.overlaySplash,
+              fit: BoxFit.cover,
+            ),
+          ),
+          Obx(
+            () => AnimatedOpacity(
+              opacity: _.switchFade.value,
+              duration: _.fadeTime,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: Center(
+                      child: MSpacingSide(
+                        topLevel: SpacingLevel.l12,
+                        child: SvgPicture.asset(
+                          Assets.logoSplashScreen,
+                          width: Get.width * 0.35,
+                        ),
                       ),
                     ),
                   ),
-                ),
-                SvgPicture.asset(
-                  Assets.splashLine1,
-                  width: Get.width,
-                ),
-              ]),
+                  const Padding(
+                    padding: EdgeInsets.only(bottom: 16.0),
+                    child: Text(
+                      'Powered by Trustmedis',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Colors.grey,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
+        ],
       ),
+      // body: SingleChildScrollView(
+      //   scrollDirection: Axis.vertical,
+      //   child: Obx(
+      //     () => AnimatedOpacity(
+      //       opacity: _.switchFade.value,
+      //       duration: _.fadeTime,
+      //       child: SizedBox(
+      //         width: double.infinity,
+      //         height: Get.height,
+      //         child: Column(
+      //           children: [
+      //             Expanded(
+      //               child: Center(
+      //                 child: MSpacingSide(
+      //                   topLevel: SpacingLevel.l8,
+      //                   child: SvgPicture.asset(
+      //                     Assets.logoSplashScreen,
+      //                     width: Get.width * 0.35,
+      //                   ),
+      //                 ),
+      //               ),
+      //             ),
+      //             SvgPicture.asset(
+      //               Assets.splashLine1,
+      //               width: Get.width,
+      //             ),
+      //           ],
+      //         ),
+      //       ),
+      //     ),
+      //   ),
+      // ),
     );
   }
 }

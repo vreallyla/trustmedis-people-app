@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:iconify_design/iconify_design.dart';
 import 'package:simfonia_hcis/common/constants/message.dart';
 import 'package:simfonia_hcis/common/models/toast_message_model.dart';
 import 'package:simfonia_hcis/common/utils/dialog_helpers.dart';
@@ -27,6 +28,7 @@ class ButtonPrimary extends StatelessWidget {
     this.isSoft = false,
     this.hiddenWhenKeyboardOpen = false,
     this.child,
+    this.withIcon = false,
     required this.onPressed,
   }) : super(key: key);
 
@@ -42,6 +44,7 @@ class ButtonPrimary extends StatelessWidget {
   final bool isSoft;
   final double? width;
   final Widget? child;
+  final bool withIcon;
   final void Function()? onPressed;
 
   @override
@@ -80,9 +83,46 @@ class ButtonPrimary extends StatelessWidget {
     }
 
     // ignore: non_constant_identifier_names
-    Widget Button() =>
-        MediaQuery.of(context).viewInsets.bottom > 0 && hiddenWhenKeyboardOpen
-            ? const SizedBox()
+    Widget Button() => MediaQuery.of(context).viewInsets.bottom > 0 &&
+            hiddenWhenKeyboardOpen
+        ? const SizedBox()
+        : withIcon
+            ? Directionality(
+                textDirection: TextDirection.rtl,
+                child: ElevatedButton.icon(
+                  icon: IconifyIcon(
+                    icon: 'tabler:arrow-right',
+                    size: spacingList[SpacingLevel.l2]!,
+                    color: Colors.white,
+                  ),
+                  style: ButtonStyle(
+                      padding: MaterialStateProperty.all(
+                        const EdgeInsets.symmetric(horizontal: 0),
+                      ),
+                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                          RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(4.0),
+                      )),
+                      backgroundColor:
+                          MaterialStateColor.resolveWith((states) => (isDisabled
+                                  ? MColors.grey.l2
+                                  : isSoft
+                                      ? bgSoft
+                                      : bgBold)
+                              .withOpacity(isLoading ? 0.4 : 1))),
+                  onPressed: beforePressed,
+                  label: child ??
+                      MText(
+                        text: isLoading ? (textLoading) : textButton,
+                        level: fontSize,
+                        color: (isDisabled
+                            ? MColors.grey.l5
+                            : isSoft
+                                ? bgBold
+                                : Colors.white),
+                      ),
+                ),
+              )
             : ElevatedButton(
                 style: ButtonStyle(
                     padding: MaterialStateProperty.all(

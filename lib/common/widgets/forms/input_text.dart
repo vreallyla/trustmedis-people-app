@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:simfonia_hcis/common/constants/assets.dart';
@@ -14,7 +13,6 @@ import 'package:simfonia_hcis/common/widgets/forms/widgets/input_label.dart';
 import 'package:simfonia_hcis/common/widgets/forms/widgets/input_message.dart';
 import 'package:simfonia_hcis/common/widgets/forms/widgets/input_space.dart';
 import 'package:simfonia_hcis/common/widgets/typography/models/m_text_model.dart';
-
 import 'package:simfonia_hcis/styles/m_colors.dart';
 
 import '../../utils/form_helpers.dart';
@@ -379,7 +377,9 @@ class _InputTextState extends State<InputText> {
         ),
 
         // CAPTION TEXT
-        if (!(widget.hideCaptWhileError && widget.captText != null))
+        if (!(widget.hideCaptWhileError &&
+            widget.captText != null &&
+            helpers!.getValidateMessage(childrenKey).isNotEmpty))
           InputCapt(text: widget.captText),
 
         // MESSAGE ERROR
