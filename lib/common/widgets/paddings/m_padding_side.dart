@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/widgets/paddings/padding_controller.dart';
+import 'package:trustmedis_careezy/common/widgets/paddings/padding_controller.dart';
 
 @Deprecated('changed to MSpacingSide')
 class MPaddingSide extends StatelessWidget {

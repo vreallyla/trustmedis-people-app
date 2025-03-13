@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/constants/loading_keys.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
-import 'package:simfonia_hcis/common/controllers/loading_controller.dart';
-import 'package:simfonia_hcis/common/queries/transactions/requests/r_shift_query.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_card.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/approval/nested_screens/shift_switch_approval/models/shift_switch_approval_list_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/approval/nested_screens/shift_switch_approval/shift_switch_approval_controller.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/constants/loading_keys.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
+import 'package:trustmedis_careezy/common/queries/transactions/requests/r_shift_query.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_card.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_screens/shift_switch_approval/models/shift_switch_approval_list_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_screens/shift_switch_approval/shift_switch_approval_controller.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 import 'package:intl/intl.dart';
 
 class ShiftSwitchApprovalRow extends StatelessWidget {

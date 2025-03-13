@@ -1,4 +1,4 @@
-import 'package:simfonia_hcis/common/widgets/typography/models/typography_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/typography_model.dart';
 
 enum MTextLevel {
   xxxs,

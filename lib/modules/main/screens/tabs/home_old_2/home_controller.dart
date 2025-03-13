@@ -3,15 +3,15 @@ import 'dart:async';
 import 'package:collection/collection.dart';
 import 'package:get/get.dart';
 
-import 'package:simfonia_hcis/common/constants/loading_keys.dart';
-import 'package:simfonia_hcis/common/controllers/dialog_message_controller.dart';
-import 'package:simfonia_hcis/common/models/dialog_message_model.dart';
-import 'package:simfonia_hcis/common/queries/attend_query.dart';
-import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
-import 'package:simfonia_hcis/common/utils/location_helpers.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/constants/loading_keys.dart';
+import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
+import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
+import 'package:trustmedis_careezy/common/queries/attend_query.dart';
+import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
 
-import 'package:simfonia_hcis/modules/main/screens/tabs/home_old_2/home_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home_old_2/home_vars.dart';
 
 class HomeController extends GetxController {
   final gql = GraphQLHelper();

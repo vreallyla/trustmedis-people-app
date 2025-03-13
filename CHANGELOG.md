@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - Redesign login, otp and request forgot password page. [15251](https://redmine.trustmedis.net/issues/15251)
+- Redesign dashboard. [15442](https://redmine.trustmedis.net/issues/15442)
 
 ### Fixed
 

@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:get/get_rx/get_rx.dart';
-import 'package:simfonia_hcis/common/constants/page_list.dart';
+import 'package:trustmedis_careezy/common/constants/page_list.dart';
 
 class PaginateHelpers {
   final rowOffside = 0.obs;

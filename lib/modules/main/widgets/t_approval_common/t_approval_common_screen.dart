@@ -1,16 +1,16 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing.dart';
 
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
 
-import 'package:simfonia_hcis/modules/main/widgets/t_approval_common/t_approval_common_model.dart';
-import 'package:simfonia_hcis/modules/main/widgets/t_approval_common/widgets/t_approval_common_card.dart';
-import 'package:simfonia_hcis/modules/main/widgets/t_approval_common/widgets/t_approval_common_comment_bottom_sheet.dart';
-import 'package:simfonia_hcis/modules/main/widgets/t_approval_common/widgets/t_approval_common_delimiter.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/modules/main/widgets/t_approval_common/t_approval_common_model.dart';
+import 'package:trustmedis_careezy/modules/main/widgets/t_approval_common/widgets/t_approval_common_card.dart';
+import 'package:trustmedis_careezy/modules/main/widgets/t_approval_common/widgets/t_approval_common_comment_bottom_sheet.dart';
+import 'package:trustmedis_careezy/modules/main/widgets/t_approval_common/widgets/t_approval_common_delimiter.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class TApprovalCommon extends StatelessWidget {

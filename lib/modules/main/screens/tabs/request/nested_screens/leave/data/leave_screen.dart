@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/scafold_transaction.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/common/widgets/tabs/tab_with_iconify.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/data/widgets/leave_approval_data_list.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/common/widgets/tabs/tab_with_iconify.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/data/widgets/leave_approval_data_list.dart';
 
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/data/widgets/leave_request_data_list.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/data/leave_data_controller.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/data/widgets/leave_request_data_list.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/data/leave_data_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
 
 class LeaveScreen extends StatelessWidget {
   const LeaveScreen({super.key});

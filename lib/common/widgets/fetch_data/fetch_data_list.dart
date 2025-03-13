@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pull_to_refresh_plus/pull_to_refresh_plus.dart';
-import 'package:simfonia_hcis/common/widgets/cards/card_no_data2.dart';
-import 'package:simfonia_hcis/common/widgets/cards/models/card_no_data_model.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/card_no_data2.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/models/card_no_data_model.dart';
 
 class FetchDataList extends StatefulWidget {
   const FetchDataList({

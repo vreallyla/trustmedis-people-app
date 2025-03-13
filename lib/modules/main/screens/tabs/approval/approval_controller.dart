@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/controllers/auth_global_controller.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/approval/approval_vars.dart';
+import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/approval_vars.dart';
 
 class ApprovalController extends GetxController {
   final authC = Get.find<AuthCredentialController>();

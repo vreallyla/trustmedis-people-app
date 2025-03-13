@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/utils/form_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/forms/combobox/controllers/combobox_controller.dart';
-import 'package:simfonia_hcis/common/widgets/forms/input_text.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/combobox/controllers/combobox_controller.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/input_text.dart';
 
 class ComboBoxInputFilter extends StatelessWidget {
   const ComboBoxInputFilter(

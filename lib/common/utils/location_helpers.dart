@@ -1,10 +1,10 @@
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/controllers/dialog_message_controller.dart';
-import 'package:simfonia_hcis/common/controllers/loading_controller.dart';
-import 'package:simfonia_hcis/common/models/dialog_message_model.dart';
-import 'package:simfonia_hcis/common/models/location_model.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
+import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
+import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
+import 'package:trustmedis_careezy/common/models/location_model.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
 import 'package:geocoding/geocoding.dart';
 
 /// Determine the current position of the device.

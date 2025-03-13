@@ -1,4 +1,4 @@
-import 'package:simfonia_hcis/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
 
 class CardNoDataModel {
   final String title;
@@ -18,6 +18,5 @@ class CardNoDataModel {
     this.withBtn = false,
     this.onClickBtn,
     this.btnWidth,
-
   });
 }

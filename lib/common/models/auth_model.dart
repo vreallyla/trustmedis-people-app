@@ -1,4 +1,4 @@
-import 'package:simfonia_hcis/common/models/role_model.dart';
+import 'package:trustmedis_careezy/common/models/role_model.dart';
 
 class AuthModel {
   String? token;

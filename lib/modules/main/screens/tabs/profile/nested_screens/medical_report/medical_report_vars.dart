@@ -1,5 +1,5 @@
 import 'package:collection/collection.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/medical_report/medical_report_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/medical_report/medical_report_model.dart';
 
 class MedicalReportVars {
   static String kBlood = 'blood';

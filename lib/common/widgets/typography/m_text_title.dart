@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/utils/responsive_helpers.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/utils/responsive_helpers.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 enum TitleLevel { xl, lg, md, sm }
 

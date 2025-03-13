@@ -2,18 +2,18 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
-import 'package:simfonia_hcis/common/utils/string_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/badge/badge_basic.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_border.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/bottom_sheet_canvas.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
-import 'package:simfonia_hcis/common/widgets/typography/models/m_text_model.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/utils/string_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/badge/badge_basic.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_border.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_primary.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/bottom_sheet_canvas.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class ButtomSheetOtp extends StatefulWidget {
   const ButtomSheetOtp({

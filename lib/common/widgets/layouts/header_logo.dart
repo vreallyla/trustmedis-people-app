@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
 
 class HeaderLogo extends StatelessWidget {
   const HeaderLogo({

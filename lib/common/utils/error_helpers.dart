@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 
 class ErrorHelpers {
   void toComingSoon() {

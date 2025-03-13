@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/widgets/badge/badge_basic.dart';
-import 'package:simfonia_hcis/modules/main/widgets/t_badge_status/t_badge_status_model.dart';
+import 'package:trustmedis_careezy/common/widgets/badge/badge_basic.dart';
+import 'package:trustmedis_careezy/modules/main/widgets/t_badge_status/t_badge_status_model.dart';
 
 class TBadgeStatus extends StatelessWidget {
   const TBadgeStatus({

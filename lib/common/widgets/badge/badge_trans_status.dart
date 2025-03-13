@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/widgets/badge/badge_basic.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/widgets/badge/badge_basic.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 enum BadgeTransStatusType { pending, approved, rejected }
 

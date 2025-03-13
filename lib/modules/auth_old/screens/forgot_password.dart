@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/has_title_w_img_scafold.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/has_title_w_img_scafold.dart';
 
 class ForgotPassword extends StatefulWidget {
   const ForgotPassword({super.key});

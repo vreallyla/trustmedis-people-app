@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/tabs/text_2_row.dart';
-import 'package:simfonia_hcis/common/widgets/tabs/text_2_row_pdf.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_title.dart';
+import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/tabs/text_2_row.dart';
+import 'package:trustmedis_careezy/common/widgets/tabs/text_2_row_pdf.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_title.dart';
 
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_controller.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class StrSipDetail extends StatelessWidget {
@@ -56,9 +56,7 @@ class StrSipDetail extends StatelessWidget {
               name: c.vars.value.str?.permitDocumentName,
             ),
 
-            
-
-              // TITTLE
+            // TITTLE
             const MTitle(value: 'Surat Izin Praktik'),
 
             // NUMB

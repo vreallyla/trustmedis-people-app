@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:simfonia_hcis/common/utils/bool_helpers.dart';
-import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/bool_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
 
 void main() {
   group('test: text -> min 8 chars, has number, has symbol', () {

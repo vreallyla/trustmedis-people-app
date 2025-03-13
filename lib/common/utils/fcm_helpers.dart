@@ -1,11 +1,11 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
-import 'package:simfonia_hcis/common/controllers/storage_controller.dart';
-import 'package:simfonia_hcis/common/models/toast_message_model.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
-import 'package:simfonia_hcis/common/utils/toast_helpers.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/controllers/storage_controller.dart';
+import 'package:trustmedis_careezy/common/models/toast_message_model.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/utils/toast_helpers.dart';
 
 class FCMHelpers {
   Future<void> checkPermissions() async {

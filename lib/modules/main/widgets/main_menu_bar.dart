@@ -1,13 +1,13 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/utils/error_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/modules/main/main_controller.dart';
-import 'package:simfonia_hcis/modules/main/main_vars.dart';
-import 'package:simfonia_hcis/modules/main/widgets/menu_icon.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
 import 'package:iconify_design/iconify_design.dart';
+import 'package:trustmedis_careezy/common/utils/error_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/modules/main/main_controller.dart';
+import 'package:trustmedis_careezy/modules/main/main_vars.dart';
+import 'package:trustmedis_careezy/modules/main/widgets/menu_icon.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class MainMenuBar extends StatefulWidget {
   const MainMenuBar({super.key});
@@ -59,11 +59,11 @@ class _MainMenuBarState extends State<MainMenuBar> {
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
             border: Border.all(
-              color: MColors.greenIHC.l4,
+              color: MColors.blueIHC.l4,
               width: 4,
             ),
             shape: BoxShape.circle,
-            color: MColors.greenIHC.l6,
+            color: MColors.blueIHC.l6,
           ),
           child: const IconifyIcon(
             icon: 'octicon:plus-16',

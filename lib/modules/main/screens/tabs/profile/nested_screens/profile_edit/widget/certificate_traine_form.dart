@@ -1,16 +1,16 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/forms/combobox/input_combobox.dart';
-import 'package:simfonia_hcis/common/widgets/forms/combobox/models/combobox_model.dart';
-import 'package:simfonia_hcis/common/widgets/forms/date/input_date.dart';
-import 'package:simfonia_hcis/common/widgets/forms/files/input_files.dart';
-import 'package:simfonia_hcis/common/widgets/forms/input_text.dart';
-import 'package:simfonia_hcis/common/widgets/tabs/text_2_row.dart';
-import 'package:simfonia_hcis/common/widgets/tabs/text_2_row_pdf.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_vars.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/profile_edit_controller.dart';
+import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/combobox/input_combobox.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/combobox/models/combobox_model.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/date/input_date.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/files/input_files.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/input_text.dart';
+import 'package:trustmedis_careezy/common/widgets/tabs/text_2_row.dart';
+import 'package:trustmedis_careezy/common/widgets/tabs/text_2_row_pdf.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_edit/profile_edit_controller.dart';
 
 class CertificateTraineForm extends StatelessWidget {
   const CertificateTraineForm({super.key});

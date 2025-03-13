@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_border.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_row_card.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/models/button_row_card_model.dart';
-import 'package:simfonia_hcis/common/widgets/cards/card_plain.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
-import 'package:simfonia_hcis/common/widgets/typography/models/m_text_model.dart';
-import 'package:simfonia_hcis/common/widgets/typography/models/typography_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home/home_controller.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_border.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_primary.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_row_card.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/models/button_row_card_model.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/card_plain.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/typography_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home/home_controller.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 import 'package:iconify_design/iconify_design.dart';
 
 class HomeAnnounceListCard extends StatelessWidget {

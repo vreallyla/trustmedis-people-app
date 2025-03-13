@@ -1,4 +1,4 @@
-import 'package:simfonia_hcis/common/widgets/tabs/tab_with_iconify_model.dart';
+import 'package:trustmedis_careezy/common/widgets/tabs/tab_with_iconify_model.dart';
 
 enum RDispensationStatus { all, approved, pending, rejected }
 

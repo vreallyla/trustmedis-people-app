@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/widgets/typography/models/m_text_heading_model.dart';
-import 'package:simfonia_hcis/common/widgets/typography/models/typography_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_heading_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/typography_model.dart';
 
 class MTextHeading extends StatelessWidget {
   const MTextHeading({

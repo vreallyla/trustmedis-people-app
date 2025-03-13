@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/profile_controller.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/widgets/profile_list.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/widgets/profile_sliver_header.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/profile_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/widgets/profile_list.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/widgets/profile_sliver_header.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});

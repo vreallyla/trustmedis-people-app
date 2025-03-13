@@ -1,4 +1,4 @@
-import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
 
 class CertificateTraineModel {
   final int? licenseID;

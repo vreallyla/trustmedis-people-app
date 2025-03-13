@@ -1,10 +1,10 @@
-import 'package:simfonia_hcis/common/widgets/forms/combobox/models/combobox_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/address_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/biodata_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/certificate_traine_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/education_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/family_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/str_sip_model.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/combobox/models/combobox_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/address_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/biodata_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/certificate_traine_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/education_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/family_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_detail/models/str_sip_model.dart';
 
 class ProfileDetailVars {
   static String kEmployeNumb = 'pegawaiNomor';

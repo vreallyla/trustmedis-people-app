@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/utils/responsive_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_text_title.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/utils/responsive_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_text_title.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 @Deprecated('overwrite to MText')
 class MTextSubTitle extends StatelessWidget {

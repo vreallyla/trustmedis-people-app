@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/widgets/dialogs/m_dialog_vars.dart';
+import 'package:trustmedis_careezy/common/widgets/dialogs/m_dialog_vars.dart';
 
 class MDialogScafold extends StatelessWidget {
   const MDialogScafold({

@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/loading_keys.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
-import 'package:simfonia_hcis/common/utils/dialog_helpers.dart';
+import 'package:trustmedis_careezy/common/constants/loading_keys.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/utils/dialog_helpers.dart';
 
 class LoadingController extends GetxController {
   RxMap<String, bool> vars = <String, bool>{}.obs;

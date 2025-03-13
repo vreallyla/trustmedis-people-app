@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/badge/badge_round_with_opts.dart';
-import 'package:simfonia_hcis/common/widgets/cards/card_row_details.dart';
-import 'package:simfonia_hcis/common/widgets/cards/card_with_head.dart';
-import 'package:simfonia_hcis/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/dispensation/dispensation_vars.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/dispensation/widgets/dispensation_comment_bottom_sheet.dart';
+import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/badge/badge_round_with_opts.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/card_row_details.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/card_with_head.dart';
+import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/dispensation_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/widgets/dispensation_comment_bottom_sheet.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class DispensationDetails extends StatelessWidget {

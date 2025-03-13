@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:simfonia_hcis/common/queries/transactions/requests/r_leave_query_old.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/approval/nested_screens/shift_switch_approval/models/shift_switch_approval_tab_model.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/queries/transactions/requests/r_leave_query_old.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_screens/shift_switch_approval/models/shift_switch_approval_tab_model.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class TLeaveDetailModel {
   final String label;

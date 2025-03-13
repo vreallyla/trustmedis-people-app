@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/widgets/typography/models/typography_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/typography_model.dart';
 
 enum MTextHeadingLevel { l1, l2, l3, l4, l5, l6 }
 

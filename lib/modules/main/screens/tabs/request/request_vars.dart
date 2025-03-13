@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave_old/leave_req/leave_screen.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/overtime/data/overtime_screen.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/permission/permission_screen.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/shift/shift_screen.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_accept/shift_switch_accept_screen.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_req/shift_switch_req_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave_old/leave_req/leave_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/data/overtime_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/permission/permission_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/shift/shift_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_accept/shift_switch_accept_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_req/shift_switch_req_screen.dart';
 
 class RequestVars {
   static String kPermission = 'permission';

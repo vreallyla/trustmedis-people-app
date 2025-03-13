@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_icon.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_icon.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
 
 class ButtomSheetCavas extends StatelessWidget {
   const ButtomSheetCavas({

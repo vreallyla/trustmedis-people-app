@@ -1,5 +1,5 @@
 import 'package:graphql/client.dart';
-import 'package:simfonia_hcis/common/constants/config.dart';
+import 'package:trustmedis_careezy/common/constants/config.dart';
 
 class GraphQLSubHelpers {
   late GraphQLClient client;
@@ -9,7 +9,8 @@ class GraphQLSubHelpers {
     final WebSocketLink websocketLink = WebSocketLink(
       Config.wsGql,
       config: const SocketClientConfig(
-        autoReconnect: true, // Automatically reconnect if the connection is lost
+        autoReconnect:
+            true, // Automatically reconnect if the connection is lost
         inactivityTimeout: Duration(seconds: 30), // Timeout for inactivity
       ),
     );

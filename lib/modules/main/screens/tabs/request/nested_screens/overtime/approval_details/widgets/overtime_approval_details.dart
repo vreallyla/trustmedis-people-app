@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/widgets/badge/badge_round_with_opts.dart';
-import 'package:simfonia_hcis/common/widgets/cards/card_with_head.dart';
-import 'package:simfonia_hcis/common/widgets/cards/card_row_details.dart';
-import 'package:simfonia_hcis/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/overtime/approval_details/overtime_approval_detail_controller.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/overtime/overtime_vars.dart';
+import 'package:trustmedis_careezy/common/widgets/badge/badge_round_with_opts.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/card_with_head.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/card_row_details.dart';
+import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/approval_details/overtime_approval_detail_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/overtime_vars.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
 
 class OvertimeApprovalDetails extends StatelessWidget {
   const OvertimeApprovalDetails({super.key});
@@ -120,13 +120,14 @@ class OvertimeApprovalDetails extends StatelessWidget {
                   // DIVISION
                   CardRowDetail(
                     label: OvertimeLabel.divisionName,
-                    value: (c.employeeDetails['divisi'] ?? {})['name']??'-',
+                    value: (c.employeeDetails['divisi'] ?? {})['name'] ?? '-',
                   ),
 
                   // SUB DIVISION
                   CardRowDetail(
                     label: OvertimeLabel.subDivisionName,
-                    value: (c.employeeDetails['subDivisi'] ?? {})['name']??'-',
+                    value:
+                        (c.employeeDetails['subDivisi'] ?? {})['name'] ?? '-',
                   ),
 
                   // JENIS

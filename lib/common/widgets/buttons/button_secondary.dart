@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class ButtonSecondary extends StatelessWidget {
   const ButtonSecondary(

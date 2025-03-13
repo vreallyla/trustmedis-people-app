@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/controllers/validate_controller.dart';
+import 'package:trustmedis_careezy/common/controllers/validate_controller.dart';
 
 class ValidateHelpers {
   final validateC = Get.find<ValidateController>();

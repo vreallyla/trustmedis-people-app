@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 
-import 'package:simfonia_hcis/common/widgets/layouts/scafold_main.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/modules/notification_old/notification_controller.dart';
-import 'package:simfonia_hcis/modules/notification_old/widgets/notification_filter_basic.dart';
-import 'package:simfonia_hcis/modules/notification_old/widgets/notification_list.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/scafold_main.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/modules/notification_old/notification_controller.dart';
+import 'package:trustmedis_careezy/modules/notification_old/widgets/notification_filter_basic.dart';
+import 'package:trustmedis_careezy/modules/notification_old/widgets/notification_list.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});

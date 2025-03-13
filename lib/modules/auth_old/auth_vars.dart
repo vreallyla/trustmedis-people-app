@@ -1,6 +1,6 @@
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/modules/auth_old/models/onboarding_carousel_model.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/modules/auth_old/models/onboarding_carousel_model.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 abstract class AuthVars {
   static List<OnboardingCarouselModel> onboardingCarousel = [

@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh_plus/pull_to_refresh_plus.dart';
-import 'package:simfonia_hcis/common/controllers/auth_global_controller.dart';
-import 'package:simfonia_hcis/common/queries/transactions/notification_query.dart';
-import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
-import 'package:simfonia_hcis/common/utils/error_helpers.dart';
-import 'package:simfonia_hcis/common/utils/form_helpers.dart';
-import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
-import 'package:simfonia_hcis/common/utils/paginate_helpers.dart';
-import 'package:simfonia_hcis/modules/main/main_controller.dart';
-import 'package:simfonia_hcis/modules/notification/notification_model.dart';
-import 'package:simfonia_hcis/modules/notification/notification_vars.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
+import 'package:trustmedis_careezy/common/queries/transactions/notification_query.dart';
+import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/error_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/utils/paginate_helpers.dart';
+import 'package:trustmedis_careezy/modules/main/main_controller.dart';
+import 'package:trustmedis_careezy/modules/notification/notification_model.dart';
+import 'package:trustmedis_careezy/modules/notification/notification_vars.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class NotificationController extends GetxController {
   // paginate

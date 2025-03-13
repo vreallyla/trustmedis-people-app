@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/models/toast_message_model.dart';
-import 'package:simfonia_hcis/common/utils/toast_helpers.dart';
+import 'package:trustmedis_careezy/common/models/toast_message_model.dart';
+import 'package:trustmedis_careezy/common/utils/toast_helpers.dart';
 
 class ToastMessageConttroler extends GetxController {
   final toastMessageTypes = <ToastMessageModel>[].obs;

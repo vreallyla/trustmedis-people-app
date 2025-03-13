@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/modules/auth_old/controllers/auth_controller.dart';
-import 'package:simfonia_hcis/modules/auth_old/widgets/auth_footer.dart';
-import 'package:simfonia_hcis/modules/auth_old/widgets/button_for_bottom_sheet_form.dart';
-import 'package:simfonia_hcis/modules/auth_old/widgets/onboarding_carousel_desc.dart';
-import 'package:simfonia_hcis/modules/auth_old/widgets/onboarding_carousel_slide.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/modules/auth_old/controllers/auth_controller.dart';
+import 'package:trustmedis_careezy/modules/auth_old/widgets/auth_footer.dart';
+import 'package:trustmedis_careezy/modules/auth_old/widgets/button_for_bottom_sheet_form.dart';
+import 'package:trustmedis_careezy/modules/auth_old/widgets/onboarding_carousel_desc.dart';
+import 'package:trustmedis_careezy/modules/auth_old/widgets/onboarding_carousel_slide.dart';
 
 class AuthScreen extends StatelessWidget {
   const AuthScreen({super.key});

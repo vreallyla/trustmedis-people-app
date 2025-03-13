@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/utils/responsive_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/responsive_helpers.dart';
 
 enum PaddingLevel { xl, lg, md, sm, xs }
 

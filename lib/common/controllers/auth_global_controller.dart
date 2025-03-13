@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/role_vars.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
-import 'package:simfonia_hcis/common/constants/storage_keys.dart';
-import 'package:simfonia_hcis/common/controllers/storage_controller.dart';
-import 'package:simfonia_hcis/common/models/auth_model.dart';
-import 'package:simfonia_hcis/common/models/role_model.dart';
+import 'package:trustmedis_careezy/common/constants/role_vars.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/constants/storage_keys.dart';
+import 'package:trustmedis_careezy/common/controllers/storage_controller.dart';
+import 'package:trustmedis_careezy/common/models/auth_model.dart';
+import 'package:trustmedis_careezy/common/models/role_model.dart';
 
 class AuthCredentialController extends GetxController {
   final storageC = StorageController();

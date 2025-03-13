@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/features/card_attendance/card_attendance.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home/home_controller.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home/widget/home_announce_card.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home/widget/home_notif_badge.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/features/card_attendance/card_attendance.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home/home_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home/widget/home_announce_card.dart';
 
 class HomeHead extends StatelessWidget {
   const HomeHead({super.key, required this.focusNode});
@@ -23,7 +21,7 @@ class HomeHead extends StatelessWidget {
         alignment: Alignment.topCenter,
         children: [
           // SPLASH COLORS
-          Image.asset(Assets.splashColors),
+          // Image.asset(Assets.splashColors),
 
           // LOGO & ANNOUNCE
           Column(
@@ -32,11 +30,11 @@ class HomeHead extends StatelessWidget {
             children: [
               // GAP
               const MSpacingGap(
-                level: SpacingLevel.l2,
+                level: SpacingLevel.l12,
               ),
 
               // LOGO
-              Image.asset(Assets.logo1),
+              // SvgPicture.asset(Assets.careezyWhite),
 
               // GAP
               if (c.carouselData.isNotEmpty)
@@ -53,10 +51,10 @@ class HomeHead extends StatelessWidget {
                   level: SpacingLevel.l2,
                 ),
 
-              const HomeNotifBadge(),
+              // const HomeNotifBadge(),
               // GAP
               const MSpacingGap(
-                level: SpacingLevel.l2,
+                level: SpacingLevel.l10,
               ),
 
               Focus(focusNode: focusNode, child: const CardAttendance()),

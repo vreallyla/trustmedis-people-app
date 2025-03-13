@@ -2,17 +2,17 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/utils/form_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/forms/button_group/input_button_group_model.dart';
-import 'package:simfonia_hcis/common/widgets/forms/widgets/input_label.dart';
-import 'package:simfonia_hcis/common/widgets/forms/widgets/input_message.dart';
-import 'package:simfonia_hcis/common/widgets/forms/widgets/input_space.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_side.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
-import 'package:simfonia_hcis/common/widgets/typography/models/m_text_model.dart';
+import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/button_group/input_button_group_model.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/widgets/input_label.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/widgets/input_message.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/widgets/input_space.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_side.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
 
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 enum ButtonGroupRules { required }
 

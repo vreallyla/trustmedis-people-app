@@ -1,15 +1,15 @@
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/loading_keys.dart';
-import 'package:simfonia_hcis/common/constants/message.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
-import 'package:simfonia_hcis/common/controllers/auth_global_controller.dart';
-import 'package:simfonia_hcis/common/controllers/loading_controller.dart';
-import 'package:simfonia_hcis/common/controllers/storage_controller.dart';
-import 'package:simfonia_hcis/common/models/toast_message_model.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
-import 'package:simfonia_hcis/common/utils/toast_helpers.dart';
-import 'package:simfonia_hcis/modules/fcm_redirect/fcm_redirect_vars.dart';
-import 'package:simfonia_hcis/modules/splash_screen/splash_screen_controller.dart';
+import 'package:trustmedis_careezy/common/constants/loading_keys.dart';
+import 'package:trustmedis_careezy/common/constants/message.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
+import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
+import 'package:trustmedis_careezy/common/controllers/storage_controller.dart';
+import 'package:trustmedis_careezy/common/models/toast_message_model.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/utils/toast_helpers.dart';
+import 'package:trustmedis_careezy/modules/fcm_redirect/fcm_redirect_vars.dart';
+import 'package:trustmedis_careezy/modules/splash_screen/splash_screen_controller.dart';
 
 class FcmRedirectController extends GetxController {
   final vars = FcmRedirectVars();

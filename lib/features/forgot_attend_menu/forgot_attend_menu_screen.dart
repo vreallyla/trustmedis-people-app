@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_card.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/scafold_transaction.dart';
-import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_attend/forgot_attend_vars.dart';
-import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_overtime/forgot_overtime_vars.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_card.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
+import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/forgot_attend_vars.dart';
+import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/forgot_overtime_vars.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class ForgotAttendMenuScreen extends StatelessWidget {
   const ForgotAttendMenuScreen({super.key});

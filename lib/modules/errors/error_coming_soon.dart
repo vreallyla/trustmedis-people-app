@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/modules/errors/components/error_scafold.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/modules/errors/components/error_scafold.dart';
 
 class ErrorComingSoon extends StatelessWidget {
   const ErrorComingSoon({super.key});

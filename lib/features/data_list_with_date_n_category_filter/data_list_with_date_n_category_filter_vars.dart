@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/widgets/cards/models/card_trans_filter_model.dart';
-import 'package:simfonia_hcis/common/widgets/cards/models/card_trans_row_model.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/models/card_trans_filter_model.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/models/card_trans_row_model.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class DataListWithDateAndCategoryFilterVars {
   static String statusRowAll = 'all';

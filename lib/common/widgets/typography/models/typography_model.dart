@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 final Color typographyDefaultColor = MColors.dark.l9;
 final Color typographyMiddleColor = MColors.dark.l6;

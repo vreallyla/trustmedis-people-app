@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:simfonia_hcis/common/widgets/cards/models/card_trans_row_model.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/models/card_trans_row_model.dart';
 
 class DataListWithDateAndCategoryFilterRowModel {
   final void Function()? onTap;

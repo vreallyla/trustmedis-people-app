@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/modules/auth_old/screens/login.dart';
-import 'package:simfonia_hcis/styles/text.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_secondary.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_text_primary.dart';
-import 'package:simfonia_hcis/common/widgets/forms/input_checkbox.dart';
-import 'package:simfonia_hcis/common/widgets/forms/input_text.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/auth_scafold.dart';
+import 'package:trustmedis_careezy/modules/auth_old/screens/login.dart';
+import 'package:trustmedis_careezy/styles/text.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_secondary.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_text_primary.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/input_checkbox.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/input_text.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/auth_scafold.dart';
 
 class Register extends StatefulWidget {
   const Register({super.key});

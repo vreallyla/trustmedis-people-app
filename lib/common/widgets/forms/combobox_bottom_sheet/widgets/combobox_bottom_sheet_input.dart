@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/widgets/forms/combobox_bottom_sheet/input_combobox_bottom_sheet_controller.dart';
-import 'package:simfonia_hcis/common/widgets/forms/input_text.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/combobox_bottom_sheet/input_combobox_bottom_sheet_controller.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/input_text.dart';
 
 class ComboBoxBottomSheetInput extends StatelessWidget {
   const ComboBoxBottomSheetInput({

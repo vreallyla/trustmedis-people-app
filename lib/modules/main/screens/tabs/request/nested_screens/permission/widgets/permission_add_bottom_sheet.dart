@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/utils/dialog_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
-import 'package:simfonia_hcis/common/widgets/forms/combobox/input_combobox.dart';
-import 'package:simfonia_hcis/common/widgets/forms/combobox/models/combobox_model.dart';
-import 'package:simfonia_hcis/common/widgets/forms/date/input_date.dart';
-import 'package:simfonia_hcis/common/widgets/forms/input_textarea.dart';
-import 'package:simfonia_hcis/common/widgets/forms/time/input_time.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/bottom_sheet_canvas.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/permission/controllers/permission_add_controller.dart';
+import 'package:trustmedis_careezy/common/utils/dialog_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_primary.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/combobox/input_combobox.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/combobox/models/combobox_model.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/date/input_date.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/input_textarea.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/time/input_time.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/bottom_sheet_canvas.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/permission/controllers/permission_add_controller.dart';
 
 class PermissionAddBottomSheet extends StatelessWidget {
   const PermissionAddBottomSheet({super.key});

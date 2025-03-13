@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/widgets/cards/models/card_trans_row_model.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
-import 'package:simfonia_hcis/common/widgets/typography/models/m_text_model.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/models/card_trans_row_model.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
 import 'package:iconify_design/iconify_design.dart';
 
 class BadgeRoundWithOpts extends StatelessWidget {

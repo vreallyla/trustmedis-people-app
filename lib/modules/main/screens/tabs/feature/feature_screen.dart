@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/widgets/cards/card_no_data.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/card_no_data.dart';
 
 class FeatureScreen extends StatelessWidget {
   const FeatureScreen({super.key});

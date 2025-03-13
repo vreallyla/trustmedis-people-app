@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_card.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/approval/nested_screens/permission_assign/permission_assign_vars.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/approval/nested_screens/permission_assign/permission_assign_controller.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/approval/nested_screens/permission_assign/widgets/permission_assign_tab_header.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_card.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_screens/permission_assign/permission_assign_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_screens/permission_assign/permission_assign_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_screens/permission_assign/widgets/permission_assign_tab_header.dart';
 
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/widgets/request_nested_scafold.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/widgets/request_nested_scafold.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class PermissionAssignScreen extends StatelessWidget {
   const PermissionAssignScreen({super.key});

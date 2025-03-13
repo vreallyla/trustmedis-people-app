@@ -1,5 +1,5 @@
 import 'package:collection/collection.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_preview_old/profile_preview_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_preview_old/profile_preview_model.dart';
 
 class ProfilePreviewVars {
   static String kEmployeNumb = 'pegawaiNomor';

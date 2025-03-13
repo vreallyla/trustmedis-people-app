@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_back_or_submit_form.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/scafold_transaction.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/dispensation/new/dispensation_new_controller.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_submit_form.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/new/dispensation_new_controller.dart';
 
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/dispensation/new/widgets/dispensation_form.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/dispensation/dispensation_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/new/widgets/dispensation_form.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/dispensation_vars.dart';
 
 class DispensationNewScreen extends StatelessWidget {
   const DispensationNewScreen({super.key});

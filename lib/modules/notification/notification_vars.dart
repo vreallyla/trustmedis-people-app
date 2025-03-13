@@ -1,4 +1,4 @@
-import 'package:simfonia_hcis/common/widgets/forms/button_group/input_button_group_model.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/button_group/input_button_group_model.dart';
 
 abstract class NotificationLabel {
   static String dateStart = 'Tanggal Awal';

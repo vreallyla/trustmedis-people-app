@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/queries/transactions/requests/r_leave_query_old.dart';
-import 'package:simfonia_hcis/common/widgets/tabs/tab_1_model.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/queries/transactions/requests/r_leave_query_old.dart';
+import 'package:trustmedis_careezy/common/widgets/tabs/tab_1_model.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class LeaveApprovalTabtModel {
   static List<Tab1Model> tabs = [
