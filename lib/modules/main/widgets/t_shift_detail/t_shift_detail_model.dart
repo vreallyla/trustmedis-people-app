@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/queries/transactions/requests/r_shift_query.dart';
-import 'package:simfonia_hcis/common/widgets/tabs/tab_1_model.dart';
-import 'package:simfonia_hcis/modules/main/models/row_tab_color_model.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/queries/transactions/requests/r_shift_query.dart';
+import 'package:trustmedis_careezy/common/widgets/tabs/tab_1_model.dart';
+import 'package:trustmedis_careezy/modules/main/models/row_tab_color_model.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class TShiftDetailModel {
   final String label;

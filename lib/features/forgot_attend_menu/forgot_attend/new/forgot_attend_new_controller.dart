@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/constants/keys.dart';
-import 'package:simfonia_hcis/common/controllers/auth_global_controller.dart';
-import 'package:simfonia_hcis/common/controllers/dialog_message_controller.dart';
-import 'package:simfonia_hcis/common/queries/auth_query.dart';
-import 'package:simfonia_hcis/common/queries/transactions/requests/r_forgot_attend_query.dart';
-import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
-import 'package:simfonia_hcis/common/utils/form_helpers.dart';
-import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
-import 'package:simfonia_hcis/common/utils/keyboard_helpers.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
-import 'package:simfonia_hcis/common/widgets/forms/combobox/models/combobox_model.dart';
-import 'package:simfonia_hcis/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
-import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_attend/data/forgot_attend_data_controller.dart';
-import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_attend/forgot_attend_vars.dart';
-import 'package:simfonia_hcis/common/models/dialog_message_model.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/constants/keys.dart';
+import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
+import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
+import 'package:trustmedis_careezy/common/queries/auth_query.dart';
+import 'package:trustmedis_careezy/common/queries/transactions/requests/r_forgot_attend_query.dart';
+import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/combobox/models/combobox_model.dart';
+import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
+import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/data/forgot_attend_data_controller.dart';
+import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/forgot_attend_vars.dart';
+import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
 
 class ForgotAttendNewController extends GetxController {
   final authC = Get.find<AuthCredentialController>();

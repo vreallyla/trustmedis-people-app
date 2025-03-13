@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
 
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class MIconCircle extends StatelessWidget {
   const MIconCircle(

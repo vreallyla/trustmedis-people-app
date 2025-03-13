@@ -1,13 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/widgets/forms/date/input_date.dart';
-import 'package:simfonia_hcis/common/widgets/forms/files/input_files.dart';
-import 'package:simfonia_hcis/common/widgets/forms/input_checkbox_bool.dart';
-import 'package:simfonia_hcis/common/widgets/forms/input_text.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_title.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_vars.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/profile_edit_controller.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/date/input_date.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/files/input_files.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/input_checkbox_bool.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/input_text.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_title.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_edit/profile_edit_controller.dart';
 
 class StrSipForm extends StatelessWidget {
   const StrSipForm({super.key});

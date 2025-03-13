@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/config.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
-import 'package:simfonia_hcis/common/controllers/auth_global_controller.dart';
-import 'package:simfonia_hcis/common/controllers/storage_controller.dart';
-import 'package:simfonia_hcis/common/models/role_model.dart';
-import 'package:simfonia_hcis/common/queries/auth_query.dart';
-import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/constants/config.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
+import 'package:trustmedis_careezy/common/controllers/storage_controller.dart';
+import 'package:trustmedis_careezy/common/models/role_model.dart';
+import 'package:trustmedis_careezy/common/queries/auth_query.dart';
+import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
 
 class SplashScreenController extends GetxController {
   // auth controller

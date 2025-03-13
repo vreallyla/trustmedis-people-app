@@ -5,18 +5,18 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
-import 'package:simfonia_hcis/common/utils/form_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/forms/date/input_date_bottom_sheet.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/date/input_date_bottom_sheet.dart';
 
-import 'package:simfonia_hcis/common/widgets/forms/widgets/input_canvas.dart';
-import 'package:simfonia_hcis/common/widgets/forms/widgets/input_label.dart';
-import 'package:simfonia_hcis/common/widgets/forms/widgets/input_message.dart';
-import 'package:simfonia_hcis/common/widgets/forms/widgets/input_space.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
-import 'package:simfonia_hcis/common/widgets/typography/models/m_text_model.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/widgets/input_canvas.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/widgets/input_label.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/widgets/input_message.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/widgets/input_space.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 import 'package:intl/intl.dart';
 
 enum InputDateRules { required }

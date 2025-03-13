@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/loading_keys.dart';
-import 'package:simfonia_hcis/common/controllers/loading_controller.dart';
-import 'package:simfonia_hcis/common/queries/transactions/requests/r_shift_query.dart';
-import 'package:simfonia_hcis/common/widgets/fetch_data/fetch_data_list.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_accept/models/shift_switch_accept_list_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_accept/shift_switch_accept_controller.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_accept/widgets/shift_switch_accept_row.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_accept/widgets/shift_switch_accept_tab_header.dart';
+import 'package:trustmedis_careezy/common/constants/loading_keys.dart';
+import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
+import 'package:trustmedis_careezy/common/queries/transactions/requests/r_shift_query.dart';
+import 'package:trustmedis_careezy/common/widgets/fetch_data/fetch_data_list.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_accept/models/shift_switch_accept_list_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_accept/shift_switch_accept_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_accept/widgets/shift_switch_accept_row.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_accept/widgets/shift_switch_accept_tab_header.dart';
 
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/widgets/request_nested_scafold.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/widgets/request_nested_scafold.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class ShiftSwitchAcceptScreen extends StatefulWidget {

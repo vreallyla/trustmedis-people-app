@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:get/get.dart';
 import 'package:pull_to_refresh_plus/pull_to_refresh_plus.dart';
-import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
-import 'package:simfonia_hcis/common/utils/paginate_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/cards/models/card_trans_filter_model.dart';
+import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/paginate_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/models/card_trans_filter_model.dart';
 
 class DataListWithDateAndCategoryFilterController extends GetxController {
   // paginate

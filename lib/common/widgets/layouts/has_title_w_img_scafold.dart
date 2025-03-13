@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_icon.dart';
-import 'package:simfonia_hcis/common/widgets/images/image_square.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_icon.dart';
+import 'package:trustmedis_careezy/common/widgets/images/image_square.dart';
 
 class HasTitleWImgScafold extends StatelessWidget {
   const HasTitleWImgScafold({

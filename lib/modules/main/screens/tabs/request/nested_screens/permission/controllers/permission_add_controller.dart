@@ -2,8 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/utils/form_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/forms/combobox/models/combobox_model.dart';
+import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/combobox/models/combobox_model.dart';
 
 class PermissionAddController extends GetxController {
   static String kPermissionType = 'permission_type';

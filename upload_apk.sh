@@ -53,4 +53,4 @@ DEST_DIR="$DRIVE_ROOT/$NEXT_SPRINT"
 rclone mkdir "$DEST_DIR"
 
 # Upload all APK files
-rclone copy "$BUILD_DIR" "$DEST_DIR" --drive-team-drive="$SHARED_DRIVE_ID" --progress --ignore-existing -vv
+rclone copy "$BUILD_DIR" "$DEST_DIR" --drive-team-drive="$SHARED_DRIVE_ID" --progress -vv

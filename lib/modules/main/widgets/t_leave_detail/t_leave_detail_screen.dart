@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/models/width_model.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_back_or_exc.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/scafold_main.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_side.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
-import 'package:simfonia_hcis/modules/main/widgets/t_approval_common/t_approval_common_screen.dart';
+import 'package:trustmedis_careezy/common/models/width_model.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_exc.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/scafold_main.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_side.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
+import 'package:trustmedis_careezy/modules/main/widgets/t_approval_common/t_approval_common_screen.dart';
 
-import 'package:simfonia_hcis/common/widgets/typography/m_text_input_preview.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_text_input_preview.dart';
 
-import 'package:simfonia_hcis/modules/main/widgets/t_leave_detail/t_leave_detail_controller.dart';
-import 'package:simfonia_hcis/modules/main/widgets/t_title_common/t_title_common_screen.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/modules/main/widgets/t_leave_detail/t_leave_detail_controller.dart';
+import 'package:trustmedis_careezy/modules/main/widgets/t_title_common/t_title_common_screen.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class TLeaveDetailScreen extends StatefulWidget {

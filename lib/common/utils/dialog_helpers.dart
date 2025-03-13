@@ -1,11 +1,11 @@
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/models/dialog_confirm_model.dart';
-import 'package:simfonia_hcis/common/models/dialog_message_model.dart';
-import 'package:simfonia_hcis/common/models/dialog_w_input_model.dart';
-import 'package:simfonia_hcis/common/widgets/dialogs/m_dialog_common.dart';
-import 'package:simfonia_hcis/common/widgets/dialogs/m_dialog_confirm.dart';
-import 'package:simfonia_hcis/common/widgets/dialogs/m_dialog_w_input.dart';
-import 'package:simfonia_hcis/common/widgets/dialogs/m_dialog_loading.dart';
+import 'package:trustmedis_careezy/common/models/dialog_confirm_model.dart';
+import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
+import 'package:trustmedis_careezy/common/models/dialog_w_input_model.dart';
+import 'package:trustmedis_careezy/common/widgets/dialogs/m_dialog_common.dart';
+import 'package:trustmedis_careezy/common/widgets/dialogs/m_dialog_confirm.dart';
+import 'package:trustmedis_careezy/common/widgets/dialogs/m_dialog_w_input.dart';
+import 'package:trustmedis_careezy/common/widgets/dialogs/m_dialog_loading.dart';
 
 class DialogHelpers {
   bool isLoadingShowing = false;

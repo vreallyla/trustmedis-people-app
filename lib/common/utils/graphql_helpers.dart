@@ -1,22 +1,22 @@
 import 'package:get/get.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
-import 'package:simfonia_hcis/common/constants/config.dart';
+import 'package:trustmedis_careezy/common/constants/config.dart';
 import 'package:graphql/client.dart';
-import 'package:simfonia_hcis/common/constants/keys.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/constants/keys.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 
-import 'package:simfonia_hcis/common/controllers/auth_global_controller.dart';
-import 'package:simfonia_hcis/common/controllers/dialog_message_controller.dart';
-import 'package:simfonia_hcis/common/controllers/loading_controller.dart';
-import 'package:simfonia_hcis/common/controllers/storage_controller.dart';
-import 'package:simfonia_hcis/common/controllers/validate_controller.dart';
-import 'package:simfonia_hcis/common/models/dialog_message_model.dart';
-import 'package:simfonia_hcis/common/queries/auth_query.dart';
-import 'package:simfonia_hcis/common/utils/bool_helpers.dart';
-import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
-import 'package:simfonia_hcis/common/utils/device_info_helpers.dart';
-import 'package:simfonia_hcis/common/utils/fcm_helpers.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
+import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
+import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
+import 'package:trustmedis_careezy/common/controllers/storage_controller.dart';
+import 'package:trustmedis_careezy/common/controllers/validate_controller.dart';
+import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
+import 'package:trustmedis_careezy/common/queries/auth_query.dart';
+import 'package:trustmedis_careezy/common/utils/bool_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/device_info_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/fcm_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 class GraphQLHelper {
@@ -250,8 +250,6 @@ class GraphQLHelper {
       // Handle errors
       String error = 'something errors';
 
-   
-
       if (result.exception != null) {
         Logger().error(
           {'default': result.exception},
@@ -356,7 +354,7 @@ class GraphQLHelper {
         }
       }
 
-         // handle error server not reached then redirect to screen message
+      // handle error server not reached then redirect to screen message
       if (result.exception.toString().contains('ServerException')) {
         if (loadingKey != null) loadingC.setFalse(loadingKey);
 

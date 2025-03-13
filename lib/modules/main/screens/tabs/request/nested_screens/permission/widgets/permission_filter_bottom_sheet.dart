@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/utils/dialog_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_back_or_exc.dart';
+import 'package:trustmedis_careezy/common/utils/dialog_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_exc.dart';
 
-import 'package:simfonia_hcis/common/widgets/forms/button_group/input_button_group.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/bottom_sheet_canvas.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/permission/controllers/permission_filter_controller.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/permission/permission_vars.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/button_group/input_button_group.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/bottom_sheet_canvas.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/permission/controllers/permission_filter_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/permission/permission_vars.dart';
 
 class PermissionFilterBottomSheet extends StatelessWidget {
   const PermissionFilterBottomSheet({super.key});

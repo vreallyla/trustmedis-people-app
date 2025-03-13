@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/badge/badge_round_with_opts.dart';
-import 'package:simfonia_hcis/common/widgets/cards/card_row_details.dart';
-import 'package:simfonia_hcis/common/widgets/cards/card_with_head.dart';
-import 'package:simfonia_hcis/common/widgets/dialogs/m_dialog_image_zoom.dart';
-import 'package:simfonia_hcis/common/widgets/forms/files/input_files_model.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
-import 'package:simfonia_hcis/common/widgets/typography/models/m_text_model.dart';
-import 'package:simfonia_hcis/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/widgets/leave_comment_bottom_sheet.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/badge/badge_round_with_opts.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/card_row_details.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/card_with_head.dart';
+import 'package:trustmedis_careezy/common/widgets/dialogs/m_dialog_image_zoom.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/files/input_files_model.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
+import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/widgets/leave_comment_bottom_sheet.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class LeaveDetails extends StatelessWidget {

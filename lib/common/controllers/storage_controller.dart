@@ -1,7 +1,7 @@
-import 'package:simfonia_hcis/common/constants/storage_keys.dart';
-import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
-import 'package:simfonia_hcis/common/utils/device_info_helpers.dart';
-import 'package:simfonia_hcis/common/utils/storage_persistent_helpers.dart';
+import 'package:trustmedis_careezy/common/constants/storage_keys.dart';
+import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/device_info_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/storage_persistent_helpers.dart';
 
 class StorageController {
   final storage = StoragePersistentHelpers();

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
 
 class CardPlain extends StatelessWidget {
   const CardPlain({

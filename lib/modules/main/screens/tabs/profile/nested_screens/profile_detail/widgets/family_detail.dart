@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_side.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/common/widgets/tabs/text_2_row.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_side.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/common/widgets/tabs/text_2_row.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
 
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_controller.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class FamilyDetail extends StatelessWidget {
@@ -72,8 +72,8 @@ class FamilyDetail extends StatelessWidget {
                                     symmetric: MSpacingType.horizontal,
                                   ),
                                   Expanded(
-                                    child:
-                                        Text2Row(title: 'Nama', value: e.familyName),
+                                    child: Text2Row(
+                                        title: 'Nama', value: e.familyName),
                                   ),
                                 ],
                               ),

@@ -6,28 +6,28 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconify_design/iconify_design.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/constants/loading_keys.dart';
-import 'package:simfonia_hcis/common/controllers/dialog_message_controller.dart';
-import 'package:simfonia_hcis/common/models/dialog_message_model.dart';
-import 'package:simfonia_hcis/common/queries/upload_query.dart';
-import 'package:simfonia_hcis/common/utils/form_helpers.dart';
-import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_border.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
-import 'package:simfonia_hcis/common/widgets/dialogs/m_dialog_image_zoom.dart';
-import 'package:simfonia_hcis/common/widgets/forms/files/input_files_model.dart';
-import 'package:simfonia_hcis/common/widgets/forms/files/widgets/file_opt_bottom_sheet.dart';
-import 'package:simfonia_hcis/common/widgets/forms/widgets/input_label.dart';
-import 'package:simfonia_hcis/common/widgets/forms/widgets/input_message.dart';
-import 'package:simfonia_hcis/common/widgets/forms/widgets/input_space.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_side.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
-import 'package:simfonia_hcis/common/widgets/typography/models/m_text_model.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/constants/loading_keys.dart';
+import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
+import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
+import 'package:trustmedis_careezy/common/queries/upload_query.dart';
+import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_border.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_primary.dart';
+import 'package:trustmedis_careezy/common/widgets/dialogs/m_dialog_image_zoom.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/files/input_files_model.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/files/widgets/file_opt_bottom_sheet.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/widgets/input_label.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/widgets/input_message.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/widgets/input_space.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_side.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:mime/mime.dart';
 // ignore: library_prefixes
@@ -105,7 +105,7 @@ class _InputFilesState extends State<InputFiles> {
         ])) {
       initValidate();
     }
-    
+
     super.didUpdateWidget(oldWidget);
   }
 

@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home/models/home_menu_button_model.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home/models/home_menu_button_model.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 abstract class HomeVars {
   static String sCheckIn = 'NOT_CHECKOUT';
@@ -16,8 +15,8 @@ final List<HomeMenuButtonModel> homeMenuOpts = [
     title: 'Dispensasi',
     iconPath: Assets.menuDispensasi,
     colorGradients: [
-      MColors.blueIHC.l5,
-      MColors.blueIHC.l6,
+      MColors.grey.l1,
+      MColors.grey.l1,
     ],
     onTap: () => Get.toNamed(RouteKeys().dispensation),
   ),
@@ -26,8 +25,8 @@ final List<HomeMenuButtonModel> homeMenuOpts = [
     title: 'Ganti Shift',
     iconPath: Assets.menuGantiShift,
     colorGradients: [
-      MColors.greenIHC.l4,
-      MColors.greenIHC.l6,
+      MColors.grey.l1,
+      MColors.grey.l1,
     ],
     onTap: () => Get.toNamed(RouteKeys().errorComingSoon),
   ),
@@ -36,8 +35,8 @@ final List<HomeMenuButtonModel> homeMenuOpts = [
     title: 'Lembur',
     iconPath: Assets.menuLembur,
     colorGradients: [
-      const Color(0xFFF783AC),
-      const Color(0xFFD6336C),
+      MColors.grey.l1,
+      MColors.grey.l1,
     ],
     // onTap: () => Get.toNamed(RouteKeys().errorComingSoon),
     onTap: () => Get.toNamed(RouteKeys().overtime),
@@ -47,8 +46,8 @@ final List<HomeMenuButtonModel> homeMenuOpts = [
     title: 'Lupa Absensi',
     iconPath: Assets.menuLupaAbsen,
     colorGradients: [
-      MColors.indigo.l5,
-      MColors.indigo.l6,
+      MColors.grey.l1,
+      MColors.grey.l1,
     ],
     onTap: () => Get.toNamed(RouteKeys().forgotAttendMenu),
   ),
@@ -57,8 +56,8 @@ final List<HomeMenuButtonModel> homeMenuOpts = [
     title: 'Cuti',
     iconPath: Assets.menuCuti,
     colorGradients: [
-      MColors.yellow.l5,
-      MColors.yellow.l6,
+      MColors.grey.l1,
+      MColors.grey.l1,
     ],
     onTap: () => Get.toNamed(RouteKeys().leave),
   ),
@@ -67,8 +66,8 @@ final List<HomeMenuButtonModel> homeMenuOpts = [
     title: 'Lainnya',
     iconPath: Assets.menuLainnya,
     colorGradients: [
-      MColors.teal.l5,
-      MColors.teal.l6,
+      MColors.grey.l1,
+      MColors.grey.l1,
     ],
     onTap: () => Get.toNamed(RouteKeys().errorComingSoon),
   ),

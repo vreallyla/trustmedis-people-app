@@ -1,6 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/modules/main/widgets/t_shift_detail/t_shift_detail_model.dart';
+import 'package:trustmedis_careezy/modules/main/widgets/t_shift_detail/t_shift_detail_model.dart';
 
 class TShiftDetailVars {
   static String kStatus = 'status';

@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
-import 'package:simfonia_hcis/common/utils/string_helpers.dart';
-import 'package:simfonia_hcis/modules/fcm_redirect/models/fcm_redirect_route_model.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/utils/string_helpers.dart';
+import 'package:trustmedis_careezy/modules/fcm_redirect/models/fcm_redirect_route_model.dart';
 
 class FcmRedirectVars {
   String keyTShiftRep1Detail = 'SHIFT_CHANGE_REQUEST_TO_REPLACEMENT';

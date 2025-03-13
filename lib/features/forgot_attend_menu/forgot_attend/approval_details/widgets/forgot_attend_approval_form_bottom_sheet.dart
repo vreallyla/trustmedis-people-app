@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
-import 'package:simfonia_hcis/common/widgets/forms/input_textarea.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/bottom_sheet_canvas.dart';
-import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_attend/approval_details/forgot_attend_approval_detail_controller.dart';
-import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_attend/forgot_attend_vars.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_primary.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/input_textarea.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/bottom_sheet_canvas.dart';
+import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/approval_details/forgot_attend_approval_detail_controller.dart';
+import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/forgot_attend_vars.dart';
 
 class ForgotAttendApprovalDetailFormBottomSheet extends StatelessWidget {
   const ForgotAttendApprovalDetailFormBottomSheet(

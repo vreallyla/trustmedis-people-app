@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home_old_2/home_controller.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home_old_2/widget/home_menu_box.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home_old_2/widget/home_sliver_header.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home_old_2/widget/home_summary.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home_old_2/home_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home_old_2/widget/home_menu_box.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home_old_2/widget/home_sliver_header.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home_old_2/widget/home_summary.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

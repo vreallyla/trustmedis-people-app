@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/utils/error_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_border.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/common/utils/error_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_border.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_primary.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
 
 class ButtonBackOrSubmitForm extends StatelessWidget {
   const ButtonBackOrSubmitForm({

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/controllers/storage_controller.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
-import 'package:simfonia_hcis/modules/main/main_controller.dart';
-import 'package:simfonia_hcis/modules/main/main_vars.dart';
-import 'package:simfonia_hcis/modules/main/widgets/main_menu_bar.dart';
+import 'package:trustmedis_careezy/common/controllers/storage_controller.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/modules/main/main_controller.dart';
+import 'package:trustmedis_careezy/modules/main/main_vars.dart';
+import 'package:trustmedis_careezy/modules/main/widgets/main_menu_bar.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});

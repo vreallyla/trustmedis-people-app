@@ -1,4 +1,4 @@
-import 'package:simfonia_hcis/common/constants/page_list.dart';
+import 'package:trustmedis_careezy/common/constants/page_list.dart';
 
 enum RShiftStatusType { all, pending, approved, rejected }
 

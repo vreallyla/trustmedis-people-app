@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:simfonia_hcis/common/utils/string_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/string_helpers.dart';
 
 void main() {
   group('test: [n] -> [n] day | [n] days', () {

@@ -1,13 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
-import 'package:simfonia_hcis/common/widgets/forms/combobox/input_combobox.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/scafold_main.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/medical_report/medical_report_vars.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/medical_report_edit/medical_report_edit_controller.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_primary.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/combobox/input_combobox.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/scafold_main.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/medical_report/medical_report_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/medical_report_edit/medical_report_edit_controller.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class MedicalRecordEditScreen extends StatelessWidget {

@@ -1,12 +1,12 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
-import 'package:simfonia_hcis/common/utils/error_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_card.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_side.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/modules/notification/notification_model.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/utils/error_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_card.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_side.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/modules/notification/notification_model.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class NotificationRow extends StatelessWidget {
   const NotificationRow({super.key, required this.rowData});

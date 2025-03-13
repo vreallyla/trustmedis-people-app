@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home_old/home_old_controller.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home_old/widget/home_old_menu_box.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home_old/widget/home_old_sliver_header.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home_old/widget/home_old_summary.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home_old/home_old_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home_old/widget/home_old_menu_box.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home_old/widget/home_old_sliver_header.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home_old/widget/home_old_summary.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

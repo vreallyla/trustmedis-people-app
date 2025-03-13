@@ -1,19 +1,19 @@
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/constants/loading_keys.dart';
-import 'package:simfonia_hcis/common/constants/message.dart';
-import 'package:simfonia_hcis/common/controllers/auth_global_controller.dart';
-import 'package:simfonia_hcis/common/controllers/loading_controller.dart';
-import 'package:simfonia_hcis/common/models/dialog_w_input_model.dart';
-import 'package:simfonia_hcis/common/models/toast_message_model.dart';
-import 'package:simfonia_hcis/common/queries/transactions/requests/r_shift_query.dart';
-import 'package:simfonia_hcis/common/utils/dialog_helpers.dart';
-import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
-import 'package:simfonia_hcis/common/utils/toast_helpers.dart';
-import 'package:simfonia_hcis/modules/main/widgets/t_approval_common/t_approval_common_model.dart';
-import 'package:simfonia_hcis/modules/main/widgets/t_shift_detail/t_shift_detail_model.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/constants/loading_keys.dart';
+import 'package:trustmedis_careezy/common/constants/message.dart';
+import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
+import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
+import 'package:trustmedis_careezy/common/models/dialog_w_input_model.dart';
+import 'package:trustmedis_careezy/common/models/toast_message_model.dart';
+import 'package:trustmedis_careezy/common/queries/transactions/requests/r_shift_query.dart';
+import 'package:trustmedis_careezy/common/utils/dialog_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/toast_helpers.dart';
+import 'package:trustmedis_careezy/modules/main/widgets/t_approval_common/t_approval_common_model.dart';
+import 'package:trustmedis_careezy/modules/main/widgets/t_shift_detail/t_shift_detail_model.dart';
 
-import 'package:simfonia_hcis/modules/main/widgets/t_shift_detail/t_shift_detail_vars.dart';
+import 'package:trustmedis_careezy/modules/main/widgets/t_shift_detail/t_shift_detail_vars.dart';
 import 'package:intl/intl.dart';
 
 class TShiftDetailController extends GetxController {

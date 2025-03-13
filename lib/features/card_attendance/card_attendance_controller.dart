@@ -3,19 +3,19 @@ import 'dart:async';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/constants/keys.dart';
-import 'package:simfonia_hcis/common/constants/loading_keys.dart';
-import 'package:simfonia_hcis/common/controllers/dialog_message_controller.dart';
-import 'package:simfonia_hcis/common/models/dialog_message_model.dart';
-import 'package:simfonia_hcis/common/queries/attend_query.dart';
-import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
-import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
-import 'package:simfonia_hcis/common/utils/location_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/bottom_sheets/bottom_sheet_confirm.dart';
-import 'package:simfonia_hcis/features/card_attendance/card_attendace_vars.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
-import 'package:simfonia_hcis/common/widgets/typography/models/m_text_model.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/constants/keys.dart';
+import 'package:trustmedis_careezy/common/constants/loading_keys.dart';
+import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
+import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
+import 'package:trustmedis_careezy/common/queries/attend_query.dart';
+import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/bottom_sheets/bottom_sheet_confirm.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
+import 'package:trustmedis_careezy/features/card_attendance/card_attendace_vars.dart';
 
 class CardAttendanceController extends GetxController {
   // GraphQL helper instance
@@ -23,6 +23,9 @@ class CardAttendanceController extends GetxController {
 
   // Location helper instance
   final loc = LocationHelpers();
+
+  // Unit Kerja
+  final branch = 'Rumah Sakit Trustmedis';
 
   final RxBool switchTimeIsRun = false.obs;
 
@@ -242,8 +245,8 @@ class CardAttendanceController extends GetxController {
 
   void openConfirmAtteds() {
     final message = alreadyCheckin.value
-        ? 'Anda akan melakukan Kehadiran Keluar. Anda yakin untuk melanjutkan?'
-        : 'Anda akan melakukan Kehadiran Masuk.  Anda yakin untuk melanjutkan?';
+        ? 'Kamu akan melakukan Kehadiran Keluar. Yakin ingin melanjutkan?'
+        : 'Kamu akan melakukan Kehadiran Masuk. Yakin ingin melanjutkan?';
 
     final btnText = !alreadyCheckin.value ? 'Ya, Masuk' : 'Ya, Keluar';
 
@@ -303,7 +306,7 @@ class CardAttendanceController extends GetxController {
             'Gagal absen dikarenakan tidak dalam jangkauan radius absensi. Masuklah')) {
           dialogC.add(DialogMessageModel(
             message: e['message'],
-            title: 'Gagal Absensi',
+            title: 'Gagal Presensi',
             iconSvgPath: Assets.attendanceLoc,
             typeMsg: DialogMessageType.error,
           ));
@@ -311,7 +314,7 @@ class CardAttendanceController extends GetxController {
             e['message']) {
           dialogC.add(DialogMessageModel(
             message: e['message'],
-            title: 'Gagal Absensi',
+            title: 'Gagal Presensi',
             iconSvgPath: Assets.attendanceErrorOutOfRadius,
             typeMsg: DialogMessageType.error,
           ));
@@ -319,7 +322,7 @@ class CardAttendanceController extends GetxController {
             e['message']) {
           dialogC.add(DialogMessageModel(
             message: e['message'],
-            title: 'Gagal Absensi',
+            title: 'Gagal Presensi',
             iconSvgPath: Assets.attendanceErrorNoShift,
             typeMsg: DialogMessageType.error,
           ));
@@ -327,7 +330,7 @@ class CardAttendanceController extends GetxController {
             e['message']) {
           dialogC.add(DialogMessageModel(
             message: e['message'],
-            title: 'Gagal Absensi',
+            title: 'Gagal Presensi',
             buttonChild: const MText(
               text: 'Coba Lagi',
               level: MTextLevel.sm,
@@ -340,14 +343,14 @@ class CardAttendanceController extends GetxController {
             e['message']) {
           dialogC.add(DialogMessageModel(
             message: e['message'],
-            title: 'Gagal Absensi',
+            title: 'Gagal Presensi',
             iconSvgPath: Assets.attendanceErrorHoliday,
             typeMsg: DialogMessageType.error,
           ));
         } else {
           dialogC.add(DialogMessageModel(
             message: e['message'],
-            title: 'Gagal Absensi',
+            title: 'Gagal Presensi',
             typeMsg: DialogMessageType.error,
           ));
         }

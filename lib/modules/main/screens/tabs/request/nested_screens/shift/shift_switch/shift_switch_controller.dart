@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/shift/shift_switch/shift_switch_vars.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/shift/shift_switch/shift_switch_vars.dart';
 
 class ShiftSwitchController extends GetxController {
   final tabActive = ShiftSwitchVars.tPending.obs;

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/styles/text.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
-import 'package:simfonia_hcis/common/widgets/logos/logo_1.dart';
+import 'package:trustmedis_careezy/styles/text.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_primary.dart';
+import 'package:trustmedis_careezy/common/widgets/logos/logo_1.dart';
 
 class OnboardingScafold extends StatelessWidget {
   const OnboardingScafold({

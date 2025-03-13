@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/widgets/forms/files/input_files_model.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/scafold_transaction.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/req_details/leave_req_detail_controller.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/widgets/leave_details.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/files/input_files_model.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/req_details/leave_req_detail_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/widgets/leave_details.dart';
 
 class LeaveReqDetailScreen extends StatelessWidget {
   const LeaveReqDetailScreen({super.key});

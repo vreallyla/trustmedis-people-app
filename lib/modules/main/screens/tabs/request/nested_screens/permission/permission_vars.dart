@@ -1,7 +1,7 @@
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/widgets/badge/badget_basic_model.dart';
-import 'package:simfonia_hcis/common/widgets/forms/button_group/input_button_group_model.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/widgets/badge/badget_basic_model.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/button_group/input_button_group_model.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class PermissionVars {
   static List<PermissionData> data = [

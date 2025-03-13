@@ -1,13 +1,13 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/widgets/cards/card_plain.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home/home_controller.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home/widget/home_announce_list_card.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home/widget/home_announce_top_card.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/card_plain.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home/home_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home/widget/home_announce_list_card.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home/widget/home_announce_top_card.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class HomeAnnounceCard extends StatelessWidget {

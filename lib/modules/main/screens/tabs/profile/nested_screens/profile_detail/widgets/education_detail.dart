@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/widgets/tabs/text_2_row.dart';
-import 'package:simfonia_hcis/common/widgets/tabs/text_2_row_pdf.dart';
+import 'package:trustmedis_careezy/common/widgets/tabs/text_2_row.dart';
+import 'package:trustmedis_careezy/common/widgets/tabs/text_2_row_pdf.dart';
 
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_controller.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class EducationDetail extends StatelessWidget {
@@ -32,7 +32,6 @@ class EducationDetail extends StatelessWidget {
               value: c.vars.value.education?.universityName ?? '-',
             ),
 
-        
             Text2Row(
               title: 'Jurusan',
               value: c.vars.value.education?.major ?? '-',
@@ -50,8 +49,6 @@ class EducationDetail extends StatelessWidget {
               url: c.vars.value.education?.fileUrl,
               name: c.vars.value.education?.fileName,
             ),
-
-         
           ],
         ),
       ),

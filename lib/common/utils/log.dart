@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 
-import 'package:simfonia_hcis/common/constants/config.dart';
+import 'package:trustmedis_careezy/common/constants/config.dart';
 
 class Logger {
   bool isDev = Config.isDev;

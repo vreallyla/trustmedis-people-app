@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/controllers/dialog_message_controller.dart';
-import 'package:simfonia_hcis/common/utils/form_helpers.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_border.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
-import 'package:simfonia_hcis/common/widgets/dialogs/m_dialog_vars.dart';
-import 'package:simfonia_hcis/common/widgets/dialogs/widgets/m_dialog_canvas.dart';
-import 'package:simfonia_hcis/common/widgets/dialogs/widgets/m_dialog_scafold.dart';
-import 'package:simfonia_hcis/common/widgets/forms/input_textarea.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
+import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_border.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_primary.dart';
+import 'package:trustmedis_careezy/common/widgets/dialogs/m_dialog_vars.dart';
+import 'package:trustmedis_careezy/common/widgets/dialogs/widgets/m_dialog_canvas.dart';
+import 'package:trustmedis_careezy/common/widgets/dialogs/widgets/m_dialog_scafold.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/input_textarea.dart';
 
 class MDialogWInput extends StatefulWidget {
   const MDialogWInput({

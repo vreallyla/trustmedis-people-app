@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/modules/auth/controllers/auth_controller.dart';
-import 'package:simfonia_hcis/modules/auth/widgets/auth_footer.dart';
-import 'package:simfonia_hcis/modules/auth/widgets/button_open_login_form.dart';
-import 'package:simfonia_hcis/modules/auth/widgets/onboarding_carousel_desc.dart';
-import 'package:simfonia_hcis/modules/auth/widgets/onboarding_carousel_slide.dart';
+import 'package:trustmedis_careezy/modules/auth/controllers/auth_controller.dart';
+import 'package:trustmedis_careezy/modules/auth/widgets/auth_footer.dart';
+import 'package:trustmedis_careezy/modules/auth/widgets/button_open_login_form.dart';
+import 'package:trustmedis_careezy/modules/auth/widgets/onboarding_carousel_desc.dart';
+import 'package:trustmedis_careezy/modules/auth/widgets/onboarding_carousel_slide.dart';
 
 class AuthScreen extends StatelessWidget {
   const AuthScreen({super.key});

@@ -1,5 +1,5 @@
 import 'package:collection/collection.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/approval/nested_screens/permission_confirm/permission_confirm_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_screens/permission_confirm/permission_confirm_model.dart';
 
 class PermissionConfirmVars {
   static String kDateofBirth = 'date_of_birth';

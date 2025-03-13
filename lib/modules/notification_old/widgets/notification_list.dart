@@ -3,14 +3,14 @@ import 'dart:math';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-// import 'package:simfonia_hcis/common/controllers/dialog_message_controller.dart';
-import 'package:simfonia_hcis/common/utils/dialog_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_card.dart';
-import 'package:simfonia_hcis/common/widgets/fetch_data/fetch_data_list.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_side.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+// import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
+import 'package:trustmedis_careezy/common/utils/dialog_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_card.dart';
+import 'package:trustmedis_careezy/common/widgets/fetch_data/fetch_data_list.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_side.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 import 'package:pull_to_refresh_plus/pull_to_refresh_plus.dart';
 
 class NotificationList extends StatefulWidget {

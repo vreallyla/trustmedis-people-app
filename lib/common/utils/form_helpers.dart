@@ -1,13 +1,13 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/controllers/validate_controller.dart';
-import 'package:simfonia_hcis/common/utils/bool_helpers.dart';
-import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
-import 'package:simfonia_hcis/common/widgets/forms/combobox/models/combobox_model.dart';
+import 'package:trustmedis_careezy/common/controllers/validate_controller.dart';
+import 'package:trustmedis_careezy/common/utils/bool_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/combobox/models/combobox_model.dart';
 import 'package:nanoid2/nanoid2.dart';
-import 'package:simfonia_hcis/common/widgets/forms/files/input_files_model.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/files/input_files_model.dart';
 
 class FormHelpers {
   final validateC = Get.find<ValidateController>();
@@ -505,7 +505,7 @@ class FormHelpers {
         break;
       case ValidateType.file:
         final value = getFileValues(key);
-        
+
         // required check
         if (isRequired && value.isEmpty && response.isEmpty) {
           response.add(message.required());

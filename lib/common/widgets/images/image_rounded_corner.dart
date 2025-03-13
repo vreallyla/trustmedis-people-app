@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
 
 class ImageRoundedCorner extends StatelessWidget {
   const ImageRoundedCorner({super.key, this.imgUrl});

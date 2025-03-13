@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/modules/main/widgets/t_shift_detail/t_shift_detail_screen.dart';
+import 'package:trustmedis_careezy/modules/main/widgets/t_shift_detail/t_shift_detail_screen.dart';
 
 class ShiftSwitchApprovalDetailScreen extends StatelessWidget {
   const ShiftSwitchApprovalDetailScreen({super.key});

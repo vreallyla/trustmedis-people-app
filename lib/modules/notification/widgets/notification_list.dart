@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/widgets/cards/models/card_no_data_model.dart';
-import 'package:simfonia_hcis/common/widgets/fetch_data/fetch_data_list.dart';
-import 'package:simfonia_hcis/modules/notification/notification_model.dart';
-import 'package:simfonia_hcis/modules/notification/widgets/notification_row.dart';
-import 'package:simfonia_hcis/modules/notification/notification_controller.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/models/card_no_data_model.dart';
+import 'package:trustmedis_careezy/common/widgets/fetch_data/fetch_data_list.dart';
+import 'package:trustmedis_careezy/modules/notification/notification_model.dart';
+import 'package:trustmedis_careezy/modules/notification/widgets/notification_row.dart';
+import 'package:trustmedis_careezy/modules/notification/notification_controller.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class NotificationList extends StatelessWidget {

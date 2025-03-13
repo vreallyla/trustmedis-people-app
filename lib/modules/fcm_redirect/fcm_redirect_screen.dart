@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/modules/fcm_redirect/fcm_redirect_controller.dart';
+import 'package:trustmedis_careezy/modules/fcm_redirect/fcm_redirect_controller.dart';
 
 class FcmScreen extends StatefulWidget {
   const FcmScreen({super.key});

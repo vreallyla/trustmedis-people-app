@@ -2,18 +2,18 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/controllers/auth_global_controller.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_icon.dart';
-import 'package:simfonia_hcis/common/widgets/image_network.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_side.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_text_heading.dart';
-import 'package:simfonia_hcis/common/widgets/typography/models/m_text_heading_model.dart';
-import 'package:simfonia_hcis/common/widgets/typography/models/m_text_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/profile_controller.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_icon.dart';
+import 'package:trustmedis_careezy/common/widgets/image_network.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_side.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_text_heading.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_heading_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/profile_controller.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class ProfileSliderHeader extends StatelessWidget {
   const ProfileSliderHeader({super.key});

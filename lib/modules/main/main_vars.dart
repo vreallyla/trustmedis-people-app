@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/constants/role_vars.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_menu_icon.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/models/button_menu_icon_model.dart';
-import 'package:simfonia_hcis/modules/main/models/main_menu_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/approval/approval_screen.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/feature/feature_screen.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home/home_screen.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/profile_screen.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/request_screen.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/constants/role_vars.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_menu_icon.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/models/button_menu_icon_model.dart';
+import 'package:trustmedis_careezy/modules/main/models/main_menu_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/approval_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/feature/feature_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home/home_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/profile_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/request_screen.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 const String paramsMainTabs = 'tab';
 

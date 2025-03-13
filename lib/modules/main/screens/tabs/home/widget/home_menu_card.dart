@@ -1,10 +1,10 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:simfonia_hcis/common/widgets/cards/card_plain.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home/home_vars.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home/widget/home_menu_icon.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/card_plain.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home/home_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home/widget/home_menu_icon.dart';
 
 class HomeMenuCard extends StatelessWidget {
   const HomeMenuCard({super.key});

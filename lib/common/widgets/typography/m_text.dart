@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:simfonia_hcis/common/widgets/typography/models/m_text_model.dart';
-import 'package:simfonia_hcis/common/widgets/typography/models/typography_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/typography_model.dart';
 
 class MText extends StatelessWidget {
   const MText({

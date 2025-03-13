@@ -1,12 +1,12 @@
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/loading_keys.dart';
-import 'package:simfonia_hcis/common/controllers/auth_global_controller.dart';
-import 'package:simfonia_hcis/common/queries/transactions/requests/r_leave_query_old.dart';
-import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
-import 'package:simfonia_hcis/common/utils/paginate_helpers.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/approval/nested_screens/leave_approval/models/leave_approval_list_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/approval/nested_screens/leave_approval/models/leave_approval_tab_model.dart';
+import 'package:trustmedis_careezy/common/constants/loading_keys.dart';
+import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
+import 'package:trustmedis_careezy/common/queries/transactions/requests/r_leave_query_old.dart';
+import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/utils/paginate_helpers.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_screens/leave_approval/models/leave_approval_list_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_screens/leave_approval/models/leave_approval_tab_model.dart';
 import 'package:pull_to_refresh_plus/pull_to_refresh_plus.dart';
 
 class LeaveApprovalController extends GetxController {

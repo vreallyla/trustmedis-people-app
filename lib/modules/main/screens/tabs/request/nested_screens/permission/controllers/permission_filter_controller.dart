@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/utils/form_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
 
 class PermissionFilterController extends GetxController {
   static String kStatus = 'status';

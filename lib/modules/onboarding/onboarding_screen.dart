@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
-import 'package:simfonia_hcis/common/controllers/storage_controller.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/onboarding_scafold.dart';
-import 'package:simfonia_hcis/modules/onboarding/onboarding_model.dart';
-import 'package:simfonia_hcis/modules/onboarding/onboarding_vars.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/controllers/storage_controller.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/onboarding_scafold.dart';
+import 'package:trustmedis_careezy/modules/onboarding/onboarding_model.dart';
+import 'package:trustmedis_careezy/modules/onboarding/onboarding_vars.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});

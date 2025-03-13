@@ -2,17 +2,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/widgets/badge/badge_basic.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_card.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_icon.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/permission/permission_vars.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/permission/widgets/permission_add_bottom_sheet.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/permission/widgets/permission_filter_bottom_sheet.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/widgets/request_nested_scafold.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/widgets/badge/badge_basic.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_card.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_icon.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/permission/permission_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/permission/widgets/permission_add_bottom_sheet.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/permission/widgets/permission_filter_bottom_sheet.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/widgets/request_nested_scafold.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class PermissionScreen extends StatelessWidget {
   const PermissionScreen({super.key});

@@ -2,18 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_icon.dart';
-import 'package:simfonia_hcis/common/widgets/images/image_profile_home.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_icon.dart';
+import 'package:trustmedis_careezy/common/widgets/images/image_profile_home.dart';
 
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
 
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home_old_2/widget/home_header_checkin_action.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home_old_2/widget/home_header_branch_info.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home_old_2/widget/home_header_checkin_action.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home_old_2/widget/home_header_branch_info.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class HomeSliverHeader extends StatelessWidget {
   const HomeSliverHeader({super.key});

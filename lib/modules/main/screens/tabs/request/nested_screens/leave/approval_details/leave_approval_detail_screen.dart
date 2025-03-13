@@ -1,21 +1,21 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_back_or_submit_form.dart';
-import 'package:simfonia_hcis/common/widgets/cards/card_row_details.dart';
-import 'package:simfonia_hcis/common/widgets/cards/card_with_head.dart';
-import 'package:simfonia_hcis/common/widgets/forms/combobox/input_combobox.dart';
-import 'package:simfonia_hcis/common/widgets/forms/combobox/models/combobox_model.dart';
-import 'package:simfonia_hcis/common/widgets/forms/files/input_files_model.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/scafold_transaction.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_side.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/common/widgets/typography/m_text.dart';
-import 'package:simfonia_hcis/common/widgets/typography/models/m_text_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/approval_details/leave_approval_detail_controller.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_submit_form.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/card_row_details.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/card_with_head.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/combobox/input_combobox.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/combobox/models/combobox_model.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/files/input_files_model.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_side.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
+import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/approval_details/leave_approval_detail_controller.dart';
 
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/leave/widgets/leave_details.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/widgets/leave_details.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class LeaveApprovalDetailScreen extends StatelessWidget {
   const LeaveApprovalDetailScreen({super.key});
@@ -43,8 +43,9 @@ class LeaveApprovalDetailScreen extends StatelessWidget {
             isLoading: c.loading.value,
             employeeCode: c.employeeDetails[LeaveVars.employeeCode],
             employeeName: c.employeeDetails[LeaveVars.employeeName],
-            divisionName: (c.employeeDetails['divisi'] ?? {})['name']??'-',
-            subDivisionName: (c.employeeDetails['subDivisi'] ?? {})['name']??'-',
+            divisionName: (c.employeeDetails['divisi'] ?? {})['name'] ?? '-',
+            subDivisionName:
+                (c.employeeDetails['subDivisi'] ?? {})['name'] ?? '-',
             leaveId: (c.LeaveDetails['leave'] ?? {})['name'],
             dates: (c.LeaveDetails['details'] ?? [])
                 .map<String>((e) => e['date'].toString())

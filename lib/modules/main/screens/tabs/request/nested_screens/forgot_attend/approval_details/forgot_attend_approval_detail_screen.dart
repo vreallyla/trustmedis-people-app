@@ -1,11 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_back_or_submit_form.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/scafold_transaction.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/forgot_attend/approval_details/forgot_attend_approval_detail_controller.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_submit_form.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/forgot_attend/approval_details/forgot_attend_approval_detail_controller.dart';
 
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/forgot_attend/forgot_attend_vars.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/forgot_attend/widgets/forgot_attend_details.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/forgot_attend/forgot_attend_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/forgot_attend/widgets/forgot_attend_details.dart';
 
 class ForgotAttendApprovalDetailScreen extends StatelessWidget {
   const ForgotAttendApprovalDetailScreen({super.key});

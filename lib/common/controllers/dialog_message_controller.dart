@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/models/dialog_message_model.dart';
-import 'package:simfonia_hcis/common/utils/dialog_helpers.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
+import 'package:trustmedis_careezy/common/utils/dialog_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
 
 class DialogMessageConttroler extends GetxController {
   final dialogMessageTypes = <DialogMessageModel>[].obs;

@@ -1,12 +1,12 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/utils/datetime_helpers.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_back_or_submit_form.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/scafold_transaction.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/dispensation/approval_details/dispensation_approval_detail_controller.dart';
+import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_submit_form.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/approval_details/dispensation_approval_detail_controller.dart';
 
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/dispensation/dispensation_vars.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/request/nested_screens/dispensation/widgets/dispensation_details.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/dispensation_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/widgets/dispensation_details.dart';
 
 class DispensationApprovalDetailScreen extends StatelessWidget {
   const DispensationApprovalDetailScreen({super.key});
@@ -58,10 +58,11 @@ class DispensationApprovalDetailScreen extends StatelessWidget {
               isLoading: c.loading.value,
               employeeCode: c.employeeDetails[DispensationVars.employeeCode],
               employeeName: c.employeeDetails[DispensationVars.employeeName],
-              divisionName: (c.employeeDetails['divisi'] ?? {})['name']??'-',
-              subDivisionName: (c.employeeDetails['subDivisi'] ?? {})['name']??'-',
+              divisionName: (c.employeeDetails['divisi'] ?? {})['name'] ?? '-',
+              subDivisionName:
+                  (c.employeeDetails['subDivisi'] ?? {})['name'] ?? '-',
               dispensationId:
-                  (c.DispensationDetails['dispensation'] ?? {})['name']??'-',
+                  (c.DispensationDetails['dispensation'] ?? {})['name'] ?? '-',
               date: c.DispensationDetails['date'],
               countHour: kTotalHours,
               description: c.DispensationDetails[DispensationVars.description],

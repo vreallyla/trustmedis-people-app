@@ -3,15 +3,15 @@ import 'dart:async';
 import 'package:get/get.dart';
 import 'package:graphql/client.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
-import 'package:simfonia_hcis/common/queries/transactions/notification_query.dart';
-import 'package:simfonia_hcis/common/utils/error_helpers.dart';
-import 'package:simfonia_hcis/common/utils/graphql_helpers.dart';
-import 'package:simfonia_hcis/common/utils/graphql_sub_helpers.dart';
-import 'package:simfonia_hcis/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/queries/transactions/notification_query.dart';
+import 'package:trustmedis_careezy/common/utils/error_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/graphql_sub_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
 
-import 'package:simfonia_hcis/features/card_attendance/card_attendance_controller.dart';
-import 'package:simfonia_hcis/modules/main/main_controller.dart';
-import 'package:simfonia_hcis/modules/main/main_vars.dart';
+import 'package:trustmedis_careezy/features/card_attendance/card_attendance_controller.dart';
+import 'package:trustmedis_careezy/modules/main/main_controller.dart';
+import 'package:trustmedis_careezy/modules/main/main_vars.dart';
 
 class HomeController extends GetxController {
   final mainC = Get.find<MainController>();

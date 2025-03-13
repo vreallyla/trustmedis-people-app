@@ -1,18 +1,18 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/routes_keys.dart';
-import 'package:simfonia_hcis/common/widgets/buttons/button_primary.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/scafold_main.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_vars.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/profile_edit_controller.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/address_form.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/biodata_form.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/certificate_traine_form.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/education_form.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/family_form.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/str_sip_form.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_primary.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/scafold_main.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_detail/profile_detail_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_edit/profile_edit_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/address_form.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/biodata_form.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/certificate_traine_form.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/education_form.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/family_form.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_edit/widget/str_sip_form.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class ProfileEditScreen extends StatelessWidget {

@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/widgets/layouts/scafold_transaction.dart';
-import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_overtime/req_details/forgot_overtime_req_detail_controller.dart';
-import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_overtime/forgot_overtime_vars.dart';
-import 'package:simfonia_hcis/features/forgot_attend_menu/forgot_overtime/widgets/forgot_overtime_details.dart';
+import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
+import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/req_details/forgot_overtime_req_detail_controller.dart';
+import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/forgot_overtime_vars.dart';
+import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/widgets/forgot_overtime_details.dart';
 
 class ForgotOvertimeReqDetailScreen extends StatelessWidget {
   const ForgotOvertimeReqDetailScreen({super.key});

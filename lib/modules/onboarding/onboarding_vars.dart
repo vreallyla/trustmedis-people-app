@@ -1,4 +1,4 @@
-import 'package:simfonia_hcis/modules/onboarding/onboarding_model.dart';
+import 'package:trustmedis_careezy/modules/onboarding/onboarding_model.dart';
 
 final List<OnboardingModel> screenData = [
   OnboardingModel(

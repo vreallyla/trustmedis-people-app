@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:simfonia_hcis/common/widgets/spacing/models/m_spacing_model.dart';
-
-import 'package:simfonia_hcis/modules/main/screens/tabs/home/home_controller.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home/widget/home_head.dart';
-import 'package:simfonia_hcis/modules/main/screens/tabs/home/widget/home_menu_card.dart';
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home/home_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home/widget/header_background.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home/widget/home_head.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/home/widget/home_menu_card.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -79,8 +79,9 @@ class _HomeScreenState extends State<HomeScreen> {
         child: ListView.builder(
           itemCount: 1,
           // controller: _scrollController,
-          itemBuilder: (__, ___) => Column(
+          itemBuilder: (__, ___) => Stack(
             children: [
+              const HeaderBackground(),
               Container(
                 padding: EdgeInsets.symmetric(
                   horizontal: spacingList[SpacingLevel.l2]!,

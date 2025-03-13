@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:simfonia_hcis/common/constants/assets.dart';
-import 'package:simfonia_hcis/common/widgets/forms/widgets/input_canvas.dart';
-import 'package:simfonia_hcis/common/widgets/forms/widgets/input_capt.dart';
-import 'package:simfonia_hcis/common/widgets/forms/widgets/input_desc.dart';
-import 'package:simfonia_hcis/common/widgets/forms/widgets/input_label.dart';
-import 'package:simfonia_hcis/common/widgets/forms/widgets/input_message.dart';
-import 'package:simfonia_hcis/common/widgets/forms/widgets/input_space.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/widgets/input_canvas.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/widgets/input_capt.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/widgets/input_desc.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/widgets/input_label.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/widgets/input_message.dart';
+import 'package:trustmedis_careezy/common/widgets/forms/widgets/input_space.dart';
 
-import 'package:simfonia_hcis/styles/m_colors.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 import '../../utils/form_helpers.dart';
 
