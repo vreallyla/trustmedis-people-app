@@ -215,7 +215,7 @@ class AuthController extends GetxController {
               ),
               MSpacingGap(
                 symmetric: MSpacingType.horizontal,
-                level: SpacingLevel.l5,
+                level: SpacingLevel.l1,
               ),
               IconifyIcon(
                 icon: 'tabler:arrow-right',
