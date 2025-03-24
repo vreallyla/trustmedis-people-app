@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - Initial release from update HRIS IHC release [v1.21.13](https://gitlab.trustmedis.com/trustmedis/engineering/cloud-hospital/hris-mobile/-/releases/1.21.13)
+- Overwrite Package Name, Name App, dan Generate Keystore [16294](https://redmine.trustmedis.net/issues/16294)
 
 ### Changed
 

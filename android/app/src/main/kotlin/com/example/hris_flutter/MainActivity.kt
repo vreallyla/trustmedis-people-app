@@ -1,4 +1,4 @@
-package com.nmu.simfonia_hcis
+package com.trusmedis.careezy
 
 import io.flutter.embedding.android.FlutterActivity
 
