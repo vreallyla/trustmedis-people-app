@@ -1,5 +1,5 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:graphql/client.dart';
-import 'package:trustmedis_careezy/common/constants/config.dart';
 
 class GraphQLSubHelpers {
   late GraphQLClient client;
@@ -7,10 +7,9 @@ class GraphQLSubHelpers {
   GraphQLSubHelpers() {
     // Setup WebSocketLink to connect to the GraphQL server via WebSocket
     final WebSocketLink websocketLink = WebSocketLink(
-      Config.wsGql,
+      dotenv.env['GRAPHQL_WS']??'',
       config: const SocketClientConfig(
-        autoReconnect:
-            true, // Automatically reconnect if the connection is lost
+        autoReconnect: true, // Automatically reconnect if the connection is lost
         inactivityTimeout: Duration(seconds: 30), // Timeout for inactivity
       ),
     );

@@ -72,7 +72,7 @@ class ForgotAttendNewController extends GetxController {
       }
     });
 
-    _everEndDate = ever(formHelpers.formData[ForgotAttendVars.exitDate], (_l) {
+    _everEndDate = ever(formHelpers.formData[ForgotAttendVars.exitDate], (_) {
       if (checkDateInputInvalid()) {
         formHelpers.formData[ForgotAttendVars.entryDate].value = null;
       }

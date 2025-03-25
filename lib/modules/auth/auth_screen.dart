@@ -51,34 +51,6 @@ class AuthScreen extends StatelessWidget {
           )
         ],
       ),
-      // body: SafeArea(
-      //   child: Container(
-      //     color: Colors.white,
-      //     child: Column(
-      //       children: [
-      //         Expanded(
-      //           child: SingleChildScrollView(
-      //             scrollDirection: Axis.vertical,
-      //             child: Column(
-      //               children: [
-
-      //                 // CAROUSEL IMAGE SLIDE
-
-      //                 // GAP
-      //                 // const MSpacingGap(
-      //                 //   level: SpacingLevel.l3,
-      //                 // ),
-      //               ],
-      //             ),
-      //           ),
-      //         ),
-      //         // CAROUSEL TEXT DESC
-
-      //         // FOOTER: TERM & CONDITION
-      //       ],
-      //     ),
-      //   ),
-      // ),
     );
   }
 }

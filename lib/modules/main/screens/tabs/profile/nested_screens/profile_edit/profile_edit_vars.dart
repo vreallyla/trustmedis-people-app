@@ -9,6 +9,7 @@ class ProfileEditVars {
     ProfileDetailVars.kEmployeNumb: TextEditingController().obs,
     ProfileDetailVars.kName: TextEditingController().obs,
     ProfileDetailVars.kPlaceOfBirth: <ComboBoxModel>[].obs,
+    // ignore: unnecessary_cast
     ProfileDetailVars.kDateofBirth: (null as DateTime?).obs as Rx<DateTime?>,
     ProfileDetailVars.kAge: TextEditingController().obs,
     ProfileDetailVars.kLaguage: <ComboBoxModel>[].obs,

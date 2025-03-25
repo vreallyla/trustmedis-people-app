@@ -1,0 +1,25 @@
+flavors:
+  development:
+    app:
+      name: "Careezy [Dev]"
+    android:
+      flavorDimension: "app"
+      applicationId: "com.trusmedis.careezy.dev"
+    ios:
+      bundleId: "com.trusmedis.careezy.dev"
+  staging:
+    app:
+      name: "Careezy [Staging]"
+    android:
+      flavorDimension: "app"
+      applicationId: "com.trusmedis.careezy.staging"
+    ios:
+      bundleId: "com.trusmedis.careezy.staging"
+  production:
+    app:
+      name: "Careezy by Trusmedis"
+    android:
+      flavorDimension: "app"
+      applicationId: "com.trusmedis.careezy"
+    ios:
+      bundleId: "com.trusmedis.careezy"

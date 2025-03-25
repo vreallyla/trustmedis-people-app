@@ -47,6 +47,7 @@ class LeaveApprovalDetailController extends GetxController {
   final loadingC = Get.find<LoadingController>();
 
   final details = <String, dynamic>{}.obs;
+  // ignore: non_constant_identifier_names
   final LeaveDetails = <String, dynamic>{}.obs;
   final approvalDetails = [].obs;
   final employeeDetails = <String, dynamic>{}.obs;

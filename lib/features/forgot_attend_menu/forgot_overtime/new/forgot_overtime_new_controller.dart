@@ -57,12 +57,15 @@ class ForgotOvertimeNewController extends GetxController {
     _everType = ever(formHelpers.formData[ForgotOvertimeVars.type], (_) {
       formHelpers.removeValidateMessage(ForgotOvertimeVars.checkinTime);
       formHelpers.removeValidateMessage(ForgotOvertimeVars.checkoutTime);
-      if ((_ as List<ComboBoxModel>).isEmpty) {
+
+      if (_ is! List<ComboBoxModel>) return;
+
+      if ((_).isEmpty) {
         formHelpers.formData[ForgotOvertimeVars.checkinTime].value = null;
         formHelpers.formData[ForgotOvertimeVars.checkoutTime].value = null;
-      } else if ((_ as List<ComboBoxModel>)[0].value == 'Lupa Jam Masuk') {
+      } else if ((_)[0].value == 'Lupa Jam Masuk') {
         formHelpers.formData[ForgotOvertimeVars.checkoutTime].value = null;
-      } else if ((_ as List<ComboBoxModel>)[0].value == 'Lupa Jam Keluar') {
+      } else if ((_)[0].value == 'Lupa Jam Keluar') {
         formHelpers.formData[ForgotOvertimeVars.checkinTime].value = null;
       }
     });
@@ -88,7 +91,7 @@ class ForgotOvertimeNewController extends GetxController {
     });
 
     _everEndDate =
-        ever(formHelpers.formData[ForgotOvertimeVars.exitDate], (_l) {
+        ever(formHelpers.formData[ForgotOvertimeVars.exitDate], (_) {
       if (checkDateInputInvalid()) {
         formHelpers.formData[ForgotOvertimeVars.entryDate].value = null;
       }
