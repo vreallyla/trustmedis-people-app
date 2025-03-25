@@ -9,10 +9,13 @@ import 'package:trustmedis_careezy/common/models/role_model.dart';
 import 'package:trustmedis_careezy/common/queries/auth_query.dart';
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/utils/notification_helpers.dart';
 
 class SplashScreenController extends GetxController {
   // auth controller
   final authC = Get.find<AuthCredentialController>();
+
+  final Rx<Map<String, dynamic>?> notifPayload = null.obs;
 
   final Duration delayTime =
       Duration(milliseconds: !Config.isDev ? 1200 : 2000);
@@ -122,7 +125,12 @@ class SplashScreenController extends GetxController {
       );
 
       // TODO: HANDLE REDIRECT FROM FCM
-      Get.offAllNamed(RouteKeys().main);
+
+      if (notifPayload.value == null) {
+        Get.offAllNamed(RouteKeys().main);
+      } else {
+        NotificationHelpers().onTapNotification(payload: notifPayload.value!);
+      }
     } catch (msg) {
       authC.removeAuth();
       Get.offAllNamed(RouteKeys().auth);

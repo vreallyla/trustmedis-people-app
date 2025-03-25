@@ -57,12 +57,17 @@ class ForgotAttendNewController extends GetxController {
     _everType = ever(formHelpers.formData[ForgotAttendVars.type], (_) {
       formHelpers.removeValidateMessage(ForgotAttendVars.checkinTime);
       formHelpers.removeValidateMessage(ForgotAttendVars.checkoutTime);
-      if ((_ as List<ComboBoxModel>).isEmpty) {
+
+      if (_ is! List<ComboBoxModel>) {
+        return;
+      }
+
+      if ((_).isEmpty) {
         formHelpers.formData[ForgotAttendVars.checkinTime].value = null;
         formHelpers.formData[ForgotAttendVars.checkoutTime].value = null;
-      } else if ((_ as List<ComboBoxModel>)[0].value == 'Lupa jam masuk') {
+      } else if ((_)[0].value == 'Lupa jam masuk') {
         formHelpers.formData[ForgotAttendVars.checkoutTime].value = null;
-      } else if ((_ as List<ComboBoxModel>)[0].value == 'Lupa jam keluar') {
+      } else if ((_)[0].value == 'Lupa jam keluar') {
         formHelpers.formData[ForgotAttendVars.checkinTime].value = null;
       }
     });
@@ -87,7 +92,7 @@ class ForgotAttendNewController extends GetxController {
       }
     });
 
-    _everEndDate = ever(formHelpers.formData[ForgotAttendVars.exitDate], (_l) {
+    _everEndDate = ever(formHelpers.formData[ForgotAttendVars.exitDate], (_) {
       if (checkDateInputInvalid()) {
         formHelpers.formData[ForgotAttendVars.entryDate].value = null;
       }

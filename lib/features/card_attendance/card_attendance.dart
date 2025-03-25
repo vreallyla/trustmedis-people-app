@@ -1,10 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:trustmedis_careezy/common/constants/loading_keys.dart';
-import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
 import 'package:trustmedis_careezy/common/widgets/cards/card_with_head.dart';
-import 'package:trustmedis_careezy/features/card_attendance/card_attendance_controller.dart';
 import 'package:trustmedis_careezy/features/card_attendance/components/card_attendace_time_card.dart';
 import 'package:trustmedis_careezy/styles/m_colors.dart';
 

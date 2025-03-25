@@ -60,3 +60,6 @@ lib/graphql/schema.graphql.dart
 # Environment Variables
 .env*
 !.env.example
+
+firebase.json
+lib/firebase_options*.dart

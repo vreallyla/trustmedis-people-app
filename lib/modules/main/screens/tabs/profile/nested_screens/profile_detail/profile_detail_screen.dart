@@ -61,25 +61,30 @@ class ProfileDetailScreen extends StatelessWidget {
       String titleName = 'Edit Profile';
 
 // CONTACT & ADDRESS
+      // ignore: unrelated_type_equality_checks
       if (c.tabActive == ProfileDetailVars().tabs[1].value) {
         titleName = 'Edit Kontak & Alamat';
       }
 
       // EDUCATION
+      // ignore: unrelated_type_equality_checks
       if (c.tabActive == ProfileDetailVars().tabs[2].value) {
         titleName = 'Detil Pendidikan';
       }
 
       // FAMILY RECORD
+      // ignore: unrelated_type_equality_checks
       if (c.tabActive == ProfileDetailVars().tabs[3].value) {
         titleName = 'Detil Sertifikat dan Pelatihan';
       }
       // FAMILY RECORD
+      // ignore: unrelated_type_equality_checks
       if (c.tabActive == ProfileDetailVars().tabs[4].value) {
         titleName = 'Detil Data Keluarga';
       }
 
       // STR & SIP
+      // ignore: unrelated_type_equality_checks
       if (c.tabActive == ProfileDetailVars().tabs[5].value) {
         titleName = 'Detil STR dan SIP';
       }

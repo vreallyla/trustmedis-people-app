@@ -1,6 +1,7 @@
 import 'package:trustmedis_careezy/common/constants/storage_keys.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/device_info_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/fcm_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/storage_persistent_helpers.dart';
 
 class StorageController {
@@ -64,6 +65,10 @@ class StorageController {
 
   void removeToken() {
     storage.removeData(StorageKeys.credentialJWT);
+  }
+
+  Future<void> updateFcmCredentials() async {
+    storage.setData(StorageKeys.fcmToken, await FcmHelpers().getFcmToken());
   }
 
   String? getBranch() {

@@ -1,3 +1,4 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:trustmedis_careezy/common/constants/config.dart';
@@ -15,7 +16,6 @@ import 'package:trustmedis_careezy/common/queries/auth_query.dart';
 import 'package:trustmedis_careezy/common/utils/bool_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/device_info_helpers.dart';
-import 'package:trustmedis_careezy/common/utils/fcm_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 
@@ -28,7 +28,7 @@ class GraphQLHelper {
 
   // HTTP link for GraphQL client
   final HttpLink httpLink = HttpLink(
-    Config.graphql,
+    dotenv.env['GRAPHQL_URL'] ?? '',
   );
 
   // Method to get GraphQL client with optional token and branch headers
@@ -51,16 +51,16 @@ class GraphQLHelper {
       // }
 
       final Link link = HttpLink(
-        Config.graphql,
+        dotenv.env['GRAPHQL_URL'] ?? '',
         defaultHeaders: {
           ...(useToken
               ? {
                   'Authorization': 'Bearer ${auth.vars.value.token}',
                 }
               : {}),
-          ...(useBranch
+          ...(useBranch && branchCode != null
               ? {
-                  'x-client-code': branchCode!,
+                  'x-client-code': branchCode,
                 }
               : {}),
           ...headers,
@@ -108,8 +108,8 @@ class GraphQLHelper {
             BoolHelpers.dateGt(to: dueToRefreshToken) // > 25 minutes
         ) return; // debug mode
 
-    await FCMHelpers().getToken();
     await StorageController().setDeviceId();
+    await StorageController().updateFcmCredentials();
 
     final fetch = await run(
       AuthQuery.refreshToken,
@@ -155,7 +155,7 @@ class GraphQLHelper {
       // Print query
       if (showQuery || queryString.contains('mutation ')) {
         Logger().info({
-          'url': Config.graphql,
+          'url': dotenv.env['GRAPHQL_URL'],
           'query': queryString,
           'variables': variables
         }, title: 'query vars');
@@ -365,12 +365,14 @@ class GraphQLHelper {
 
       throw (rawException ?? {});
     } catch (e, i) {
+      if (loadingKey != null) loadingC.setFalse(loadingKey);
+
       if (![GetKeys.keyNoOpen, GetKeys.keyUnuthorization]
           .contains(e is Map ? e['message'] : '')) {
         await Sentry.captureException(
           {
             'payload': {
-              'url': Config.graphql,
+              'url': dotenv.env['GRAPHQL_URL'],
               'query': queryString,
               'variables': {
                 ...variables,
@@ -404,7 +406,7 @@ class GraphQLPlainHelper {
 
   // HTTP link for GraphQL client
   final HttpLink httpLink = HttpLink(
-    Config.graphql,
+    dotenv.env['GRAPHQL_URL'] ?? '',
   );
 
   // Method to get GraphQL client with optional token and branch headers
@@ -427,7 +429,7 @@ class GraphQLPlainHelper {
       // }
 
       final Link link = HttpLink(
-        Config.graphql,
+        dotenv.env['GRAPHQL_URL'] ?? '',
         defaultHeaders: {
           ...(useToken && storageC.getToken() != null
               ? {
@@ -616,7 +618,7 @@ class GraphQLPlainHelper {
       await Sentry.captureException(
         {
           'payload': {
-            'url': Config.graphql,
+            'url': dotenv.env['GRAPHQL_URL'],
             'query': queryString,
             'variables': {
               ...variables,

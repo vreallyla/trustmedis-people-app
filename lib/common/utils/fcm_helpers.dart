@@ -1,168 +1,130 @@
+import 'dart:convert';
+
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:get/get.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
-import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 import 'package:trustmedis_careezy/common/controllers/storage_controller.dart';
-import 'package:trustmedis_careezy/common/models/toast_message_model.dart';
+import 'package:trustmedis_careezy/common/utils/device_info_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
-import 'package:trustmedis_careezy/common/utils/toast_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/notification_helpers.dart';
 
-class FCMHelpers {
-  Future<void> checkPermissions() async {
-    // PermissionStatus status = await Permission.notification.request();
+// firebase background message handler
+@pragma('vm:entry-point')
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  Logger().info('A new messageopen app event was published');
+}
 
-    // if (status != PermissionStatus.granted) {
-    //   print('notification not allow');
-    // }
+@pragma('vm:entry-point')
+Future<void> _onFirebaseMessageTap({
+  required RemoteMessage message,
+  bool isTerminated = false,
+}) async {
+  Logger().info('A new messageopen app event was published');
 
-    final settings = await FirebaseMessaging.instance.requestPermission();
+  await NotificationHelpers().onTapNotification(
+    payload: message.data,
+    isTerminated: isTerminated,
+  );
+}
 
-    if (settings.authorizationStatus != AuthorizationStatus.authorized) {
-      // still didnot give access? just skip other parts. This user will not get notification anyway
-      Logger().info('no access permission!');
-    }
-  }
-
-  // TODO:: SHOW MESSAGE
-  Future<void> readInitMessage() async {
-    // Get any messages which caused the application to open from
-    // a terminated state.
-    RemoteMessage? initialMessage =
-        await FirebaseMessaging.instance.getInitialMessage();
-
-    // If the message also contains a data property with a "type" of "chat",
-    // navigate to a chat screen
-    if (initialMessage != null) {
-      Logger()
-          .info(initialMessage.notification!.title, title: 'read init message');
-    }
-  }
+class FcmHelpers {
+  final _fcm = FirebaseMessaging.instance;
 
   Future<bool> checkSupported() {
     return FirebaseMessaging.instance.isSupported();
   }
 
-  Future<void> getToken() async {
-    String? token;
-    await FirebaseMessaging.instance.getToken().then((e) {
-      Logger().info(e, title: 'fcm token credentials');
-      token = e;
-    });
-    await setToken(token);
+  void onInit() {
+    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   }
 
-  Future<void> setToken(String? token) async {
-    if (token is! String) Logger().error('FCM token invalid');
+  void onListener() async {
+    // on background message received
+    FirebaseMessaging.onMessageOpenedApp
+        .listen((message) => _onFirebaseMessageTap(message: message));
 
-    StorageController().setFcmCredentials(token!);
+    // when foreground message received then show notification w/ flutter local notification
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      RemoteNotification? notification = message.notification;
+      AndroidNotification? android = message.notification?.android;
 
-    // Logger().info(token, title: 'set fcm token');
+      // TODO:: IMPLEMENT IMAGE ON FLUTTER NOTIFICATION
+      // String? imageUrl = message.notification?.android?.imageUrl;
 
-    // if (StorageController().getBranch() == null ||
-    //     StorageController().getToken() == null) return;
-
-    // await GraphQLPlainHelper().run(
-    //   AuthQuery.fcmTokenCreate,
-    //   isMutate: true,
-    //   variables: {
-    //     "deviceId": StorageController().getDeviceId(),
-    //     "token": token,
-    //     "deviceInfo": await DeviceInfo.deviceName(),
-    //   },
-    // );
-  }
-
-  // TODO:: SAVE TOKEN TO LOCALSTORAGE
-  // TODO:: SAVE TOKEN TO DB
-  // TODO:: MAKE ERROR MESSAGE
-  void listenToken() async {
-    try {
-      FirebaseMessaging.instance.onTokenRefresh.listen((token) {
-        Logger().error(token, title: 'check token');
-        setToken(token);
-      });
-    } catch (e, trace) {
-      await Sentry.captureException(
-        e,
-        stackTrace: trace,
-      );
-      Logger().error(e.toString(), title: 'fcm errors');
-    }
-  }
-
-  // TODO:: SHOW MESSAGE
-  void listenMessage() {
-    // handle any interaction when the app is in the background via a
-    // Stream listener
-    // FirebaseMessaging.onMessageOpenedApp.listen(
-    //   (RemoteMessage message) async {
-    //     redirectToTransations(message.data);
-    //   },
-    // );
-
-    // FirebaseMessaging.onBackgroundMessage((message) async {
-    //   await Future.delayed(const Duration(milliseconds: 500));
-    //   redirectToTransations(message.data);
-    // });
-
-    FirebaseMessaging.onMessage.listen((message) async {
-      try {
-        Logger().info(message.data, title: 'params data');
-        if ([
-          'id',
-          'key',
-          'title',
-          'body',
-        ]
-            .where((key) => message.data.keys.where((e) => e == key).isEmpty)
-            .isNotEmpty) {
-          throw 'some params missing';
-        }
-        ToastHelpers().run(
-          ToastMessageModel(
-              message: message.data['body'],
-              title: message.data['title'],
-              typeMsg: getTypeToast(message.data['type'] ?? 'INFO'),
-              imgUrl: message.data['photoUrl'],
-              ms: 50000,
-              onTap: () => redirectToTransations(message.data)),
+      if (notification != null && android != null) {
+        flutterLocalNotificationsPlugin.show(
+          notification.hashCode,
+          notification.title,
+          notification.body,
+          NotificationDetails(
+            android: AndroidNotificationDetails(
+              channel.id,
+              channel.name,
+              channelDescription: channel.description,
+              color: Colors.blue,
+              playSound: true,
+              // icon: 'mipmap-mdpi/ic_lancher',
+            ),
+          ),
+          payload: jsonEncode(message.data),
         );
-      } catch (e, trace) {
-        await Sentry.captureException(
-          e,
-          stackTrace: trace,
-        );
-        Logger().error(e, title: 'fcm notif error');
       }
     });
+
+    // on terminated (app closed)
+    await FirebaseMessaging.instance
+        .getInitialMessage()
+        .then((RemoteMessage? message) async {
+      if (message == null) return;
+
+      return await _onFirebaseMessageTap(message: message, isTerminated: true);
+    });
   }
 
-  void redirectToTransations(Map<String, dynamic> message) {
-    final Map<String, String> params = message.keys.fold(
-        {},
-        (prev, key) => {
-              ...prev,
-              ...(['type', 'body', 'title', 'photoUrl']
-                      .where((element) => element == key)
-                      .isEmpty
-                  ? {key: message[key].toString()}
-                  : {})
-            });
+  Future<void> checkPermissions() async {
+    final settings = await FirebaseMessaging.instance.requestPermission();
 
-    Get.toNamed(RouteKeys().rFcm, parameters: params);
-  }
-
-  ToastMessageType getTypeToast(String type) {
-    if (["INFO", "SUCCESS", "DANGER"].where((key) => key == type).isEmpty) {
-      throw 'type not found on [getTypeToast]';
+    if (settings.authorizationStatus != AuthorizationStatus.authorized) {
+      // still didnot give access? just skip other parts. This user will not get notification anyway
+      Logger().info('notification not allow');
+      return;
     }
+  }
 
-    final Map<String, ToastMessageType> refs = {
-      'INFO': ToastMessageType.fcmInfo,
-      'SUCCESS': ToastMessageType.fcmSuccess,
-      'DANGER': ToastMessageType.fcmError
-    };
+  Future<String?> getFcmToken() async {
+    await _fcm.requestPermission();
+    final token = await _fcm.getToken();
+    Logger().info('FCM Token: $token');
 
-    return refs[type]!;
+    return token;
+  }
+
+  Future<void> initToken() async {
+    try {
+      final token = await getFcmToken();
+      final deviceId = await DeviceInfo.id();
+
+      // Handle null values by throwing an exception
+      if (token == null || deviceId == null) {
+        throw Exception('FCM token, device ID, or device name is null');
+      }
+
+      await StorageController().updateFcmCredentials();
+      await StorageController().setDeviceId();
+    } catch (e, i) {
+      Logger().error('fcm token init error');
+      // Send error to Sentry with device info and user info
+      await Sentry.captureException(
+        e,
+        stackTrace: i,
+        withScope: (scope) async {
+          scope.setContexts('Device Info', {
+            'deviceId': await DeviceInfo.id(),
+            'deviceName': await DeviceInfo.deviceName(),
+          });
+        },
+      );
+    }
   }
 }

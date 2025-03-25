@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
-import 'package:iconify_design/iconify_design.dart';
+
 import 'package:trustmedis_careezy/common/constants/assets.dart';
 import 'package:trustmedis_careezy/common/constants/keys.dart';
 import 'package:trustmedis_careezy/common/constants/loading_keys.dart';
+
 import 'package:trustmedis_careezy/common/constants/message.dart';
+
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
 import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
@@ -12,18 +15,18 @@ import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
 import 'package:trustmedis_careezy/common/controllers/storage_controller.dart';
 import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
 import 'package:trustmedis_careezy/common/models/role_model.dart';
+
 import 'package:trustmedis_careezy/common/queries/auth_query.dart';
 import 'package:trustmedis_careezy/common/queries/branch_query.dart';
-import 'package:trustmedis_careezy/common/utils/device_info_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/dialog_helpers.dart';
-import 'package:trustmedis_careezy/common/utils/fcm_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
+
 import 'package:trustmedis_careezy/common/widgets/bottom_sheets/bottom_sheet_otp.dart';
-import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
-import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
 import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
+import 'package:trustmedis_careezy/common/utils/device_info_helpers.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 class AuthController extends GetxController {
   final onboardingCarouselIndex = 0.obs;
@@ -123,7 +126,7 @@ class AuthController extends GetxController {
       // exc: check branch code valid
       final String branchCode = branch.value;
 
-      await FCMHelpers().getToken();
+      await StorageController().updateFcmCredentials();
       await StorageController().setDeviceId();
 
       // graphql vars
@@ -179,6 +182,19 @@ class AuthController extends GetxController {
         // create datetime of last request jwt
         StorageController().setLastReqJwt();
 
+        await Sentry.configureScope((scope) {
+          scope.setUser(SentryUser(
+            id: employeeId.toString(),
+            name: name,
+            email: emailR,
+            data: {
+              'Branch': branchCode,
+              'Url Endpoint': dotenv.env['GRAPHQL_URL'] ?? '',
+            },
+            ipAddress: "{{auto}}",
+          ));
+        });
+
         credential.setAuth(
           token: token,
           employeeId: employeeId,
@@ -201,8 +217,9 @@ class AuthController extends GetxController {
 
       DialogHelpers().run(
         DialogMessageModel(
-          message: 'Mulai eksplorasi Trustmedis People.',
-          title: 'Anda Berhasil Masuk',
+          message:
+              'Sekarang Anda dapat menikmati semua fitur untuk pekerjaan sehari-hari Anda.',
+          title: 'Berhasil Masuk',
           typeMsg: DialogMessageType.success,
           canClose: false,
           buttonChild: const Row(
@@ -210,17 +227,9 @@ class AuthController extends GetxController {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               MText(
-                text: 'Mulai Sekarang',
+                text: 'Mulai',
                 color: Colors.white,
               ),
-              MSpacingGap(
-                symmetric: MSpacingType.horizontal,
-                level: SpacingLevel.l1,
-              ),
-              IconifyIcon(
-                icon: 'tabler:arrow-right',
-                color: Colors.white,
-              )
             ],
           ),
           onConfirmed: () {

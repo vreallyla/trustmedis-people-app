@@ -7,7 +7,6 @@ import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
 import 'package:trustmedis_careezy/common/queries/transactions/requests/r_forgot_attend_query.dart';
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
-import 'package:trustmedis_careezy/common/utils/log.dart';
 
 class ForgotAttendReqDetailController extends GetxController {
   final loading = true.obs;
