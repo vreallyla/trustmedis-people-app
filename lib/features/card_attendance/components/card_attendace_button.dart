@@ -45,11 +45,13 @@ class CardAttendanceButton extends StatelessWidget {
             borderRadius:
                 BorderRadius.circular(4), // Rounded corners for button
           ),
-          child: const Center(
-            child: MText(
-              text: 'Masuk',
-              level: MTextLevel.md,
-              color: Colors.white,
+          child: Center(
+            child: Obx(
+              () => MText(
+                text: c.alreadyCheckin.value ? 'Keluar' : 'Masuk',
+                level: MTextLevel.md,
+                color: Colors.white,
+              ),
             ),
           ),
         ),
