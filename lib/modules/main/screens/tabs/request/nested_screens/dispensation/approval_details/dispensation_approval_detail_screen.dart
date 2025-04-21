@@ -66,7 +66,10 @@ class DispensationApprovalDetailScreen extends StatelessWidget {
               date: c.DispensationDetails['date'],
               countHour: kTotalHours,
               description: c.DispensationDetails[DispensationVars.description],
-              comment: c.details[DispensationVars.comment],
+              comment: c.DispensationDetails[DispensationVars.status] ==
+                      'CANCELLED'
+                  ? c.DispensationDetails[DispensationVars.cancellationReason]
+                  : c.details[DispensationVars.comment],
               status: c.details[DispensationVars.status],
               startDate: kStartDate,
               endDate: kEndDate,

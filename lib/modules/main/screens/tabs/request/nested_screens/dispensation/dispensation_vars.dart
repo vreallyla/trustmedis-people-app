@@ -34,6 +34,9 @@ class DispensationVars {
   static String titleForm1 = 'Data Karyawan';
   static String editTitle = 'Edit Dispensasi';
 
+  static String cancellationReason = 'cancellationReason';
+
+
   // form name
   static String employeeCode = 'pegawaiNomor';
   static String employeeName = 'pegawaiNama';

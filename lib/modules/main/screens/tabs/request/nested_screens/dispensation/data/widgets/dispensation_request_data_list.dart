@@ -45,7 +45,7 @@ class _DispensationRequestDataListState
         initGroupMonthYear: c.groupMonthYear.value,
         queryGraphQL: RDispensationQuery.reqList,
         statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
-        categoryOpts: DataListWithDateAndCategoryFilterVars.categoryOpts,
+        categoryOpts: DataListWithDateAndCategoryFilterVars.categoryWithCanceledOpts,
       ),
     );
   }
