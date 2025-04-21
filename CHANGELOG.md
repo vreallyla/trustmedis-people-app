@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 - Overwrite Package Name, Name App, dan Generate Keystore [16294](https://redmine.trustmedis.net/issues/16294)
 - Implementasi env Management & Init Firebase Credential [16296](https://redmine.trustmedis.net/issues/16296)
 - Edit Pengajuan Dispensasi [16799](https://redmine.trustmedis.net/issues/16799)
+- Pembatalan Pengajuan Dispensasi [16802](https://redmine.trustmedis.net/issues/16802)
 
 ### Changed
 

@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
-import 'package:trustmedis_careezy/common/utils/error_helpers.dart';
+
 import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_submit_form.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/req_details/dispensation_req_detail_controller.dart';
@@ -27,7 +27,8 @@ class DispensationReqDetailScreen extends StatelessWidget {
                   isBackDisabled: !['PENDING', 'APPROVED']
                       .contains(c.details[DispensationVars.status]),
                   onSubmit: c.onEdit,
-                  onBack: ErrorHelpers().toComingSoon,
+                  onBack: c.onOpenCancelFormBottomSheet,
+
                   textSubmit: 'Ubah',
                   textBack: 'Batalkan',
                   isBackLoading: false, // TODO:: add state loading
@@ -51,7 +52,9 @@ class DispensationReqDetailScreen extends StatelessWidget {
           final kDate = c.details[DispensationVars.date];
 
           final kDesc = c.details[DispensationVars.description];
-          final kComment = c.details[DispensationVars.comment];
+          final kComment = kStatus == 'CANCELLED'
+              ? c.details[DispensationVars.cancellationReason]
+              : c.details[DispensationVars.comment];
 
           final isDayType = kType == 'Harian';
           final kStartDate = c.details[DispensationVars.startDate];

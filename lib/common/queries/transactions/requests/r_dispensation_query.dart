@@ -105,6 +105,7 @@ abstract class RDispensationQuery {
         approvals(filter: { isActive: { is: true } }, sorting: []) {
           comment
         }
+        cancellationReason
         createdAt
         createdBy
         date
@@ -164,6 +165,7 @@ abstract class RDispensationQuery {
           id
           isActive
           startHour
+          cancellationReason
           status
           updatedAt
           updatedBy
@@ -222,5 +224,13 @@ abstract class RDispensationQuery {
       id
     }
   }
+  """;
+
+  static String cancelReq = r"""
+    mutation CancelDispensationRequest($input: CancelDispensationRequestInput!) {
+      cancelDispensationRequest(input: $input) {
+        id
+      }
+    }
   """;
 }
