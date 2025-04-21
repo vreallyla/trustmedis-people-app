@@ -8,9 +8,11 @@ import 'package:trustmedis_careezy/common/queries/transactions/requests/r_dispen
 
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/dispensation_vars.dart';
 
 class DispensationReqDetailController extends GetxController {
   final loading = true.obs;
+  final id = Get.parameters['id'];
 
   final gql = GraphQLHelper();
 
@@ -46,7 +48,7 @@ class DispensationReqDetailController extends GetxController {
   }
 
   void runInterval() {
-    dateInterval = Timer.periodic(const Duration(seconds: 12), (_) {
+    dateInterval = Timer.periodic(const Duration(seconds: 20), (_) {
       getDetails(withLoading: false);
     });
   }
@@ -94,5 +96,12 @@ class DispensationReqDetailController extends GetxController {
     if (vars['checkin_map'] == null) return throw 'map is null';
 
     return {'map': vars['checkin_map']!, 'loc': getLoc.detail.title};
+  }
+
+  void onEdit() async {
+    if (details[DispensationVars.status] != 'PENDING') return;
+    if (dateInterval != null) dateInterval!.cancel();
+    await Get.toNamed(RouteKeys().dispensationEdit.replaceAll(':id', id ?? ''));
+    runInterval();
   }
 }

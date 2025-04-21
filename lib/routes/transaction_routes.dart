@@ -10,6 +10,7 @@ import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_scr
 import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_screens/shift_switch_approval/shift_switch_approval_detail_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/approval_details/dispensation_approval_detail_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/data/dispensation_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/edit/dispensation_edit_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/new/dispensation_new_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/req_details/dispensation_req_detail_screen.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/approval_details/forgot_attend_approval_detail_screen.dart';
@@ -95,6 +96,10 @@ class TransactionRoutes {
         GetPage(
           name: keys.dispensationDetails,
           page: () => const DispensationReqDetailScreen(),
+        ),
+        GetPage(
+          name: keys.dispensationEdit,
+          page: () => const DispensationEditScreen(),
         ),
         GetPage(
           name: keys.dispensationApprovalDetails,

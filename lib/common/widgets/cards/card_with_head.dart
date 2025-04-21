@@ -7,8 +7,9 @@ import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
 import 'package:trustmedis_careezy/styles/m_colors.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-final List<Color> headVariantGreen = [MColors.greenIHC.l7, MColors.greenIHC.l6];
-final List<Color> headVariantGrey = [MColors.grey.l6, MColors.grey.l4];
+final List<Color> headVariantGreen = [MColors.greenIHC.l6, MColors.greenIHC.l6];
+final List<Color> headVariantBlue = [MColors.blueIHC.l6, MColors.blueIHC.l6];
+final List<Color> headVariantGrey = [MColors.grey.l6, MColors.grey.l6];
 final List<Color> headVariantTosca = [
   const Color(0xFF15AABF),
   const Color(0xFF38D9A9),

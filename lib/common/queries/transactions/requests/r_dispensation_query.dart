@@ -111,7 +111,9 @@ abstract class RDispensationQuery {
         endDate
         startDate
         description
+        dispensationId
         dispensation {
+          id
           name
           type
         }
@@ -209,5 +211,16 @@ abstract class RDispensationQuery {
           totalCount
         }
       }
+  """;
+
+  static String update = r"""
+  mutation UpdateDispensationRequest(
+    $id: ID!
+    $update: DispensationRequestInput!
+  ) {
+    updateDispensationRequest(input: { id: $id, update: $update }) {
+      id
+    }
+  }
   """;
 }
