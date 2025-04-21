@@ -14,6 +14,7 @@ class ScaffoldTransaction extends StatelessWidget {
   const ScaffoldTransaction({
     super.key,
     this.onPlusPressed,
+    this.onEditPressed,
     this.onRefresh,
     this.withoutPaddingVertical = false,
     required this.title,
@@ -25,6 +26,7 @@ class ScaffoldTransaction extends StatelessWidget {
   });
 
   final String title;
+  final void Function()? onEditPressed;
   final Color? bgColor;
   final void Function()? onPlusPressed;
   final Future<void> Function()? onRefresh;
@@ -65,7 +67,7 @@ class ScaffoldTransaction extends StatelessWidget {
             height: 80,
             decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [const Color(0xFF495ED5), MColors.blueIHC.l6],
+                  colors: [MColors.blueIHC.l6, MColors.blueIHC.l8],
                   begin: Alignment.centerRight,
                   end: Alignment.centerLeft,
                 ),
@@ -93,30 +95,47 @@ class ScaffoldTransaction extends StatelessWidget {
                   ),
                 ),
                 // TITLE
-                MSpacingSide(
-                  bottomLevel: SpacingLevel.l2_5,
-                  child: MText(
-                    text: title,
-                    color: Colors.white,
-                    isBold: true,
-                    align: TextAlign.center,
+                Expanded(
+                  child: MSpacingSide(
+                    bottomLevel: SpacingLevel.l2_5,
+                    child: MText(
+                      text: title,
+                      color: Colors.white,
+                      isBold: true,
+                      align: TextAlign.center,
+                    ),
                   ),
                 ),
                 // PLUS BUTTON
-                (onPlusPressed != null)
-                    ? IconButton(
-                        onPressed: handdlePlusPressed,
-                        padding: EdgeInsets.only(
-                            bottom: spacingList[SpacingLevel.l1_5]!),
-                        icon: const IconifyIcon(
-                          icon: 'tabler:plus',
-                          size: 24,
-                          color: Colors.white,
-                        ),
-                      )
-                    : SizedBox(
-                        width: spacingList[SpacingLevel.l6]!,
-                      ),
+                if (onPlusPressed != null)
+                  IconButton(
+                    onPressed: handdlePlusPressed,
+                    padding: EdgeInsets.only(
+                        bottom: spacingList[SpacingLevel.l1_5]!),
+                    icon: const IconifyIcon(
+                      icon: 'tabler:plus',
+                      size: 24,
+                      color: Colors.white,
+                    ),
+                  ),
+
+                // EDIT BUTTON
+                if (onEditPressed != null)
+                  IconButton(
+                    onPressed: onEditPressed,
+                    padding: EdgeInsets.only(
+                        bottom: spacingList[SpacingLevel.l1_5]!),
+                    icon: const IconifyIcon(
+                      icon: 'tabler:edit',
+                      size: 24,
+                      color: Colors.white,
+                    ),
+                  ),
+
+                if (onEditPressed == null && onPlusPressed == null)
+                  SizedBox(
+                    width: spacingList[SpacingLevel.l6]!,
+                  ),
               ],
             ),
           ),

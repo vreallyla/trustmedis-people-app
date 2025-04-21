@@ -100,14 +100,21 @@ class DispensationDataController extends GetxController {
     );
 
     final dispen = dt['dispensation'] ?? {};
-    final startDayDate =
-        dt['startDate'] is String ? dt['startDate'].split('-')[2] : '';
+    String? startDayDate =
+        dt['startDate'] == dt['endDate'] || dt['startDate'] is! String
+            ? null
+            : (dt['startDate'].split('-')[2]);
+
+    if (startDayDate != null) {
+      startDayDate =
+          startDayDate[0] == '0' ? startDayDate.substring(1) : startDayDate;
+    }
 
     return DataListWithDateAndCategoryFilterRowModel(
       title: dispen['name'] is String ? dispen['name'] : "tidak ada keterangan",
       subtitle1: dispen['type'] == 'Harian'
           ? dt['startDate'] != null && dt['endDate'] != null
-              ? '${startDayDate[0] == '0' ? startDayDate.substring(1) : startDayDate}-${getCurrentDate(date: dt['endDate'] is String ? DateTime.parse(dt['endDate']) : null).split(', ')[1]}'
+              ? '${startDayDate != null ? '$startDayDate-' : ''}${getCurrentDate(date: dt['endDate'] is String ? DateTime.parse(dt['endDate']) : null).split(', ')[1]}'
               : 'Tanggal belum diset'
           : dt['date'] is String
               ? getCurrentDate(date: DateTime.parse(dt['date'])).split(', ')[1]
@@ -174,15 +181,21 @@ class DispensationDataController extends GetxController {
     final request = dt['dispensationRequest'] ?? {};
     final employee = request['employee'] ?? {};
     final dispensation = request['dispensation'] ?? {};
-    final startDayDate = request['startDate'] is String
-        ? request['startDate'].split('-')[2]
-        : '';
+    String? startDayDate = request['startDate'] == request['endDate'] ||
+            request['startDate'] is! String
+        ? null
+        : (request['startDate'].split('-')[2]);
+
+    if (startDayDate != null) {
+      startDayDate =
+          startDayDate[0] == '0' ? startDayDate.substring(1) : startDayDate;
+    }
 
     return DataListWithDateAndCategoryFilterRowModel(
       title: employee['pegawaiNama'] ?? 'Pegawai tidak diketahui',
       subtitle1: dispensation['type'] == 'Harian'
           ? request['startDate'] != null && request['endDate'] != null
-              ? '${startDayDate[0] == '0' ? startDayDate.substring(1) : startDayDate}-${getCurrentDate(date: DateTime.parse(request['endDate'])).split(', ')[1]}'
+              ? '${startDayDate != null ? '$startDayDate-' : ''}${getCurrentDate(date: request['endDate'] is String ? DateTime.parse(request['endDate']) : null).split(', ')[1]}'
               : 'Tanggal belum diset'
           : request['date'] is String
               ? getCurrentDate(date: DateTime.parse(request['date']))

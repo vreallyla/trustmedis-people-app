@@ -16,6 +16,9 @@ class ButtonBackOrSubmitForm extends StatelessWidget {
     this.textBack = 'Batal',
     this.withoutHorizontalPadding = false,
     this.isDanger = false,
+    this.isSubmitDisabled = false,
+    this.isBackLoading = false,
+    this.isBackDisabled = false,
   });
 
   final void Function()? onBack;
@@ -25,12 +28,23 @@ class ButtonBackOrSubmitForm extends StatelessWidget {
   final bool isLoading;
   final bool withoutHorizontalPadding;
   final bool isDanger;
+  final bool isBackLoading;
+  final bool isSubmitDisabled;
+  final bool isBackDisabled;
 
   @override
   Widget build(BuildContext context) {
     void runSubmit() {
-      if (onSubmit == null) return ErrorHelpers().toComingSoon();
+      if (isSubmitDisabled || isLoading || onSubmit == null) {
+        return ErrorHelpers().toComingSoon();
+      }
       onSubmit!();
+    }
+
+    void runBack() {
+      if (isBackDisabled || isLoading || isBackLoading) return;
+      if (onBack == null) return Get.back();
+      onBack!();
     }
 
     return Container(
@@ -47,9 +61,10 @@ class ButtonBackOrSubmitForm extends StatelessWidget {
           Expanded(
             child: ButtonBorder(
               textButton: textBack,
-              onPressed: onBack ?? Get.back,
+              onPressed: runBack,
               level: ButtonLevel.md,
-              isDisabled: isLoading,
+              isDisabled: isBackDisabled || isLoading,
+              isLoading: isBackLoading,
             ),
           ),
           const MSpacingGap(
@@ -63,6 +78,7 @@ class ButtonBackOrSubmitForm extends StatelessWidget {
               onPressed: runSubmit,
               level: ButtonLevel.md,
               isLoading: isLoading,
+              isDisabled: isBackLoading || isSubmitDisabled,
             ),
           ),
         ],

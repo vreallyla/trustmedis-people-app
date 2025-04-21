@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 - Initial release from update HRIS IHC release [v1.21.13](https://gitlab.trustmedis.com/trustmedis/engineering/cloud-hospital/hris-mobile/-/releases/1.21.13)
 - Overwrite Package Name, Name App, dan Generate Keystore [16294](https://redmine.trustmedis.net/issues/16294)
 - Implementasi env Management & Init Firebase Credential [16296](https://redmine.trustmedis.net/issues/16296)
+- Edit Pengajuan Dispensasi [16799](https://redmine.trustmedis.net/issues/16799)
 
 ### Changed
 

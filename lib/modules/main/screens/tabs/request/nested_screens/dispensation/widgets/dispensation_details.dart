@@ -64,7 +64,7 @@ class DispensationDetails extends StatelessWidget {
         children: [
           // DATA DETAILS
           CardWithHead(
-            titleBgGradients: headVariantTosca,
+            titleBgGradients: headVariantBlue,
             title: 'Detil Pengajuan',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

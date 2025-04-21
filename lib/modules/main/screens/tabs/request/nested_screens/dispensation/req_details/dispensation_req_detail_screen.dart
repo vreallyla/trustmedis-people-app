@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/error_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_submit_form.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/req_details/dispensation_req_detail_controller.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/dispensation_vars.dart';
@@ -16,6 +18,21 @@ class DispensationReqDetailScreen extends StatelessWidget {
     return ScaffoldTransaction(
         onRefresh: () async => await c.getDetails(),
         title: "Detil ${DispensationVars.title}",
+        foot: Obx(
+          () => c.loading.value
+              ? const SizedBox()
+              : ButtonBackOrSubmitForm(
+                  isSubmitDisabled:
+                      c.details[DispensationVars.status] != 'PENDING',
+                  isBackDisabled: !['PENDING', 'APPROVED']
+                      .contains(c.details[DispensationVars.status]),
+                  onSubmit: c.onEdit,
+                  onBack: ErrorHelpers().toComingSoon,
+                  textSubmit: 'Ubah',
+                  textBack: 'Batalkan',
+                  isBackLoading: false, // TODO:: add state loading
+                ),
+        ),
         child: Obx(() {
           final kStartHours = c.details[DispensationVars.startHour] != null
               ? parseTimeOfDay(c.details[DispensationVars.startHour])
