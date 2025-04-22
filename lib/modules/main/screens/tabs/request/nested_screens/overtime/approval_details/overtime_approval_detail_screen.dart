@@ -18,14 +18,20 @@ class OvertimeApprovalDetailScreen extends StatelessWidget {
       onRefresh: () async => await c.getDetails(),
       title: "Detil ${OvertimeVars.title}",
       foot: Obx(
-        () => c.loading.value || c.isConfirmed.value
-            ? const SizedBox()
-            : ButtonBackOrSubmitForm(
-                onSubmit: () => c.onOpenForm(OvertimeApprovalStatus.approved),
-                onBack: () => c.onOpenForm(OvertimeApprovalStatus.rejected),
-                textSubmit: 'Disetujui',
-                textBack: 'Ditolak',
-              ),
+        () {
+          final isCancelled = c.details[OvertimeVars.status] == 'CANCELLED';
+
+          return c.loading.value
+              ? const SizedBox()
+              : ButtonBackOrSubmitForm(
+                  onSubmit: () => c.onOpenForm(OvertimeApprovalStatus.approved),
+                  onBack: () => c.onOpenForm(OvertimeApprovalStatus.rejected),
+                  textSubmit: 'Disetujui',
+                  textBack: 'Ditolak',
+                  isBackDisabled: isCancelled,
+                  isSubmitDisabled: isCancelled,
+                );
+        },
       ),
       child: const OvertimeApprovalDetails(),
     );

@@ -40,7 +40,7 @@ class _OvertimeRequestDataListState extends State<OvertimeRequestDataList> {
         initGroupMonthYear: c.groupMonthYear.value,
         queryGraphQL: ROvertimeQuery.reqList,
         statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
-        categoryOpts: DataListWithDateAndCategoryFilterVars.categoryOpts,
+        categoryOpts: DataListWithDateAndCategoryFilterVars.categoryWithCanceledOpts,
       ),
     );
   }

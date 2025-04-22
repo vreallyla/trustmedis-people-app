@@ -15,6 +15,7 @@ abstract class RDispensationQuery {
           date
           description
           dispensationId
+          cancellationReason
           dispensation{
             name
             type
@@ -55,6 +56,8 @@ abstract class RDispensationQuery {
         createdBy
         dateApproval
         dispensationRequest {
+          cancellationReason
+          status
           employee {
             pegawaiNama
           }
@@ -91,6 +94,17 @@ abstract class RDispensationQuery {
     }
   """;
 
+  static String update = r"""
+  mutation UpdateDispensationRequest(
+    $id: ID!
+    $update: DispensationRequestInput!
+  ) {
+    updateDispensationRequest(input: { id: $id, update: $update }) {
+      id
+    }
+  }
+""";
+
   static String approve = r"""
     mutation ApproveDispensationRequest($input: DispensationApprovalInput!) {
       approveDispensationRequest(input: $input) {
@@ -112,11 +126,11 @@ abstract class RDispensationQuery {
         endDate
         startDate
         description
-        dispensationId
         dispensation {
           id
           name
           type
+          balance
         }
         employee {
           pegawaiNama
@@ -129,6 +143,14 @@ abstract class RDispensationQuery {
         status
         updatedAt
         updatedBy
+      }
+    }
+  """;
+
+  static String cancelReq=r"""
+    mutation CancelDispensationRequest($input: CancelDispensationRequestInput!) {
+      cancelDispensationRequest(input: $input) {
+        id
       }
     }
   """;
@@ -213,24 +235,5 @@ abstract class RDispensationQuery {
           totalCount
         }
       }
-  """;
-
-  static String update = r"""
-  mutation UpdateDispensationRequest(
-    $id: ID!
-    $update: DispensationRequestInput!
-  ) {
-    updateDispensationRequest(input: { id: $id, update: $update }) {
-      id
-    }
-  }
-  """;
-
-  static String cancelReq = r"""
-    mutation CancelDispensationRequest($input: CancelDispensationRequestInput!) {
-      cancelDispensationRequest(input: $input) {
-        id
-      }
-    }
   """;
 }

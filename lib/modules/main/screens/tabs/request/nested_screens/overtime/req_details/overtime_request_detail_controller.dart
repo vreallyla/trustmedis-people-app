@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:trustmedis_careezy/common/constants/keys.dart';
+import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
 import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/constants/assets.dart';
@@ -16,8 +18,10 @@ import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
 
 import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
+import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/data/overtime_data_controller.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/overtime_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/req_details/widgets/overtime_cancel_form_bottom_sheet.dart';
 
 class OvertimeReqDetailController extends GetxController {
   final loading = true.obs;
@@ -26,6 +30,11 @@ class OvertimeReqDetailController extends GetxController {
   final String? id = Get.parameters['id'];
 
   final dataC = Get.find<OvertimeDataController>();
+
+    final formHelpers = FormHelpers(formData: {
+    OvertimeVars.cancellationReason: TextEditingController().obs,
+  });
+
 
   final gql = GraphQLHelper();
 
@@ -224,5 +233,74 @@ class OvertimeReqDetailController extends GetxController {
     if (dateInterval != null) dateInterval!.cancel();
     await Get.toNamed(RouteKeys().overtimeEdit.replaceAll(':id', id ?? ''));
     runInterval();
+  }
+
+  void onOpenCancelFormBottomSheet() {
+    formHelpers.formData[OvertimeVars.cancellationReason].value.text = '';
+
+    Get.bottomSheet(
+      const OvertimeCancelFormBottomSheet(),
+      isScrollControlled: true,
+    );
+  }
+
+  void onCancel() async {
+    final kDesc = OvertimeVars.cancellationReason;
+    closeKeyboard();
+    if (!formHelpers.isValidateValid()) return;
+
+    loadingCancel.value = true;
+    Get.back();
+
+    try {
+      final fetch = await gql.run(
+        ROvertimeQuery.cancelReq,
+        showError: false,
+        isMutate: true,
+        variables: {
+          'input': {
+            'overtimeRequestID': id,
+            kDesc: formHelpers.getTextController(kDesc).text,
+          }
+        },
+      );
+
+      if (fetch is! Map || fetch == null || fetch.keys.isEmpty) return;
+
+      if (fetch['__typename'] != 'OvertimeRequest') {
+        Get.offNamed(RouteKeys().errorNotFound);
+        return;
+      }
+
+      if (dataC.listCategory.value ==
+          DataListWithDateAndCategoryFilterVars.statusRowAll) {
+        dataC.listCategory.value =
+            DataListWithDateAndCategoryFilterVars.statusRowCancel;
+      } else {
+        dataC.listCategory.value =
+            DataListWithDateAndCategoryFilterVars.statusRowAll;
+      }
+
+      dialogC.add(const DialogMessageModel(
+        title: 'Pembatalan Berhasil',
+        message: 'Pengajuan Lembur berhasil dibatalkan',
+        typeMsg: DialogMessageType.success,
+      ));
+
+      await getDetails();
+    } catch (_) {
+      if (GetKeys.checkError(_)) return;
+
+      String defaultMsg = 'Pembatalan Lembur Anda gagal. Silakan coba lagi.';
+
+      dialogC.add(DialogMessageModel(
+        message: _ is Map ? _['message'] ?? defaultMsg : defaultMsg,
+        title: 'Pembatalan Gagal',
+        typeMsg: DialogMessageType.error,
+        iconSvgPath: Assets.dialogRemove,
+      ));
+    } finally {
+      loadingCancel.value = false;
+    }
   }
 }

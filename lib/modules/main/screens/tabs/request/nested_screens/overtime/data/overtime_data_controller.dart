@@ -119,7 +119,9 @@ class OvertimeDataController extends GetxController {
 
     if (status != null) {
       vars = {
-        'status': {'eq': status}
+        'overtimeRequest': {
+          'status': {'eq': status}
+        },
       };
     }
 
@@ -152,13 +154,13 @@ class OvertimeDataController extends GetxController {
 
   DataListWithDateAndCategoryFilterRowModel onApprovalRow(
       i, Map<String, dynamic> dt) {
-    String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
-      dt['status'],
-    );
-
     final employee = ((dt['overtimeRequest'] ?? {})['employee'] ?? {});
     final request = dt['overtimeRequest'] ?? {};
     final overtime = (request['overtime'] ?? {});
+
+    String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
+      request['status'],
+    );
 
     /// Calculates the total hours between the start and end times.
     /// Updates the total hours in the form.

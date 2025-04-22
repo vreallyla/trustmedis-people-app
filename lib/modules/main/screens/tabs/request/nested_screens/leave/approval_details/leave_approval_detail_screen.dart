@@ -27,18 +27,24 @@ class LeaveApprovalDetailScreen extends StatelessWidget {
     return ScaffoldTransaction(
       onRefresh: () async => await c.getDetails(),
       title: "Detil ${LeaveVars.title}",
-      foot: Obx(
-        () => c.loading.value || c.isConfirmed.value
+      foot: Obx(() {
+        final isCancelled = c.LeaveDetails[LeaveVars.status] == 'CANCELLED';
+
+        return c.loading.value || c.isConfirmed.value
             ? const SizedBox()
             : ButtonBackOrSubmitForm(
                 onSubmit: () => c.onOpenForm(LeaveApprovalStatus.approved),
                 onBack: () => c.onOpenForm(LeaveApprovalStatus.rejected),
                 textSubmit: 'Disetujui',
                 textBack: 'Ditolak',
-              ),
-      ),
+                isBackDisabled: isCancelled,
+                isSubmitDisabled: isCancelled,
+              );
+      }),
       child: Obx(
         () {
+          final isCancelled = c.LeaveDetails[LeaveVars.status] == 'CANCELLED';
+
           return LeaveDetails(
             isLoading: c.loading.value,
             employeeCode: c.employeeDetails[LeaveVars.employeeCode],
@@ -52,8 +58,10 @@ class LeaveApprovalDetailScreen extends StatelessWidget {
                 .toList(),
             countDate: c.LeaveDetails['actualTotalDays'].toString(),
             description: c.LeaveDetails[LeaveVars.description],
-            comment: c.details[LeaveVars.comment],
-            status: c.details[LeaveVars.status],
+            comment: isCancelled
+                ? c.LeaveDetails[LeaveVars.cancellationReason]
+                : c.details[LeaveVars.comment],
+            status: c.LeaveDetails[LeaveVars.status],
             fileImage: c.LeaveDetails['file'] == null
                 ? null
                 : InputFilesModel(
@@ -62,52 +70,53 @@ class LeaveApprovalDetailScreen extends StatelessWidget {
                     url: c.LeaveDetails['file']['pathUrl'],
                     value: c.LeaveDetails['file']['id']),
             cardOthers: [
-              CardWithHead(
-                titleBgGradients: headVariantGreen,
-                title: 'Pilih Pegawai Pengganti',
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // START: OVERTIME TYPE INPUT COMBOBOX
-                    if (!c.isConfirmed.value)
-                      InputComboBox(
-                        label: LeaveLabel.employeeId,
-                        isSmall: true,
-                        withoutEnterSpace: true,
-                        name: LeaveVars.employeeId,
-                        placeholder: 'Pilih Pegawai',
-                        formHelpers: c.formHelpers,
-                        values: c.formHelpers
-                            .getComboBoxValues(LeaveVars.employeeId),
-                        onFilter: (q, __) async {
-                          return ComboBoxModel.parseFromMap(
-                              valueKey: 'id',
-                              labelKey: 'pegawaiNama',
-                              data: await c.fetchEmployees(q));
-                        },
-                      ),
-                    if (!c.isConfirmed.value)
-                      MSpacingSide(
-                        bottomLevel: SpacingLevel.l0_5,
-                        child: MText(
-                          text: 'Optional',
-                          level: MTextLevel.md,
-                          color: MColors.grey.l6,
+              if (!isCancelled)
+                CardWithHead(
+                  titleBgGradients: headVariantGreen,
+                  title: 'Pilih Pegawai Pengganti',
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // START: OVERTIME TYPE INPUT COMBOBOX
+                      if (!c.isConfirmed.value)
+                        InputComboBox(
+                          label: LeaveLabel.employeeId,
+                          isSmall: true,
+                          withoutEnterSpace: true,
+                          name: LeaveVars.employeeId,
+                          placeholder: 'Pilih Pegawai',
+                          formHelpers: c.formHelpers,
+                          values: c.formHelpers
+                              .getComboBoxValues(LeaveVars.employeeId),
+                          onFilter: (q, __) async {
+                            return ComboBoxModel.parseFromMap(
+                                valueKey: 'id',
+                                labelKey: 'pegawaiNama',
+                                data: await c.fetchEmployees(q));
+                          },
                         ),
-                      ),
-                    if (c.isConfirmed.value)
-                      CardRowDetail(
-                        withDivider: false,
-                        label: LeaveLabel.employeeId,
-                        value: (c.LeaveDetails['responsibleEmployee'] ??
-                                {})['pegawaiNama'] ??
-                            '-',
-                      ),
+                      if (!c.isConfirmed.value)
+                        MSpacingSide(
+                          bottomLevel: SpacingLevel.l0_5,
+                          child: MText(
+                            text: 'Optional',
+                            level: MTextLevel.md,
+                            color: MColors.grey.l6,
+                          ),
+                        ),
+                      if (c.isConfirmed.value)
+                        CardRowDetail(
+                          withDivider: false,
+                          label: LeaveLabel.employeeId,
+                          value: (c.LeaveDetails['responsibleEmployee'] ??
+                                  {})['pegawaiNama'] ??
+                              '-',
+                        ),
 
-                    // END: OVERTIME TYPE INPUT COMBOBOX
-                  ],
-                ),
-              )
+                      // END: OVERTIME TYPE INPUT COMBOBOX
+                    ],
+                  ),
+                )
             ],
           );
         },

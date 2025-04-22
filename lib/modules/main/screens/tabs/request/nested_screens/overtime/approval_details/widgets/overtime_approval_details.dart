@@ -8,6 +8,7 @@ import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_scre
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/overtime_vars.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/req_details/widgets/overtime_comment_bottom_sheet.dart';
 
 class OvertimeApprovalDetails extends StatelessWidget {
   const OvertimeApprovalDetails({super.key});
@@ -90,16 +91,42 @@ class OvertimeApprovalDetails extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // STATUS
-                  CardRowDetail(
-                    label: OvertimeLabel.status,
-                    child: SizedBox(
-                      width: 112,
-                      child: BadgeRoundWithOpts(
-                        statusOpts:
-                            DataListWithDateAndCategoryFilterVars.statusOpts,
-                        statusValue: DataListWithDateAndCategoryFilterVars
-                            .getStatusLabel(
-                          c.details[OvertimeVars.status],
+                  InkWell(
+                    onTap: () {
+                      final status = c.details[OvertimeVars.status];
+
+                      final bool isPending =
+                          DataListWithDateAndCategoryFilterVars.getStatusQuery(
+                                  DataListWithDateAndCategoryFilterVars
+                                      .statusRowPending) ==
+                              status;
+
+                      if (isPending) return;
+
+                      Get.bottomSheet(
+                        OvertimeCommentBottomSheet(
+                          status:
+                              DataListWithDateAndCategoryFilterVars.getLabel(
+                            status ?? '',
+                          ),
+                          comment: status == 'CANCELLED'
+                              ? c.details[OvertimeVars.cancellationReason]
+                              : (c.approvalDetails)[0]?['comment'],
+                        ),
+                        isScrollControlled: true,
+                      );
+                    },
+                    child: CardRowDetail(
+                      label: OvertimeLabel.status,
+                      child: SizedBox(
+                        width: 112,
+                        child: BadgeRoundWithOpts(
+                          statusOpts:
+                              DataListWithDateAndCategoryFilterVars.statusOpts,
+                          statusValue: DataListWithDateAndCategoryFilterVars
+                              .getStatusLabel(
+                            c.details[OvertimeVars.status],
+                          ),
                         ),
                       ),
                     ),
