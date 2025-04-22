@@ -62,6 +62,7 @@ abstract class RLeaveQuery {
               id
               name
             }
+            status
             employee {
               id
               pegawaiNama
@@ -95,6 +96,14 @@ abstract class RLeaveQuery {
     }
   """;
 
+  static String update = r"""
+    mutation UpdateLeaveRequest($id: ID!, $update: LeaveRequestInput!) {
+      updateLeaveRequest(input: { update: $update, id: $id }) {
+        id
+      }
+    }
+  """;
+
   static String approve = r"""
     mutation ApproveLeaveRequest($input: LeaveApprovalInput!) {
       approveLeaveRequest(input: $input) {
@@ -106,6 +115,7 @@ abstract class RLeaveQuery {
   static String reqOne = r"""
     query RequestLeaveOne($id: ID!) {
       requestLeaveOne(id: $id) {
+        cancellationReason
         actualTotalDays
         approvals(filter: { isActive: { is: true } }, sorting: []) {
           comment
@@ -144,10 +154,19 @@ abstract class RLeaveQuery {
         leaveId
         requestDate
         startDate
+        endDate
         status
         totalDays
         updatedAt
         updatedBy
+      }
+    }
+  """;
+
+  static String cancelReq=r"""
+    mutation CancelLeaveRequest($input: CancelLeaveRequestInput!) {
+      cancelLeaveRequest(input: $input) {
+        id
       }
     }
   """;
@@ -163,6 +182,7 @@ abstract class RLeaveQuery {
         isActive
         leaveRequest {
           actualTotalDays
+          cancellationReason
           createdAt
           createdBy
           description

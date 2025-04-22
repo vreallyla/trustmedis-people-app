@@ -7,7 +7,7 @@ class ButtonVars {
         ? 50
         : level == ButtonLevel.md
             ? 40
-            : 28;
+            : 32;
   }
 
   static MTextLevel getfontSize(ButtonLevel level) {

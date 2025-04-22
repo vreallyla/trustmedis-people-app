@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:trustmedis_careezy/common/utils/error_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_submit_form.dart';
 import 'package:trustmedis_careezy/common/widgets/forms/files/input_files_model.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/req_details/leave_req_detail_controller.dart';
@@ -16,6 +18,20 @@ class LeaveReqDetailScreen extends StatelessWidget {
     return ScaffoldTransaction(
         onRefresh: () async => await c.getDetails(),
         title: "Detil ${LeaveVars.title}",
+        foot: Obx(
+          () => c.loading.value
+              ? const SizedBox()
+              : ButtonBackOrSubmitForm(
+                  isSubmitDisabled: c.details[LeaveVars.status] != 'PENDING',
+                  isBackDisabled: !['PENDING', 'APPROVED']
+                      .contains(c.details[LeaveVars.status]),
+                  onSubmit: c.onEdit,
+                  onBack: ErrorHelpers().toComingSoon,
+                  textSubmit: 'Ubah',
+                  textBack: 'Batalkan',
+                  isBackLoading: c.loadingCancel.value,
+                ),
+        ),
         child: Obx(() {
           final kEmployeeCode = c.employeeDetails[LeaveVars.employeeCode];
           final kEmployeeName = c.employeeDetails[LeaveVars.employeeName];
@@ -24,7 +40,9 @@ class LeaveReqDetailScreen extends StatelessWidget {
           final kLeaveId = (c.details['leave'] ?? {})['name'];
 
           final kDesc = c.details[LeaveVars.description];
-          final kComment = c.details[LeaveVars.comment];
+          final kComment = c.details[LeaveVars.status] == 'CANCELLED'
+              ? c.details[LeaveVars.cancellationReason]
+              : c.details[LeaveVars.comment];
 
           return LeaveDetails(
             isLoading: c.loading.value,

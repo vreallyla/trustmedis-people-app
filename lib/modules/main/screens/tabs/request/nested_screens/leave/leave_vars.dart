@@ -35,6 +35,8 @@ class LeaveVars {
   static int rowLimit = 10;
 
   static String title = 'Cuti';
+  static String createTitle = 'Tambah Cuti';
+  static String editTitle = 'Edit Cuti';
   static String titleForm1 = 'Data Karyawan';
 
   // form name
@@ -64,6 +66,9 @@ class LeaveVars {
   static String status = "status";
   static String comment = "comment";
   static String leaveApprovalId = 'leaveApprovalId';
+
+  static String cancellationReason = 'cancellationReason';
+
 
   static Map<RLeaveStatus, Map<String, dynamic>> getStatusQuery = {
     RLeaveStatus.all: {},

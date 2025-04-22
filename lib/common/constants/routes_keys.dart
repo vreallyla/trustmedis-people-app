@@ -35,6 +35,7 @@ class RouteKeys {
   final String leave = '/leave';
   final String leaveNew = '/leave/new';
   final String leaveDetails = '/leave/:id';
+  final String leaveEdit = '/leave/:id/edit';
   final String leaveApprovalDetails = '/leave/:id/approval';
 
   final String profilePreview = '/profile/preview';

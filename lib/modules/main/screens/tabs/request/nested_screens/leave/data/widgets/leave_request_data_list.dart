@@ -43,7 +43,7 @@ class _LeaveRequestDataListState extends State<LeaveRequestDataList> {
         initGroupMonthYear: c.groupMonthYear.value,
         queryGraphQL: RLeaveQuery.reqList,
         statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
-        categoryOpts: DataListWithDateAndCategoryFilterVars.categoryOpts,
+        categoryOpts: DataListWithDateAndCategoryFilterVars.categoryWithCanceledOpts,
       ),
     );
   }

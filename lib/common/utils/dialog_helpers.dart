@@ -63,6 +63,8 @@ class DialogHelpers {
   }
 
   showLoading() {
+    if (isLoadingShowing) return;
+
     isLoadingShowing = true;
     Get.dialog(
       barrierDismissible: false,
