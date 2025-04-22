@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:trustmedis_careezy/common/utils/error_helpers.dart';
 import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_submit_form.dart';
 import 'package:trustmedis_careezy/common/widgets/forms/files/input_files_model.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
@@ -26,7 +25,7 @@ class LeaveReqDetailScreen extends StatelessWidget {
                   isBackDisabled: !['PENDING', 'APPROVED']
                       .contains(c.details[LeaveVars.status]),
                   onSubmit: c.onEdit,
-                  onBack: ErrorHelpers().toComingSoon,
+                  onBack: c.onOpenCancelFormBottomSheet,
                   textSubmit: 'Ubah',
                   textBack: 'Batalkan',
                   isBackLoading: c.loadingCancel.value,
