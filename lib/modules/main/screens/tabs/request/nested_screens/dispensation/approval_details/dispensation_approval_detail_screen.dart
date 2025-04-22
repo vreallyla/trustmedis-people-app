@@ -19,15 +19,22 @@ class DispensationApprovalDetailScreen extends StatelessWidget {
       onRefresh: () async => await c.getDetails(),
       title: "Detil ${DispensationVars.title}",
       foot: Obx(
-        () => c.loading.value || c.isConfirmed.value
-            ? const SizedBox()
-            : ButtonBackOrSubmitForm(
-                onSubmit: () =>
-                    c.onOpenForm(DispensationApprovalStatus.approved),
-                onBack: () => c.onOpenForm(DispensationApprovalStatus.rejected),
-                textSubmit: 'Disetujui',
-                textBack: 'Ditolak',
-              ),
+        () {
+          final isCancelled =
+              c.DispensationDetails[DispensationVars.status] == 'CANCELLED';
+          return c.loading.value || c.isConfirmed.value
+              ? const SizedBox()
+              : ButtonBackOrSubmitForm(
+                  onSubmit: () =>
+                      c.onOpenForm(DispensationApprovalStatus.approved),
+                  onBack: () =>
+                      c.onOpenForm(DispensationApprovalStatus.rejected),
+                  textSubmit: 'Disetujui',
+                  textBack: 'Ditolak',
+                  isBackDisabled: isCancelled,
+                  isSubmitDisabled: isCancelled,
+                );
+        },
       ),
       child: Obx(
         () {
@@ -70,7 +77,7 @@ class DispensationApprovalDetailScreen extends StatelessWidget {
                       'CANCELLED'
                   ? c.DispensationDetails[DispensationVars.cancellationReason]
                   : c.details[DispensationVars.comment],
-              status: c.details[DispensationVars.status],
+              status: c.DispensationDetails[DispensationVars.status],
               startDate: kStartDate,
               endDate: kEndDate,
               startHour: c.DispensationDetails[DispensationVars.startHour],

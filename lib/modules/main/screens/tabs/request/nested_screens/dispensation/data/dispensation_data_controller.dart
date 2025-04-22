@@ -137,7 +137,9 @@ class DispensationDataController extends GetxController {
 
     if (status != null) {
       vars = {
-        'status': {'eq': status}
+        'dispensationRequest': {
+          'status': {'eq': status}
+        },
       };
     }
 
@@ -174,13 +176,12 @@ class DispensationDataController extends GetxController {
 
   DataListWithDateAndCategoryFilterRowModel onApprovalRow(
       i, Map<String, dynamic> dt) {
-    String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
-      dt['status'],
-    );
-
     final request = dt['dispensationRequest'] ?? {};
     final employee = request['employee'] ?? {};
     final dispensation = request['dispensation'] ?? {};
+    String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
+      request['status'],
+    );
     String? startDayDate = request['startDate'] == request['endDate'] ||
             request['startDate'] is! String
         ? null

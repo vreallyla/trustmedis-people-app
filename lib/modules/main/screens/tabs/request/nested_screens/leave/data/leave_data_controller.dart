@@ -123,7 +123,9 @@ class LeaveDataController extends GetxController {
 
     if (status != null) {
       vars = {
-        'status': {'eq': status}
+         'leaveRequest': {
+          'status': {'eq': status}
+        },
       };
     }
 
@@ -156,14 +158,14 @@ class LeaveDataController extends GetxController {
 
   DataListWithDateAndCategoryFilterRowModel onApprovalRow(
       i, Map<String, dynamic> dt) {
-    String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
-      dt['status'],
-    );
 
     final request = dt['leaveRequest'] ?? {};
     final employee = request['employee'] ?? {};
     final leave = request['leave'] ?? {};
 
+    String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
+      request['status'],
+    );
     return DataListWithDateAndCategoryFilterRowModel(
       title: employee['pegawaiNama'] ?? 'Pegawai tidak diketahui',
       subtitle1: dt['createdAt'] != null

@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:trustmedis_careezy/common/utils/error_helpers.dart';
 import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_submit_form.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/req_details/overtime_request_detail_controller.dart';
@@ -25,7 +24,7 @@ class OvertimeReqDetailScreen extends StatelessWidget {
                 isBackDisabled: !['PENDING', 'APPROVED']
                     .contains(c.details[OvertimeVars.status]),
                 onSubmit: c.onEdit,
-                onBack: ErrorHelpers().toComingSoon,
+                onBack: c.onOpenCancelFormBottomSheet,
                 textSubmit: 'Ubah',
                 textBack: 'Batalkan',
                 isBackLoading: c.loadingCancel.value,

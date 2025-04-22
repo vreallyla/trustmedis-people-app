@@ -12,8 +12,9 @@ All notable changes to this project will be documented in this file.
 - Edit Pengajuan Dispensasi [16799](https://redmine.trustmedis.net/issues/16799)
 - Pembatalan Pengajuan Dispensasi [16802](https://redmine.trustmedis.net/issues/16802)
 - Edit Pengajuan Cuti [16804](https://redmine.trustmedis.net/issues/16804)
+- Pembatalan Pengajuan Cuti [16807](https://redmine.trustmedis.net/issues/16807)
+- Edit Pengajuan Lembur [16817](https://redmine.trustmedis.net/issues/16817)
 - Pembatalan Pengajuan Lembur [16823](https://redmine.trustmedis.net/issues/16823)
-- Edit Pengajuan Lembur Lembur [16817](https://redmine.trustmedis.net/issues/16817)
 
 ### Changed
 

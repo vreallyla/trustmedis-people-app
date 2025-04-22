@@ -38,7 +38,7 @@ class _OvertimeApproverDataListState extends State<OvertimeApproverDataList> {
         initGroupMonthYear: c.groupMonthYear.value,
         queryGraphQL: ROvertimeQuery.approveList,
         statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
-        categoryOpts: DataListWithDateAndCategoryFilterVars.categoryOpts,
+        categoryOpts: DataListWithDateAndCategoryFilterVars.categoryWithCanceledOpts,
       ),
     );
   }
