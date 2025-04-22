@@ -16,10 +16,16 @@ import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
 
 import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/data/overtime_data_controller.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/overtime_vars.dart';
 
 class OvertimeReqDetailController extends GetxController {
   final loading = true.obs;
+
+  final loadingCancel = false.obs;
+  final String? id = Get.parameters['id'];
+
+  final dataC = Get.find<OvertimeDataController>();
 
   final gql = GraphQLHelper();
 
@@ -56,7 +62,7 @@ class OvertimeReqDetailController extends GetxController {
   }
 
   void runInterval() {
-    dateInterval = Timer.periodic(const Duration(seconds: 12), (_) {
+    dateInterval = Timer.periodic(const Duration(seconds: 36), (_) {
       getDetails(withLoading: false);
     });
   }
@@ -211,5 +217,12 @@ class OvertimeReqDetailController extends GetxController {
         }
       }
     }
+  }
+
+  void onEdit() async {
+    if (details[OvertimeVars.status] != 'PENDING') return;
+    if (dateInterval != null) dateInterval!.cancel();
+    await Get.toNamed(RouteKeys().overtimeEdit.replaceAll(':id', id ?? ''));
+    runInterval();
   }
 }

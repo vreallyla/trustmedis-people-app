@@ -70,11 +70,11 @@ class LeaveDataController extends GetxController {
     return {
       'filter': {
         'and': [
-          // {
-          //   "employeeId": {
-          //     'eq': authC.vars.value.employeeId,
-          //   }
-          // },
+          {
+            "employeeId": {
+              'eq': authC.vars.value.employeeId,
+            }
+          },
           ...(vars.keys.isNotEmpty ? [vars] : []),
           {
             kDate: {
@@ -133,11 +133,11 @@ class LeaveDataController extends GetxController {
     return {
       'filter': {
         'and': [
-          // {
-          //   "employeeId": {
-          //     'eq': authC.vars.value.employeeId,
-          //   }
-          // },
+          {
+            "employeeId": {
+              'eq': authC.vars.value.employeeId,
+            }
+          },
           ...(vars.keys.isNotEmpty ? [vars] : []),
           {
             'createdAt': {

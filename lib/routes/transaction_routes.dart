@@ -25,6 +25,7 @@ import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_scre
 
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/approval_details/overtime_approval_detail_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/data/overtime_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/edit/overtime_edit_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/req_details/overtime_request_detail_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/new/overtime_new_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_accept_detail_screen.dart';
@@ -61,6 +62,10 @@ class TransactionRoutes {
         GetPage(
           name: keys.forgotOvertimeNew,
           page: () => const ForgotOvertimeNewScreen(),
+        ),
+        GetPage(
+          name: keys.overtimeEdit,
+          page: () => const OvertimeEditScreen(),
         ),
         GetPage(
           name: keys.forgotOvertimeDetails,

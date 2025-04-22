@@ -39,7 +39,7 @@ class OvertimeForm extends StatelessWidget {
     return Column(
       children: [
         CardWithHead(
-          titleBgGradients: headVariantTosca,
+          titleBgGradients: headVariantBlue,
           title: 'Data Karyawan',
           child: Obx(
             () => Skeletonizer(
