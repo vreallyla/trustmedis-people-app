@@ -341,8 +341,8 @@ class _InputFilesState extends State<InputFiles> {
         topLevel: SpacingLevel.l0_5,
         child: Obx(
           () => Skeleton.replace(
-            width: widget.values.isNotEmpty ? double.infinity : 150,
-            height: widget.values.isNotEmpty ? null : 40,
+            width: double.infinity,
+            height: widget.values.isNotEmpty ? null : 32,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -387,14 +387,14 @@ class _InputFilesState extends State<InputFiles> {
                     (widget.values.isNotEmpty && widget.isMultiple == true))
                   ButtonBorder(
                     isDisabled: widget.disabled,
-                    width: 150,
+                    width: double.infinity,
                     prefixIcon: IconifyIcon(
                       icon: 'tabler:paperclip',
                       size: spacingList[SpacingLevel.l2]! + 2,
                       color: MColors.dark.l6,
                     ),
                     textButton: 'Unggah File',
-                    level: ButtonLevel.md,
+                    level: ButtonLevel.sm,
                     onPressed: openFileOptBottomSheet,
                   ),
               ],

@@ -19,6 +19,7 @@ import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/new
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/req_details/forgot_attend_req_detail_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/approval_details/leave_approval_detail_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/data/leave_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/edit/leave_edit_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/new/leave_new_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/req_details/leave_req_detail_screen.dart';
 
@@ -112,6 +113,10 @@ class TransactionRoutes {
         GetPage(
           name: keys.leaveNew,
           page: () => const LeaveNewScreen(),
+        ),
+        GetPage(
+          name: keys.leaveEdit,
+          page: () => const LeaveEditScreen(),
         ),
         GetPage(
           name: keys.leaveDetails,

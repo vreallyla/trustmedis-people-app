@@ -41,7 +41,7 @@ class _LeaveApproverDataListState extends State<LeaveApproverDataList> {
         initGroupMonthYear: c.groupMonthYear.value,
         queryGraphQL: RLeaveQuery.approvalList,
         statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
-        categoryOpts: DataListWithDateAndCategoryFilterVars.categoryOpts,
+        categoryOpts: DataListWithDateAndCategoryFilterVars.categoryWithCanceledOpts,
       ),
     );
   }

@@ -1,17 +1,23 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
 import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
 import 'package:trustmedis_careezy/common/queries/transactions/requests/r_leave_query.dart';
+import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
 
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/req_details/widgets/leave_cancel_form_bottom_sheet.dart';
 
 class LeaveReqDetailController extends GetxController {
   final loading = true.obs;
+  final loadingCancel = false.obs;
+  final String? id = Get.parameters['id'];
 
   final gql = GraphQLHelper();
 
@@ -22,6 +28,10 @@ class LeaveReqDetailController extends GetxController {
   final dialogC = Get.find<DialogMessageConttroler>();
 
   final loadingC = Get.find<LoadingController>();
+
+  final formHelpers = FormHelpers(formData: {
+    LeaveVars.cancellationReason: TextEditingController().obs,
+  });
 
   final details = <String, dynamic>{}.obs;
   final comment = '-'.obs;
@@ -47,15 +57,13 @@ class LeaveReqDetailController extends GetxController {
   }
 
   void runInterval() {
-    dateInterval = Timer.periodic(const Duration(seconds: 12), (_) {
+    dateInterval = Timer.periodic(const Duration(seconds: 20), (_) {
       getDetails(withLoading: false);
     });
   }
 
   Future<void> getDetails({bool withLoading = true}) async {
     try {
-      final String? id = Get.parameters['id'];
-
       if (withLoading) loading.value = true;
 
       if (id == null) {
@@ -84,6 +92,7 @@ class LeaveReqDetailController extends GetxController {
 
       if (withLoading) loading.value = false;
     } catch (e) {
+      loading.value = false;
       Logger().error({'message': e.toString()});
       Get.back();
     }
@@ -103,4 +112,22 @@ class LeaveReqDetailController extends GetxController {
 
     return {'map': vars['checkin_map']!, 'loc': getLoc.detail.title};
   }
+
+  void onEdit() async {
+    if (dateInterval != null) dateInterval!.cancel();
+    await Get.toNamed(RouteKeys().leaveEdit.replaceAll(':id', id ?? ''));
+    runInterval();
+  }
+
+  void onOpenCancelFormBottomSheet() {
+    formHelpers.formData[LeaveVars.cancellationReason].value.text = '';
+
+    Get.bottomSheet(
+      const LeaveCancelFormBottomSheet(),
+      isScrollControlled: true,
+    );
+  }
+
+  // TODO: implement cancel leave
+  void onCancel() async {}
 }

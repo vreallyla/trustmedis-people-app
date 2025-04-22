@@ -6,6 +6,7 @@ import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_scre
 
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/forgot_attend/forgot_attend_vars.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/forgot_attend/widgets/forgot_attend_details.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
 
 class ForgotAttendApprovalDetailScreen extends StatelessWidget {
   const ForgotAttendApprovalDetailScreen({super.key});
@@ -40,7 +41,9 @@ class ForgotAttendApprovalDetailScreen extends StatelessWidget {
           status: c.forgotAttendDetails[ForgotAttendVars.status],
           entryDate: c.forgotAttendDetails[ForgotAttendVars.entryDate],
           exitDate: c.forgotAttendDetails[ForgotAttendVars.exitDate],
-          comment: c.details[ForgotAttendVars.comment],
+          comment: c.details[LeaveVars.status] == 'CANCELLED'
+              ? c.LeaveDetails[LeaveVars.cancellationReason]
+              : c.details[LeaveVars.comment],
         ),
       ),
     );

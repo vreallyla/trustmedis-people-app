@@ -41,7 +41,7 @@ class LeaveForm extends StatelessWidget {
       children: [
         CardWithHead(
           title: LeaveVars.titleForm1,
-          titleBgGradients: headVariantTosca,
+          titleBgGradients: headVariantBlue,
           child: Obx(
             () => Skeletonizer(
               enabled: c.isLoadDataPending.value,

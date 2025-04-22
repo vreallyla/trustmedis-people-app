@@ -45,7 +45,7 @@ class DispensationForm extends StatelessWidget {
       children: [
         CardWithHead(
           title: DispensationVars.titleForm1,
-          titleBgGradients: headVariantTosca,
+          titleBgGradients: headVariantBlue,
           child: Obx(
             () => Skeletonizer(
               enabled: c.isLoadDataPending.value,
@@ -146,7 +146,7 @@ class DispensationForm extends StatelessWidget {
                           vertical: spacingList[SpacingLevel.l1]!,
                         ),
                         decoration: BoxDecoration(
-                          color: MColors.greenIHC.l3,
+                          color: MColors.blueIHC.l2,
                           borderRadius: BorderRadius.all(
                             Radius.circular(
                               spacingList[SpacingLevel.l2]!,
@@ -159,7 +159,7 @@ class DispensationForm extends StatelessWidget {
                           children: [
                             IconifyIcon(
                               icon: "tabler:calendar-event",
-                              color: MColors.greenIHC.l8,
+                              color: MColors.blueIHC.l6,
                               size: 16,
                             ),
                             const MSpacingGap(
@@ -169,7 +169,7 @@ class DispensationForm extends StatelessWidget {
                             MText(
                               text:
                                   "Saldo Dispensasi: ${c.balanceDuration.value} ${c.isDayType.value ? 'Hari' : 'Jam'}",
-                              color: MColors.greenIHC.l8,
+                              color: MColors.blueIHC.l6,
                               isBold: true,
                               level: MTextLevel.xs,
                             ),

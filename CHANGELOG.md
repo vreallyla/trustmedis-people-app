@@ -11,11 +11,13 @@ All notable changes to this project will be documented in this file.
 - Implementasi env Management & Init Firebase Credential [16296](https://redmine.trustmedis.net/issues/16296)
 - Edit Pengajuan Dispensasi [16799](https://redmine.trustmedis.net/issues/16799)
 - Pembatalan Pengajuan Dispensasi [16802](https://redmine.trustmedis.net/issues/16802)
+- Edit Pengajuan Cuti [16804](https://redmine.trustmedis.net/issues/16804)
 
 ### Changed
 
 - Redesign login, otp and request forgot password page. [15251](https://redmine.trustmedis.net/issues/15251)
 - Redesign dashboard. [15442](https://redmine.trustmedis.net/issues/15442)
+- Penyesuaian Color Palette Careezy. [16813](https://redmine.trustmedis.net/issues/16813)
 
 ### Fixed
 
