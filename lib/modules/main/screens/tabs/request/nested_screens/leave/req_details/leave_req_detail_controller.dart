@@ -2,15 +2,21 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/constants/keys.dart';
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
 import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
+import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
 import 'package:trustmedis_careezy/common/queries/transactions/requests/r_leave_query.dart';
 import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
 
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/data/leave_data_controller.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/req_details/widgets/leave_cancel_form_bottom_sheet.dart';
 
@@ -23,6 +29,9 @@ class LeaveReqDetailController extends GetxController {
 
   // Location helper instance
   final loc = LocationHelpers();
+
+  final dataC = Get.find<LeaveDataController>();
+
 
   // Dialog message controller instance
   final dialogC = Get.find<DialogMessageConttroler>();
@@ -128,6 +137,63 @@ class LeaveReqDetailController extends GetxController {
     );
   }
 
-  // TODO: implement cancel leave
-  void onCancel() async {}
+  void onCancel() async {
+    final kDesc = LeaveVars.cancellationReason;
+    closeKeyboard();
+    if (!formHelpers.isValidateValid()) return;
+
+    loadingCancel.value = true;
+    Get.back();
+
+    try {
+      final fetch = await gql.run(
+        RLeaveQuery.cancelReq,
+        showError: false,
+        isMutate: true,
+        variables: {
+          'input': {
+            'leaveRequestID': id,
+            kDesc: formHelpers.getTextController(kDesc).text,
+          }
+        },
+      );
+
+      if (fetch is! Map || fetch == null || fetch.keys.isEmpty) return;
+
+      if (fetch['__typename'] != 'LeaveRequest') {
+        Get.offNamed(RouteKeys().errorNotFound);
+        return;
+      }
+
+      if (dataC.listCategory.value ==
+          DataListWithDateAndCategoryFilterVars.statusRowAll) {
+        dataC.listCategory.value =
+            DataListWithDateAndCategoryFilterVars.statusRowCancel;
+      } else {
+        dataC.listCategory.value =
+            DataListWithDateAndCategoryFilterVars.statusRowAll;
+      }
+
+      dialogC.add(const DialogMessageModel(
+        title: 'Pembatalan Berhasil',
+        message: 'Pengajuan Cuti berhasil dibatalkan',
+        typeMsg: DialogMessageType.success,
+      ));
+
+      await getDetails();
+    } catch (_) {
+      if (GetKeys.checkError(_)) return;
+
+      String defaultMsg = 'Pembatalan Cuti Anda gagal. Silakan coba lagi.';
+
+      dialogC.add(DialogMessageModel(
+        message: _ is Map ? _['message'] ?? defaultMsg : defaultMsg,
+        title: 'Pembatalan Gagal',
+        typeMsg: DialogMessageType.error,
+        iconSvgPath: Assets.dialogRemove,
+      ));
+    } finally {
+      loadingCancel.value = false;
+    }
+  }
 }
