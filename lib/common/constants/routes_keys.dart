@@ -12,6 +12,7 @@ class RouteKeys {
   final String overtime = '/overtime';
   final String overtimeNew = '/overtime/new';
   final String overtimeDetails = '/overtime/:id';
+  final String overtimeEdit = '/overtime/:id/edit';
   final String overtimeApprovalDetails = '/overtime/:id/:approvalId';
 
   final String forgotAttendMenu = '/forgot-attend-menu';

@@ -53,6 +53,7 @@ abstract class ROvertimeQuery {
           isActive
           level
           overtimeRequest {
+            status
             checkRadius
             totalMinute
             startHour
@@ -94,6 +95,7 @@ abstract class ROvertimeQuery {
   static String reqDetail = r"""
     query RequestOvertimeOne($id: ID!) {
       requestOvertimeOne(id: $id) {
+        cancellationReason
         status
         checkRadius
         checkin
@@ -120,6 +122,7 @@ abstract class ROvertimeQuery {
         createdAt
         createdBy
         startDate
+        checkRadius
         endDate
         description
         employee {
@@ -137,6 +140,7 @@ abstract class ROvertimeQuery {
         id
         isActive
         overtime {
+          id
           name
         }
         startHour
@@ -144,6 +148,14 @@ abstract class ROvertimeQuery {
         totalMinute
         updatedAt
         updatedBy
+      }
+    }
+  """;
+
+  static String cancelReq = r"""
+    mutation CancelOvertimeRequest($input: CancelOvertimeRequestInput!) {
+      cancelOvertimeRequest(input: $input) {
+        id
       }
     }
   """;
@@ -187,6 +199,14 @@ abstract class ROvertimeQuery {
   static String create = r"""
     mutation CreateOvertimeRequest($input: OvertimeRequestCreateInput!) {
       createOvertimeRequest(input: $input) {
+        id
+      }
+    }
+  """;
+
+  static String update = r"""
+    mutation UpdateOvertimeRequest($id: ID!, $update: OvertimeRequestCreateInput!) {
+      updateOvertimeRequest(input: { id: $id, update: $update }) {
         id
       }
     }

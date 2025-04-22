@@ -29,6 +29,8 @@ class OvertimeVars {
   static int rowLimit = 10;
 
   static String title = 'Lembur';
+  static String createTitle = 'Tambah Lembur';
+  static String editTitle = 'Edit Lembur';
 
   // form name
   static String employeeCode = 'pegawaiNomor';
@@ -49,6 +51,8 @@ class OvertimeVars {
   static String checkin = 'checkin';
   static String checkout = 'checkout';
   static String totalHours = 'totalHourst';
+
+  static String cancellationReason = 'cancellationReason';
 
   static List<ComboBoxModel> locationOpts = [
     ComboBoxModel(
