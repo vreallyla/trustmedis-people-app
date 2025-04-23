@@ -18,16 +18,23 @@ class ForgotOvertimeApprovalDetailScreen extends StatelessWidget {
       onRefresh: () async => await c.getDetails(),
       title: "Detil ${ForgotOvertimeVars.title}",
       foot: Obx(
-        () => c.loading.value || c.isConfirmed.value
-            ? const SizedBox()
-            : ButtonBackOrSubmitForm(
-                onSubmit: () =>
-                    c.onOpenForm(ForgotOvertimeApprovalStatus.approved),
-                onBack: () =>
-                    c.onOpenForm(ForgotOvertimeApprovalStatus.rejected),
-                textSubmit: 'Disetujui',
-                textBack: 'Ditolak',
-              ),
+        () {
+          final isCancelled =
+              c.forgotOvertimeDetails[ForgotOvertimeVars.status] == 'CANCELLED';
+
+          return c.loading.value || c.isConfirmed.value
+              ? const SizedBox()
+              : ButtonBackOrSubmitForm(
+                  onSubmit: () =>
+                      c.onOpenForm(ForgotOvertimeApprovalStatus.approved),
+                  onBack: () =>
+                      c.onOpenForm(ForgotOvertimeApprovalStatus.rejected),
+                  textSubmit: 'Disetujui',
+                  textBack: 'Ditolak',
+                  isBackDisabled: isCancelled,
+                  isSubmitDisabled: isCancelled,
+                );
+        },
       ),
       child: Obx(
         () => ForgotOvertimeDetails(
@@ -44,7 +51,10 @@ class ForgotOvertimeApprovalDetailScreen extends StatelessWidget {
           status: c.forgotOvertimeDetails[ForgotOvertimeVars.status],
           entryDate: c.forgotOvertimeDetails[ForgotOvertimeVars.entryDate],
           exitDate: c.forgotOvertimeDetails[ForgotOvertimeVars.exitDate],
-          comment: c.details[ForgotOvertimeVars.comment],
+          comment: c.forgotOvertimeDetails[ForgotOvertimeVars.status] ==
+                  'CANCELLED'
+              ? c.forgotOvertimeDetails[ForgotOvertimeVars.cancellationReason]
+              : c.details[ForgotOvertimeVars.comment],
         ),
       ),
     );

@@ -42,7 +42,7 @@ class _ForgotOvertimeApproverDataListState
         initGroupMonthYear: c.groupMonthYear.value,
         queryGraphQL: RForgotOvertimeQuery.approvalList,
         statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
-        categoryOpts: DataListWithDateAndCategoryFilterVars.categoryOpts,
+        categoryOpts: DataListWithDateAndCategoryFilterVars.categoryWithCanceledOpts,
       ),
     );
   }
