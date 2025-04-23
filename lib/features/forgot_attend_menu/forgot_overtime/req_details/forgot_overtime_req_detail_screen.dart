@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:trustmedis_careezy/common/utils/error_helpers.dart';
 import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_submit_form.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/req_details/forgot_overtime_req_detail_controller.dart';
@@ -27,7 +26,7 @@ class ForgotOvertimeReqDetailScreen extends StatelessWidget {
                     isBackDisabled: !['PENDING']
                         .contains(c.details[ForgotOvertimeVars.status]),
                     onSubmit: c.onEdit,
-                    onBack: ErrorHelpers().toComingSoon,
+                    onBack: c.onOpenCancelFormBottomSheet,
                     textSubmit: 'Ubah',
                     textBack: 'Batalkan',
                     isBackLoading: c.loadingCancel.value,
