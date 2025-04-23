@@ -14,6 +14,15 @@ stages:
     # - echo "$PLAYSTORE_KEYSTORE" | base64 --decode > android/app/google-play-key.json # decode google play key from env
     - echo "$ANDROID_KEYSTORE" | base64 -d > android/app/careezy-keystore.jks # decode android keystore from env
     - echo "$KEY_PROPERTIES" | base64 -d > android/key.properties # decode key properties from env
+    - echo "$FIREBASE_DEV_OPTS" | base64 -d > lib/firebase_options_dev.dart # decode firebase options from env (dev)
+    - echo "$FIREBASE_PROD_OPTS" | base64 -d > lib/firebase_options_prod.dart # decode firebase options from env (prod)
+    - echo "$FIREBASE_STAGING_OPTS" | base64 -d > lib/firebase_options_staging.dart # decode firebase options from env (prod)
+    - echo "$GOOGLE_DEV_SERVICES" | base64 -d > android/app/src/development/google-services.json # decode google services from env (dev)
+    - echo "$GOOGLE_PROD_SERVICES" | base64 -d > android/app/src/production/google-services.json # decode google services from env (prod)
+    - echo "$GOOGLE_STAGGING_SERVICES" | base64 -d > android/app/src/staging/google-services.json # decode google services from env (prod)
+    - echo "$ENV_DEV" | tr -d '\r' > .env.dev
+    - echo "$ENV_PRODUCTION" | tr -d '\r' > .env.production
+    - echo "$ENV_STAGGING" | tr -d '\r' > .env.stagging
     - flutter clean # clean the build file, in case any caching file.
     - flutter pub get # to get dependencies installed
 
@@ -29,12 +38,15 @@ build_dev_apk:
   stage: build
   extends: .build_android_template
   script:
-    - flutter build apk --debug
-    - mv build/app/outputs/flutter-apk/app-debug.apk ./app-debug.apk
+    - flutter build apk --release --flavor development -t lib/main_development.dart
+    - flutter build apk --debug --flavor development -t lib/main_development.dart
+    - mv build/app/outputs/flutter-apk/app-development-release.apk ./app-development-release.apk
+    - mv build/app/outputs/flutter-apk/app-development-debug.apk ./app-development-debug.apk
   artifacts:
-    name: "app-debug.apk"
+    name: "app-debug"
     paths:
-      - app-debug.apk
+      - app-development-release.apk
+      - app-development-debug.apk
     when: on_success
     access: all
     expire_in: 2 hrs
@@ -45,12 +57,13 @@ upload_dev_apk:
   stage: upload
   extends: .upload_gdrive_template
   variables:
-    BUILD_DIR: "./app-debug.apk"
+    BUILD_DIR_DEV: "app-development-debug.apk"
+    BUILD_DIR_PROD: "app-development-release.apk"
   script:
     - rclone config create gdrive drive scope drive service_account_file gdrive_key.json
     - chmod +x upload_apk.sh
     - echo "Using App Name $APP_NAME"
-    - bash ./upload_apk.sh "$APP_NAME" "$BUILD_DIR"
+    - bash ./upload_apk.sh "$APP_NAME" "$BUILD_DIR_DEV" "$BUILD_DIR_PROD"
   only:
     - main
 
@@ -58,12 +71,15 @@ build_smoketest_apk:
   stage: build
   extends: .build_android_template
   script:
-    - flutter build apk
-    - mv build/app/outputs/flutter-apk/app-release.apk ./app-release.apk
+    - flutter build apk --release --flavor staging -t lib/main_staging.dart
+    - flutter build apk --debug --flavor staging -t lib/main_staging.dart
+    - mv build/app/outputs/flutter-apk/app-staging-release.apk ./app-staging-release.apk
+    - mv build/app/outputs/flutter-apk/app-staging-debug.apk ./app-staging-debug.apk
   artifacts:
     name: "app-release.apk"
     paths:
-      - app-release.apk
+      - app-staging-release.apk
+      - app-staging-debug.apk
     when: on_success
     access: all
     expire_in: 1 week
@@ -74,12 +90,13 @@ upload_smoketest_apk:
   stage: upload
   extends: .upload_gdrive_template
   variables:
-    BUILD_DIR: "./app-release.apk"
+    BUILD_DIR_DEV: "app-staging-debug.apk"
+    BUILD_DIR_PROD: "app-staging-release.apk"
   script:
     - rclone config create gdrive drive scope drive service_account_file gdrive_key.json
     - chmod +x upload_apk.sh
     - echo "Using App Name $APP_NAME"
-    - bash ./upload_apk.sh "$APP_NAME" "$BUILD_DIR"
+    - bash ./upload_apk.sh "$APP_NAME" "$BUILD_DIR_DEV" "$BUILD_DIR_PROD"
   only:
     - smoketest
 
@@ -87,7 +104,7 @@ build_release:
   stage: build
   extends: .build_android_template
   script:
-    - flutter build appbundle
+    - flutter build appbundle --release --flavor production -t lib/main_production.dart # build app bundle
     - TAG_NAME=$(echo "$CI_COMMIT_REF_NAME" | sed 's/\./_/g')
     - mv build/app/outputs/bundle/release/app-release.aab "app-release-${TAG_NAME}.aab"
   artifacts:
