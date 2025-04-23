@@ -17,6 +17,7 @@ All notable changes to this project will be documented in this file.
 - Pembatalan Pengajuan Lembur [16823](https://redmine.trustmedis.net/issues/16823)
 - Edit Pengajuan Lupa Jam Presensi [16838](https://redmine.trustmedis.net/issues/16838)
 - Pembatalan Pengajuan Lupa Jam Presensi [16840](https://redmine.trustmedis.net/issues/16840)
+- Edit Pengajuan Update Jam Lembur [16842](https://redmine.trustmedis.net/issues/16842)
 
 
 ### Changed

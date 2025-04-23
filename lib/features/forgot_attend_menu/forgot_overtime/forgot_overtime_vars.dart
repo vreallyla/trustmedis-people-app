@@ -23,6 +23,8 @@ class ForgotOvertimeVars {
   static int rowLimit = 10;
 
   static String title = 'Update Absensi Lembur';
+    static String createTitle = 'Tambah Update Absensi Lembur';
+  static String editTitle = 'Edit Update Absensi Lembur';
 
   // form name
   static String employeeCode = 'pegawaiNomor';
@@ -38,6 +40,9 @@ class ForgotOvertimeVars {
   static String type = "type";
   static String status = "status";
   static String comment = "comment";
+
+  static String cancellationReason = 'cancellationReason';
+
 
   static Map<RForgotOvertimeStatus, Map<String, dynamic>> getStatusQuery = {
     RForgotOvertimeStatus.all: {},
