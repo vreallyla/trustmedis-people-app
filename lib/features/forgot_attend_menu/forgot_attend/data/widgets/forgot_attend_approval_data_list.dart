@@ -42,7 +42,7 @@ class _ForgotAttendApproverDataListState
         initGroupMonthYear: c.groupMonthYear.value,
         queryGraphQL: RForgotAttendQuery.approvalList,
         statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
-        categoryOpts: DataListWithDateAndCategoryFilterVars.categoryOpts,
+        categoryOpts: DataListWithDateAndCategoryFilterVars.categoryWithCanceledOpts,
       ),
     );
   }
