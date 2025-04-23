@@ -1,15 +1,27 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
 import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
 import 'package:trustmedis_careezy/common/queries/transactions/requests/r_forgot_overtime_query.dart';
+import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
+import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/data/forgot_overtime_data_controller.dart';
+import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/forgot_overtime_vars.dart';
 
 class ForgotOvertimeReqDetailController extends GetxController {
   final loading = true.obs;
+  final String? id = Get.parameters['id'];
+  final loadingCancel = false.obs;
+
+  final formHelpers = FormHelpers(formData: {
+    ForgotOvertimeVars.cancellationReason: TextEditingController().obs,
+  });
+
+  final dataC = Get.find<ForgotOvertimeDataController>();
 
   final gql = GraphQLHelper();
 
@@ -92,5 +104,14 @@ class ForgotOvertimeReqDetailController extends GetxController {
     if (vars['checkin_map'] == null) return throw 'map is null';
 
     return {'map': vars['checkin_map']!, 'loc': getLoc.detail.title};
+  }
+
+  void onEdit() async {
+    if (details[ForgotOvertimeVars.status] != 'PENDING') return;
+
+    if (dateInterval != null) dateInterval!.cancel();
+    await Get.toNamed(
+        RouteKeys().forgotOvertimeEdit.replaceAll(':id', id ?? ''));
+    runInterval();
   }
 }

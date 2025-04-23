@@ -51,6 +51,7 @@ abstract class RForgotOvertimeQuery {
           dateApproval
           forgotAttendanceOvertimeRequest {
             id
+            status
             type
             employee {
               pegawaiNama
@@ -78,6 +79,17 @@ abstract class RForgotOvertimeQuery {
       $input: ForgotAttendanceOvertimeRequestInput!
     ) {
       createForgotAttendanceOvertime(input: $input) {
+        id
+      }
+    }
+  """;
+
+  static String update = r"""
+    mutation UpdateForgotAttendanceOvertime(
+      $id: ID!
+      $update: ForgotAttendanceOvertimeRequestInput!
+    ) {
+      updateForgotAttendanceOvertime(input: { update: $update, id: $id }) {
         id
       }
     }
@@ -111,6 +123,7 @@ abstract class RForgotOvertimeQuery {
           updatedAt
           updatedBy
         }
+        cancellationReason
         checkinTime
         checkoutTime
         createdAt
@@ -139,6 +152,16 @@ abstract class RForgotOvertimeQuery {
     }
   """;
 
+  static String cancelReq = r"""
+    mutation CancelForgotAttendanceOvertimeRequest(
+      $input: CancelForgotAttendanceOvertimeRequestInput!
+    ) {
+      cancelForgotAttendanceOvertimeRequest(input: $input) {
+        id
+      }
+    }
+  """;
+
   static String approvalOne = r"""
     query ApprovalForgotAttendanceOvertimeOne($id: ID!) {
       approvalForgotAttendanceOvertimeOne(id: $id) {
@@ -148,6 +171,7 @@ abstract class RForgotOvertimeQuery {
         dateApproval
         employeeId
         forgotAttendanceOvertimeRequest {
+          cancellationReason
           checkinTime
           checkoutTime
           createdAt

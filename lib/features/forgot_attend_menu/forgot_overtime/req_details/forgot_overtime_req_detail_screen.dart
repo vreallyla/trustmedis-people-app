@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:trustmedis_careezy/common/utils/error_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_submit_form.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/req_details/forgot_overtime_req_detail_controller.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/forgot_overtime_vars.dart';
@@ -15,6 +17,23 @@ class ForgotOvertimeReqDetailScreen extends StatelessWidget {
     return ScaffoldTransaction(
         onRefresh: () async => await c.getDetails(),
         title: "Detil ${ForgotOvertimeVars.title}",
+        foot: Obx(
+          () {
+            return c.loading.value
+                ? const SizedBox()
+                : ButtonBackOrSubmitForm(
+                    isSubmitDisabled:
+                        c.details[ForgotOvertimeVars.status] != 'PENDING',
+                    isBackDisabled: !['PENDING']
+                        .contains(c.details[ForgotOvertimeVars.status]),
+                    onSubmit: c.onEdit,
+                    onBack: ErrorHelpers().toComingSoon,
+                    textSubmit: 'Ubah',
+                    textBack: 'Batalkan',
+                    isBackLoading: c.loadingCancel.value,
+                  );
+          },
+        ),
         child: Obx(() {
           final kEmployeeCode =
               c.employeeDetails[ForgotOvertimeVars.employeeCode];
@@ -44,7 +63,9 @@ class ForgotOvertimeReqDetailScreen extends StatelessWidget {
             exitDate: kExitDate,
             type: kType,
             status: kStatus,
-            comment: kComment,
+            comment: c.details[ForgotOvertimeVars.status] == 'CANCELLED'
+                ? c.details[ForgotOvertimeVars.cancellationReason]
+                : kComment,
           );
         }));
   }

@@ -4,6 +4,7 @@ import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/edi
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend_menu_screen.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/approval_details/forgot_overtime_approval_detail_screen.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/data/forgot_overtime_screen.dart';
+import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/edit/forgot_overtime_edit_screen.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/new/forgot_overtime_new_screen.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/req_details/forgot_overtime_req_detail_screen.dart';
 // import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_screens/leave_approval/leave_approval_detail_screen.dart';
@@ -75,6 +76,10 @@ class TransactionRoutes {
         GetPage(
           name: keys.forgotOvertimeDetails,
           page: () => const ForgotOvertimeReqDetailScreen(),
+        ),
+        GetPage(
+          name: keys.forgotOvertimeEdit,
+          page: () => const ForgotOvertimeEditScreen(),
         ),
         GetPage(
           name: keys.forgotOvertimeApprovalDetails,
