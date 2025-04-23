@@ -29,7 +29,7 @@ class ForgotAttendReqDetailScreen extends StatelessWidget {
                     isSubmitDisabled: isDisabled,
                     isBackDisabled: isDisabled,
                     onSubmit: c.onEdit,
-                    onBack: ErrorHelpers().toComingSoon,
+                    onBack: c.onOpenCancelFormBottomSheet,
                     textSubmit: 'Ubah',
                     textBack: 'Batalkan',
                     isBackLoading: c.loadingCancel.value,

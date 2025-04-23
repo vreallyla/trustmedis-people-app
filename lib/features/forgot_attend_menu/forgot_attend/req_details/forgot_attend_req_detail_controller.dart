@@ -2,15 +2,21 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/constants/keys.dart';
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
 import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
+import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
 import 'package:trustmedis_careezy/common/queries/transactions/requests/r_forgot_attend_query.dart';
 import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
+import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/data/forgot_attend_data_controller.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/forgot_attend_vars.dart';
+import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/req_details/widgets/forgot_attend_cancel_form_bottom_sheet.dart';
 
 class ForgotAttendReqDetailController extends GetxController {
   final loading = true.obs;
@@ -110,5 +116,75 @@ class ForgotAttendReqDetailController extends GetxController {
     if (dateInterval != null) dateInterval!.cancel();
     await Get.toNamed(RouteKeys().forgotAttendEdit.replaceAll(':id', id ?? ''));
     runInterval();
+  }
+
+  void onOpenCancelFormBottomSheet() async {
+    formHelpers.formData[ForgotAttendVars.cancellationReason].value.text = '';
+
+    Get.bottomSheet(
+      const ForgotAttendCancelFormBottomSheet(),
+      isScrollControlled: true,
+    );
+  }
+
+  void onCancel() async {
+    final kDesc = ForgotAttendVars.cancellationReason;
+    closeKeyboard();
+    if (!formHelpers.isValidateValid()) return;
+
+    loadingCancel.value = true;
+    Get.back();
+
+    try {
+      final fetch = await gql.run(
+        RForgotAttendQuery.cancelReq,
+        showError: false,
+        isMutate: true,
+        variables: {
+          'input': {
+            'forgotAttendanceRequestID': id,
+            kDesc: formHelpers.getTextController(kDesc).text,
+          }
+        },
+      );
+
+      if (fetch is! Map || fetch == null || fetch.keys.isEmpty) return;
+
+      if (fetch['__typename'] != 'ForgotAttendanceRequest') {
+        Get.offNamed(RouteKeys().errorNotFound);
+        return;
+      }
+
+      if (dataC.listCategory.value ==
+          DataListWithDateAndCategoryFilterVars.statusRowAll) {
+        dataC.listCategory.value =
+            DataListWithDateAndCategoryFilterVars.statusRowCancel;
+      } else {
+        dataC.listCategory.value =
+            DataListWithDateAndCategoryFilterVars.statusRowAll;
+      }
+
+      dialogC.add(const DialogMessageModel(
+        title: 'Pembatalan Berhasil',
+        message: 'Pengajuan Lupa Absensi berhasil dibatalkan',
+        typeMsg: DialogMessageType.success,
+      ));
+
+      await getDetails();
+    } catch (_) {
+      if (GetKeys.checkError(_)) return;
+
+      String defaultMsg =
+          'Pembatalan Lupa Absensi Anda gagal. Silakan coba lagi.';
+
+      dialogC.add(DialogMessageModel(
+        message: _ is Map ? _['message'] ?? defaultMsg : defaultMsg,
+        title: 'Pembatalan Gagal',
+        typeMsg: DialogMessageType.error,
+        iconSvgPath: Assets.dialogRemove,
+      ));
+    } finally {
+      loadingCancel.value = false;
+    }
   }
 }

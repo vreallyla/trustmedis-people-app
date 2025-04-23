@@ -45,7 +45,7 @@ class _ForgotAttendRequestDataListState
         initGroupMonthYear: c.groupMonthYear.value,
         queryGraphQL: RForgotAttendQuery.reqList,
         statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
-        categoryOpts: DataListWithDateAndCategoryFilterVars.categoryOpts,
+        categoryOpts: DataListWithDateAndCategoryFilterVars.categoryWithCanceledOpts,
       ),
     );
   }
