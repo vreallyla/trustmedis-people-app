@@ -20,6 +20,7 @@ class RouteKeys {
   final String forgotAttend = '/forgot-attend';
   final String forgotAttendNew = '/forgot-attend/new';
   final String forgotAttendDetails = '/forgot-attend/:id';
+  final String forgotAttendEdit = '/forgot-attend/:id/edit';
   final String forgotAttendApprovalDetails = '/forgot-attend/:id/approval';
 
   final String forgotOvertime = '/forgot-overtime';

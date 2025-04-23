@@ -15,6 +15,7 @@ All notable changes to this project will be documented in this file.
 - Pembatalan Pengajuan Cuti [16807](https://redmine.trustmedis.net/issues/16807)
 - Edit Pengajuan Lembur [16817](https://redmine.trustmedis.net/issues/16817)
 - Pembatalan Pengajuan Lembur [16823](https://redmine.trustmedis.net/issues/16823)
+- Edit Pengajuan Lupa Jam Presensi [16838](https://redmine.trustmedis.net/issues/16838)
 
 ### Changed
 

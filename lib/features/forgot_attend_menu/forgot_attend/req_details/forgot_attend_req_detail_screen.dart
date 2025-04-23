@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:trustmedis_careezy/common/utils/error_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_submit_form.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/req_details/forgot_attend_req_detail_controller.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/forgot_attend_vars.dart';
@@ -15,6 +17,25 @@ class ForgotAttendReqDetailScreen extends StatelessWidget {
     return ScaffoldTransaction(
         onRefresh: () async => await c.getDetails(),
         title: "Detil ${ForgotAttendVars.title}",
+        foot: Obx(
+          () {
+            final isDisabled = !['PENDING'].contains(
+              c.details[ForgotAttendVars.status],
+            );
+
+            return c.loading.value
+                ? const SizedBox()
+                : ButtonBackOrSubmitForm(
+                    isSubmitDisabled: isDisabled,
+                    isBackDisabled: isDisabled,
+                    onSubmit: c.onEdit,
+                    onBack: ErrorHelpers().toComingSoon,
+                    textSubmit: 'Ubah',
+                    textBack: 'Batalkan',
+                    isBackLoading: c.loadingCancel.value,
+                  );
+          },
+        ),
         child: Obx(() {
           final kEmployeeCode =
               c.employeeDetails[ForgotAttendVars.employeeCode];
@@ -42,7 +63,9 @@ class ForgotAttendReqDetailScreen extends StatelessWidget {
             exitDate: kExitDate,
             type: kType,
             status: kStatus,
-            comment: kComment,
+            comment: c.details[ForgotAttendVars.status] == 'CANCELLED'
+                ? c.details[ForgotAttendVars.cancellationReason]
+                : kComment,
           );
         }));
   }

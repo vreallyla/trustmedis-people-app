@@ -34,6 +34,16 @@ abstract class RForgotAttendQuery {
 
   """;
 
+  static String cancelReq = r"""
+    mutation CancelForgotAttendanceRequest(
+      $input: CancelForgotAttendanceRequestInput!
+    ) {
+      cancelForgotAttendanceRequest(input: $input) {
+        id
+      }
+    }
+  """;
+
   static String approvalList = r"""
     query ApprovalForgotAttendanceMany(
       $filter: ForgotAttendanceApprovalFilter!
@@ -52,6 +62,7 @@ abstract class RForgotAttendQuery {
               pegawaiNama
             }
             type
+            status
           }
 
           id
@@ -72,6 +83,17 @@ abstract class RForgotAttendQuery {
   static String create = r"""
     mutation CreateForgotAttendance($input: ForgotAttendanceRequestInput!) {
       createForgotAttendance(input: $input) {
+        id
+      }
+    }
+  """;
+
+  static String update = r"""
+    mutation UpdateForgotAttendance(
+      $id: ID!
+      $update: ForgotAttendanceRequestInput!
+    ) {
+      updateForgotAttendance(input: { id: $id, update: $update }) {
         id
       }
     }
@@ -102,6 +124,7 @@ abstract class RForgotAttendQuery {
           comment
           status
         }
+        cancellationReason
         checkinTime
         checkoutTime
         createdAt
@@ -138,6 +161,7 @@ abstract class RForgotAttendQuery {
         createdBy
         dateApproval
         forgotAttendanceRequest {
+          cancellationReason
           checkinTime
           checkoutTime
           createdAt

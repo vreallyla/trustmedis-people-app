@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/edit/forgot_attend_edit_screen.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend_menu_screen.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/approval_details/forgot_overtime_approval_detail_screen.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/data/forgot_overtime_screen.dart';
@@ -46,6 +47,10 @@ class TransactionRoutes {
         GetPage(
           name: keys.forgotAttendNew,
           page: () => const ForgotAttendNewScreen(),
+        ),
+        GetPage(
+          name: keys.forgotAttendEdit,
+          page: () => const ForgotAttendEditScreen(),
         ),
         GetPage(
           name: keys.forgotAttendDetails,

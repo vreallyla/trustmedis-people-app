@@ -17,8 +17,11 @@ class ForgotAttendApprovalDetailScreen extends StatelessWidget {
     return ScaffoldTransaction(
       onRefresh: () async => await c.getDetails(),
       title: "Detil ${ForgotAttendVars.title}",
-      foot: Obx(
-        () => c.loading.value || c.isConfirmed.value
+      foot: Obx(() {
+        final isCanceled =
+            c.forgotAttendDetails[ForgotAttendVars.status] == 'CANCELLED';
+
+        return c.loading.value || c.isConfirmed.value
             ? const SizedBox()
             : ButtonBackOrSubmitForm(
                 onSubmit: () =>
@@ -26,8 +29,10 @@ class ForgotAttendApprovalDetailScreen extends StatelessWidget {
                 onBack: () => c.onOpenForm(ForgotAttendApprovalStatus.rejected),
                 textSubmit: 'Disetujui',
                 textBack: 'Ditolak',
-              ),
-      ),
+                isBackDisabled: isCanceled,
+                isSubmitDisabled: isCanceled,
+              );
+      }),
       child: Obx(
         () => ForgotAttendDetails(
           isLoading: c.loading.value,
@@ -42,7 +47,9 @@ class ForgotAttendApprovalDetailScreen extends StatelessWidget {
           status: c.forgotAttendDetails[ForgotAttendVars.status],
           entryDate: c.forgotAttendDetails[ForgotAttendVars.entryDate],
           exitDate: c.forgotAttendDetails[ForgotAttendVars.exitDate],
-          comment: c.details[ForgotAttendVars.comment],
+          comment: c.forgotAttendDetails[ForgotAttendVars.status] == 'CANCELLED'
+              ? c.forgotAttendDetails[ForgotAttendVars.cancellationReason]
+              : c.details[ForgotAttendVars.comment],
         ),
       ),
     );
