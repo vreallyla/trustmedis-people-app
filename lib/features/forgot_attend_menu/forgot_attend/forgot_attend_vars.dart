@@ -23,6 +23,8 @@ class ForgotAttendVars {
   static int rowLimit = 10;
 
   static String title = 'Lupa Absensi';
+  static String createTitle = 'Tambah Lupa Absensi';
+  static String editTitle = 'Edit Lupa Absensi';
 
   // form name
   static String employeeCode = 'pegawaiNomor';
@@ -38,6 +40,9 @@ class ForgotAttendVars {
   static String type = "type";
   static String status = "status";
   static String comment = "comment";
+
+  static String cancellationReason = 'cancellationReason';
+
 
   static Map<RForgotAttendStatus, Map<String, dynamic>> getStatusQuery = {
     RForgotAttendStatus.all: {},

@@ -1,15 +1,21 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
 import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
 import 'package:trustmedis_careezy/common/queries/transactions/requests/r_forgot_attend_query.dart';
+import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
+import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/data/forgot_attend_data_controller.dart';
+import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/forgot_attend_vars.dart';
 
 class ForgotAttendReqDetailController extends GetxController {
   final loading = true.obs;
+  final loadingCancel = false.obs;
+  final String? id = Get.parameters['id'];
 
   final gql = GraphQLHelper();
 
@@ -20,6 +26,11 @@ class ForgotAttendReqDetailController extends GetxController {
   final dialogC = Get.find<DialogMessageConttroler>();
 
   final loadingC = Get.find<LoadingController>();
+
+  final dataC = Get.find<ForgotAttendDataController>();
+  final formHelpers = FormHelpers(formData: {
+    ForgotAttendVars.cancellationReason: TextEditingController().obs,
+  });
 
   final details = <String, dynamic>{}.obs;
   final comment = '-'.obs;
@@ -45,7 +56,7 @@ class ForgotAttendReqDetailController extends GetxController {
   }
 
   void runInterval() {
-    dateInterval = Timer.periodic(const Duration(seconds: 12), (_) {
+    dateInterval = Timer.periodic(const Duration(seconds: 32), (_) {
       getDetails(withLoading: false);
     });
   }
@@ -91,5 +102,13 @@ class ForgotAttendReqDetailController extends GetxController {
     if (vars['checkin_map'] == null) return throw 'map is null';
 
     return {'map': vars['checkin_map']!, 'loc': getLoc.detail.title};
+  }
+
+  void onEdit() async {
+    if (details[ForgotAttendVars.status] != 'PENDING') return;
+
+    if (dateInterval != null) dateInterval!.cancel();
+    await Get.toNamed(RouteKeys().forgotAttendEdit.replaceAll(':id', id ?? ''));
+    runInterval();
   }
 }

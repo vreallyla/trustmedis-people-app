@@ -24,8 +24,8 @@ class DispensationReqDetailScreen extends StatelessWidget {
               : ButtonBackOrSubmitForm(
                   isSubmitDisabled:
                       c.details[DispensationVars.status] != 'PENDING',
-                  isBackDisabled: !['PENDING', 'APPROVED']
-                      .contains(c.details[DispensationVars.status]),
+                  isBackDisabled:
+                      !['PENDING'].contains(c.details[DispensationVars.status]),
                   onSubmit: c.onEdit,
                   onBack: c.onOpenCancelFormBottomSheet,
 

@@ -21,7 +21,7 @@ class OvertimeApprovalDetailScreen extends StatelessWidget {
         () {
           final isCancelled = c.details[OvertimeVars.status] == 'CANCELLED';
 
-          return c.loading.value
+          return c.loading.value || c.isConfirmed.value
               ? const SizedBox()
               : ButtonBackOrSubmitForm(
                   onSubmit: () => c.onOpenForm(OvertimeApprovalStatus.approved),
