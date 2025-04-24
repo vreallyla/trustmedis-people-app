@@ -72,4 +72,9 @@ upload_apk() {
 upload_apk "$BUILD_FILE_DEV" "Development APK"
 upload_apk "$BUILD_FILE_PROD" "Production APK"
 
+echo "DEBUG: BUILD_DIR_DEV=$BUILD_DIR_DEV"
+echo "DEBUG: BUILD_DIR_PROD=$BUILD_DIR_PROD"
+echo "DEBUG: pwd=$(pwd)"
+echo "DEBUG: ls -lah $(dirname "$BUILD_DIR_DEV")"
+
 echo "✅ All done. Files uploaded to: $DEST_DIR"
