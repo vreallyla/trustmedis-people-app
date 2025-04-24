@@ -215,3 +215,22 @@ String calculateTimeDifference(TimeOfDay startTime, TimeOfDay endTime) {
 
   return '$hours Jam $minutes Menit';
 }
+
+String getTimezoneLabel() {
+  final offset = DateTime.now().timeZoneOffset;
+  final hours = offset.inHours;
+  final minutes = offset.inMinutes.remainder(60).abs();
+
+  // Indonesia-specific labels
+  if (hours == 7 && minutes == 0) return 'WIB';
+  if (hours == 8 && minutes == 0) return 'WITA';
+  if (hours == 9 && minutes == 0) return 'WIT';
+  if (hours == 6 && minutes == 30) return 'MMT'; // Myanmar
+
+  // Format other timezones
+  final sign = hours >= 0 ? '+' : '-';
+  final hourStr = hours.abs().toString().padLeft(2, '0');
+  final minuteStr = minutes.toString().padLeft(2, '0');
+
+  return 'UTC$sign$hourStr${minutes > 0 ? ':$minuteStr' : ''}';
+}

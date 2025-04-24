@@ -6,6 +6,7 @@ import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
 import 'package:trustmedis_careezy/common/models/location_model.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 /// Determine the current position of the device.
 ///
@@ -16,12 +17,12 @@ class LocationHelpers {
   final loadingC = Get.find<LoadingController>();
   final dialog = Get.find<DialogMessageConttroler>();
 
-  Future<LocationModel> determinePosition() async {
+  Future<LocationModel> determinePosition({bool withLoading = true}) async {
     bool serviceEnabled;
     LocationPermission permission;
 
 // open loading global
-    loadingC.globalTrue();
+    if (withLoading) loadingC.globalTrue();
 
     String? error;
 
@@ -55,7 +56,7 @@ class LocationHelpers {
     }
 
     if (error != null) {
-      loadingC.globalFalse();
+      if (withLoading) loadingC.globalFalse();
 
       await Future.delayed(const Duration(milliseconds: 200));
 
@@ -74,24 +75,50 @@ class LocationHelpers {
 
       loadingC.globalFalse();
 
-      return LocationModel(response, details);
+      return LocationModel(response, details, response.isMocked);
     }
   }
 
   Future<LocationDetailModel> _getAddressFromLatLng(Position loc) async {
-    List<Placemark> placemarks =
-        await placemarkFromCoordinates(loc.latitude, loc.longitude);
+    try {
+      List<Placemark> placemarks =
+          await placemarkFromCoordinates(loc.latitude, loc.longitude);
 
-    final place = placemarks[0];
+      final place = placemarks[0];
 
-    final response = {
-      'title':
-          '${place.street}, ${place.subLocality}, ${place.locality}, ${place.subAdministrativeArea}, ${place.administrativeArea}, ${place.postalCode}, ${place.country}',
-      'detail': 'Akurasi Lokasi = <50m',
-    };
+      final response = {
+        'title':
+            '${place.street}, ${place.subLocality}, ${place.locality}, ${place.subAdministrativeArea}, ${place.administrativeArea}, ${place.postalCode}, ${place.country}',
+        'detail': 'Akurasi Lokasi = <50m',
+      };
 
-    Logger().info({'desc': 'location info', 'data': response});
+      Logger().info({'desc': 'location info', 'data': response});
 
-    return LocationDetailModel(response['title']!, response['detail']!);
+      return LocationDetailModel(response['title']!, response['detail']!);
+    } catch (e, i) {
+      await Sentry.configureScope((scope) {
+        scope.setContexts("map_info", {
+          'lat': loc.latitude,
+          'long': loc.longitude,
+          'accuracy': loc.accuracy,
+          'altitude': loc.altitude,
+          'speed': loc.speed,
+          'speedAccuracy': loc.speedAccuracy,
+          'heading': loc.heading,
+        }); // Reset contexts
+      });
+      
+      await Sentry.captureException(
+        e,
+        stackTrace: i,
+      );
+
+      await Sentry.configureScope((scope) {
+        scope.setContexts("map_info", null); // Reset contexts
+      });
+
+      return LocationDetailModel(
+          'Tidak dapat memuat informasi lokasi anda', 'Akurasi Lokasi = <50m');
+    }
   }
 }
