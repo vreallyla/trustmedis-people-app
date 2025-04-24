@@ -160,24 +160,52 @@ class LoginController extends GetxController {
     } catch (e) {
       if (GetKeys.checkError(e)) return;
 
+      final [String? title, String? message] = e is Map &&
+              e['message'] is String &&
+              e['message'].toString().contains('|')
+          ? e['message'].toString().split('|')
+          : [null, null];
+
+      String setTitle = 'Gagal Masuk';
+
+      if (e is Map &&
+          e['message'] is String &&
+          e['message'].toString().contains('sesi aktif ditemukan')) {
+        setTitle = 'Sesi Aktif ditemukan';
+      } else if (e is Map &&
+          e['message'] is String &&
+          e['message']
+              .toString()
+              .contains('anda telah masuk dari perangkat lain')) {
+        setTitle = 'Gagal Masuk';
+      } else if (e is Map &&
+          e['message'] is String &&
+          e['message'].toString().contains(
+              'Akun dengan email atau username yang dimasukkan tidak ditemukan')) {
+        setTitle = 'Username/Email Tidak Terdaftar';
+      } else if (e is Map &&
+          e['message'] is String &&
+          e['message'].toString().contains(
+              'Password yang Anda masukkan tidak sesuai. Silakan coba lagi')) {
+        setTitle = 'Kata Sandi Salah';
+      } else if (e is Map &&
+          e['message'] is String &&
+          e['message'].toString().contains(
+              'Username/Email dan Password tidak cocok. Periksa kembali data yang Anda masukkan')) {
+        setTitle = 'Email dan Kata Sandi Salah';
+      } else if (e is Map &&
+          e['message'] is String &&
+          e['message'].toString().contains('akun tidak ditemukan')) {
+        setTitle = 'Akun Tidak Ditemukan';
+      }
+
       DialogHelpers().run(
         DialogMessageModel(
-          message: e is Map
-              ? e['message'] ?? Message.warnGlobal()
-              : Message.warnGlobal(),
-          title: e is Map
-              ? e['message']
-                          .toString()
-                          .toLowerCase()
-                          .startsWith('anda sudah login di') ==
-                      true
-                  ? 'Sesi Aktif ditemukan'
-                  : (e['message'].toString().startsWith(
-                              'Maaf, anda telah masuk dari perangkat lain.') ==
-                          true
-                      ? 'Gagal Masuk'
-                      : 'Akun Tidak Ditemukan')
-              : 'Gagal Masuk',
+          message: message ??
+              (e is Map
+                  ? e['message'] ?? Message.warnGlobal()
+                  : Message.warnGlobal()),
+          title: title ?? setTitle,
           iconSvgPath: Assets.dialogRemove,
           typeMsg: DialogMessageType.error,
           buttonChild: const Row(
