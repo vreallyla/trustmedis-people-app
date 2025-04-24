@@ -68,4 +68,64 @@ abstract class AttendQuery {
       }
     }
 ''';
+
+  static String checkRadiusDistances=r"""
+    query CheckRadius($latLong: String!) {
+      checkRadius(latLong: $latLong) {
+        radiusAttendances {
+          active
+          address
+          branch {
+            nama
+          }
+          branchID
+          code
+          createdBy
+          createdDate
+          distanceToRadius
+          employeeTypes(filter: { active: { is: true } }, sorting: []) {
+            id
+          }
+          id
+          inRadius
+          latitude
+          longitude
+          name
+          radius
+          structures(filter: { active: { is: true } }, sorting: []) {
+            id
+          }
+          updatedBy
+          updatedDate
+        }
+        shift {
+          aktif
+          check_in_tolerance
+          check_out_tolerance
+
+          cluster_id
+          color
+          created_by
+          created_date
+
+          end_break
+          end_day
+          end_time
+          id
+          keterangan
+          kode
+          masterCluster {
+            code
+            name
+          }
+          nama
+          start_break
+          start_day
+          start_time
+          updated_by
+          updated_date
+        }
+      }
+    }
+  """;
 }
