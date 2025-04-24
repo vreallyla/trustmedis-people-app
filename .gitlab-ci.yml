@@ -22,7 +22,7 @@ stages:
     - echo "$GOOGLE_STAGGING_SERVICES" | base64 -d > android/app/src/staging/google-services.json # decode google services from env (prod)
     - echo "$ENV_DEV" | tr -d '\r' > .env.dev
     - echo "$ENV_PRODUCTION" | tr -d '\r' > .env.production
-    - echo "$ENV_STAGGING" | tr -d '\r' > .env.stagging
+    - echo "$ENV_STAGGING" | tr -d '\r' > .env.staging # decode env from env
     - flutter clean # clean the build file, in case any caching file.
     - flutter pub get # to get dependencies installed
 
