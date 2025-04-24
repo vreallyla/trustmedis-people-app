@@ -1,92 +1,74 @@
 #!/bin/bash
 
-# Set project-specific variables
+# ============================ #
+#         CONFIGURATION       #
+# ============================ #
 PROJECT_NAME=$1 # Pass the project name as an argument
 BUILD_DIR_DEV=$2
 BUILD_DIR_PROD=$3
 TEAM_DRIVE_ID="${SHARED_DRIVE_ID}"
+FIRST_SPRINT_START="2025-01-27" # Adjust to base sprint start date, adjust only once.
+BASE_SPRINT_NUMBER=20             # Starting sprint number
 
-if [[ -z "$PROJECT_NAME" || -z "$BUILD_DIR_DEV" ]]; then
-  echo "Usage: $0 <PROJECT_NAME> <BUILD_DIR_DEV> <BUILD_DIR_PROD?>"
-  exit 1
-fi
-
-DRIVE_ROOT="gdrive:$PROJECT_NAME"
-
-# Sprint configuration
-FIRST_SPRINT_START="2025-03-31" # Adjust to base sprint start date, adjust only once.
-BASE_SPRINT_NUMBER=3           # Adjust to base sprint, adjust only once.
-
-FIRST_SPRINT_TIMESTAMP=$(date -d "$FIRST_SPRINT_START" +%s)
-CURRENT_TIMESTAMP=$(date +%s)
-
-# Function to get working days between two dates
-get_working_days() {
-  local start="$1"
-  local end="$2"
-  local count=0
-  local current_date="$start"
-
-  while [[ "$current_date" -lt "$end" ]]; do
-    day_of_week=$(date -d "@$current_date" +%u) # Get day of week (1=Monday, 7=Sunday)
-    if [[ "$day_of_week" -lt 6 ]]; then         # Count only Monday-Friday
-      ((count++))
-    fi
-    current_date=$((current_date + 86400)) # Move to next day
-  done
-
-  echo "$count"
-}
-
-# Get total working days from Sprint start
-WORKING_DAYS=$(get_working_days "$FIRST_SPRINT_TIMESTAMP" "$CURRENT_TIMESTAMP")
-
-# Calculate the current Sprint number (Each Sprint lasts for 15 working days)
-SPRINT_NUMBER=$((BASE_SPRINT_NUMBER + (WORKING_DAYS / 15)))
-
-# Format as Sprint_XX
-NEXT_SPRINT="Sprint_$(printf "%02d" $SPRINT_NUMBER)"
-
-echo "Current Sprint: $NEXT_SPRINT"
-
-DEST_DIR="$DRIVE_ROOT/$NEXT_SPRINT"
-
-# Create the sprint folder if it doesn't exist
-rclone mkdir "$DEST_DIR"
-
-# Function to check if directory contains APK files
-contains_apk_files() {
-  local dir="$1"
-  if [[ -d "$dir" ]] && [[ $(find "$dir" -maxdepth 1 -name "*.apk" -type f | wc -l) -gt 0 ]]; then
-    return 0  # Ada file APK
+# ============================ #
+#        DATE FUNCTIONS       #
+# ============================ #
+get_timestamp() {
+  local date_str="$1"
+  if [[ "$OSTYPE" == "darwin"* ]]; then
+    date -jf "%Y-%m-%d" "$date_str" +%s
   else
-    return 1  # Tidak ada file APK
+    date -d "$date_str" +%s
   fi
 }
 
-echo "Uploading APKs to phase"
+# ============================ #
+#        MAIN LOGIC START     #
+# ============================ #
 
-# Upload APKs jika ada di BUILD_DIR_DEV 1
-echo "==============================="
-echo "Current working directory: $(pwd)"
-ls -al
-echo "==============================="
-echo "🔍 Checking APK Files in $BUILD_DIR_DEV"
-# if contains_apk_files "$BUILD_DIR_DEV"; then
-echo "🏗️ Uploading APKs from $BUILD_DIR_DEV to $DEST_DIR..."
-rclone copy "$BUILD_DIR_DEV" "$DEST_DIR" --drive-team-drive="$SHARED_DRIVE_ID" --progress -vv
-# else
-#   echo "❌ Skipping upload: No APK files found in $BUILD_DIR_DEV"
-# fi
-echo "==============================="
+# Calculate timestamps
+FIRST_SPRINT_TIMESTAMP=$(get_timestamp "$FIRST_SPRINT_START")
+CURRENT_TIMESTAMP=$(date +%s)
 
-# Upload APKs jika ada di BUILD_DIR_PROD 2
-echo "🔍 Checking APK Files in $BUILD_DIR_PROD"
-echo "=============================="
-# if contains_apk_files "$BUILD_DIR_PROD"; then
-  echo "🏗️ Uploading APKs from $BUILD_DIR_PROD to $DEST_DIR..."
-  rclone copy "$BUILD_DIR_PROD" "$DEST_DIR" --drive-team-drive="$SHARED_DRIVE_ID" --progress -vv
-# else
-#   echo "❌ Skipping upload: No APK files found in $BUILD_DIR_PROD"
-# fi
-echo "==============================="
+# Calculate days passed since base sprint
+DAYS_DIFF=$(( (CURRENT_TIMESTAMP - FIRST_SPRINT_TIMESTAMP) / 86400 ))
+SPRINT_NUMBER=$((BASE_SPRINT_NUMBER + (DAYS_DIFF / 21)))
+NEXT_SPRINT="Sprint_$(printf "%02d" "$SPRINT_NUMBER")"
+
+echo "📦 Project       : $PROJECT_NAME"
+echo "📅 Current Sprint: $NEXT_SPRINT"
+echo "📁 Team Drive ID : $TEAM_DRIVE_ID"
+echo "-------------------------------"
+
+# Target directory on GDrive
+DEST_DIR="gdrive:$PROJECT_NAME/$NEXT_SPRINT"
+
+# Create sprint folder if it doesn't exist
+echo "📂 Creating directory on GDrive: $DEST_DIR"
+rclone mkdir "$DEST_DIR" --drive-team-drive="$TEAM_DRIVE_ID"
+
+# ============================ #
+#        UPLOAD FUNCTION      #
+# ============================ #
+upload_apk() {
+  local apk_path="$1"
+  local label="$2"
+
+  if [[ -f "$apk_path" ]]; then
+    echo "✅ Found $label at $apk_path"
+    echo "⬆️ Uploading $label to $DEST_DIR..."
+    rclone copy "$apk_path" "$DEST_DIR" \
+      --drive-team-drive="$TEAM_DRIVE_ID" \
+      --progress -vv
+  else
+    echo "❌ $label not found at $apk_path — skipping upload."
+  fi
+}
+
+# ============================ #
+#           UPLOAD            #
+# ============================ #
+upload_apk "$BUILD_FILE_DEV" "Development APK"
+upload_apk "$BUILD_FILE_PROD" "Production APK"
+
+echo "✅ All done. Files uploaded to: $DEST_DIR"
