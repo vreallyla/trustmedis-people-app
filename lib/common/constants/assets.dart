@@ -12,6 +12,7 @@ abstract class Assets {
   static String iconLoading = 'assets/icons/loading.gif';
   static String iconNoContent1 = 'assets/icons/no_content_1.svg';
   static String iconPin = 'assets/icons/pin.svg';
+  static String iconPinRed = 'assets/icons/pin-red.svg';
   static String iconPinWhite = 'assets/icons/pin-white.svg';
   static String iconPlus = 'assets/icons/plus.svg';
   static String iconPlusBlack = 'assets/icons/plus-black.svg';
@@ -42,6 +43,9 @@ abstract class Assets {
   static String attendanceLoc = 'assets/icons/attendance-loc.svg';
   static String attendanceShiftNotRegistered =
       'assets/icons/attendance-shift-not-registered.svg';
+  static String attendanceSwitch = 'assets/icons/attendance_switch.svg';
+  static String attendanceRedPersonMark =
+      'assets/icons/attendance_red_person_mark.svg';
 
   // logo
   static String logoBg = 'assets/logo-bg.svg';

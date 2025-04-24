@@ -12,7 +12,7 @@ import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_headi
 import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
 import 'package:trustmedis_careezy/common/widgets/typography/models/typography_model.dart';
 import 'package:trustmedis_careezy/features/card_attendance/card_attendance_controller.dart';
-import 'package:trustmedis_careezy/features/card_attendance/components/card_attendace_button.dart';
+import 'package:trustmedis_careezy/features/card_attendance/widgets/card_attendace_button.dart';
 import 'package:trustmedis_careezy/styles/m_colors.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
