@@ -54,23 +54,27 @@ upload_apk() {
   local apk_path="$1"
   local label="$2"
 
-  # Check if the APK file exists
-  # if [[ -f "$apk_path" ]]; then
+  if [[ -f "$apk_path" ]]; then
     echo "✅ Found $label at $apk_path"
     echo "⬆️ Uploading $label to $DEST_DIR..."
     rclone copy "$apk_path" "$DEST_DIR" \
       --drive-team-drive="$TEAM_DRIVE_ID" \
       --progress -vv
-  # else
-  #   echo "❌ $label not found at $apk_path — skipping upload."
-  # fi
+  else
+    echo "❌ $label not found at $apk_path — skipping upload."
+  fi
 }
 
 # ============================ #
 #           UPLOAD            #
 # ============================ #
-upload_apk "$BUILD_FILE_DEV" "Development APK"
-upload_apk "$BUILD_FILE_PROD" "Production APK"
+upload_apk "$BUILD_DIR_DEV" "Development APK"
+upload_apk "$BUILD_DIR_PROD" "Production APK"
+
+echo "DEBUG: BUILD_DIR_DEV=$BUILD_DIR_DEV"
+echo "DEBUG: BUILD_DIR_PROD=$BUILD_DIR_PROD"
+echo "DEBUG: pwd=$(pwd)"
+echo "DEBUG: ls -lah $(dirname "$BUILD_DIR_DEV")"
 
 echo "DEBUG: BUILD_DIR_DEV=$BUILD_DIR_DEV"
 echo "DEBUG: BUILD_DIR_PROD=$BUILD_DIR_PROD"
