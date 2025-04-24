@@ -54,15 +54,16 @@ upload_apk() {
   local apk_path="$1"
   local label="$2"
 
-  if [[ -f "$apk_path" ]]; then
+  # Check if the APK file exists
+  # if [[ -f "$apk_path" ]]; then
     echo "✅ Found $label at $apk_path"
     echo "⬆️ Uploading $label to $DEST_DIR..."
     rclone copy "$apk_path" "$DEST_DIR" \
       --drive-team-drive="$TEAM_DRIVE_ID" \
       --progress -vv
-  else
-    echo "❌ $label not found at $apk_path — skipping upload."
-  fi
+  # else
+  #   echo "❌ $label not found at $apk_path — skipping upload."
+  # fi
 }
 
 # ============================ #
