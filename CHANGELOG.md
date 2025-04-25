@@ -34,6 +34,7 @@ All notable changes to this project will be documented in this file.
 
 - Mengatasi Greyscreen pada Aplikasi Careezy. [16485](https://redmine.trustmedis.net/issues/16485)
 - Perbaikan Label Tombol Presensi. [16514](https://redmine.trustmedis.net/issues/16514)
+- [Edit Profil] Tempat Lahir Field Empty Opts
 
 ### Deprecated
 

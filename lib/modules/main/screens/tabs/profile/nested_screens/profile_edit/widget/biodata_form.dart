@@ -64,9 +64,13 @@ class BiodataForm extends StatelessWidget {
           isSmall: true,
           onFilter: (q, __) async {
             return ComboBoxModel.parseFromMap(
-                valueKey: 'kota_id',
-                labelKey: 'kota_nama',
-                data: await c.fetchCities(q));
+              valueKey: 'kota_id',
+              labelKey: 'kota_nama',
+              data: await c.fetchCities(
+                q: q == '' ? null : q,
+                withProvince: false,
+              ),
+            );
           },
         ),
         // END: INPUT PLACE OF BIRTH

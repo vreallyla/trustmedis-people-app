@@ -83,7 +83,9 @@ class AddressForm extends StatelessWidget {
             return ComboBoxModel.parseFromMap(
               valueKey: 'kota_id',
               labelKey: 'kota_nama',
-              data: await c.fetchCities(q),
+              data: await c.fetchCities(
+                q: q == '' ? null : q,
+              ),
             );
           },
         ),
