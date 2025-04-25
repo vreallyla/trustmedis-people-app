@@ -21,7 +21,7 @@ class OvertimeReqDetailScreen extends StatelessWidget {
             ? const SizedBox()
             : ButtonBackOrSubmitForm(
                 isSubmitDisabled: c.details[OvertimeVars.status] != 'PENDING',
-                isBackDisabled: !['PENDING']
+                isBackDisabled: !['PENDING', 'APPROVED']
                     .contains(c.details[OvertimeVars.status]),
                 onSubmit: c.onEdit,
                 onBack: c.onOpenCancelFormBottomSheet,

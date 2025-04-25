@@ -22,7 +22,7 @@ class LeaveReqDetailScreen extends StatelessWidget {
               ? const SizedBox()
               : ButtonBackOrSubmitForm(
                   isSubmitDisabled: c.details[LeaveVars.status] != 'PENDING',
-                  isBackDisabled: !['PENDING']
+                  isBackDisabled: !['PENDING', 'APPROVED']
                       .contains(c.details[LeaveVars.status]),
                   onSubmit: c.onEdit,
                   onBack: c.onOpenCancelFormBottomSheet,
