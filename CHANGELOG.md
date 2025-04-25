@@ -30,7 +30,7 @@ All notable changes to this project will be documented in this file.
 - Redesign dashboard. [15442](https://redmine.trustmedis.net/issues/15442)
 - Penyesuaian Color Palette Careezy. [16813](https://redmine.trustmedis.net/issues/16813)
 
-### Fixed
+### Fixed 
 
 - Mengatasi Greyscreen pada Aplikasi Careezy. [16485](https://redmine.trustmedis.net/issues/16485)
 - Perbaikan Label Tombol Presensi. [16514](https://redmine.trustmedis.net/issues/16514)
