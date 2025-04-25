@@ -600,7 +600,7 @@ class ProfileEditController extends GetxController {
 // END SIP
   }
 
-  Future<List> fetchCities(String q) async {
+  Future<List> fetchCities({String? q, bool withProvince = true}) async {
     final provinceVal =
         addressForm.getComboBoxValues(ProfileDetailVars.kProvicen);
     final fetch = await gql.run(
@@ -610,11 +610,21 @@ class ProfileEditController extends GetxController {
       variables: {
         'paging': {"limit": 50},
         'filter': {
-          "kota_nama": {"iLike": "%$q%"},
+          ...(q == null
+              ? {}
+              : {
+                  "kota_nama": {"iLike": "%$q%"},
+                }),
           "kota_aktif": {"eq": "y"},
-          "m_propinsi_id": {
-            "eq": provinceVal.isEmpty ? 0 : int.parse(provinceVal[0].value),
-          },
+          ...(withProvince
+              ? {
+                  "m_propinsi_id": {
+                    "eq": provinceVal.isEmpty
+                        ? 0
+                        : int.parse(provinceVal[0].value),
+                  },
+                }
+              : {})
         },
         'sorting': [
           {"field": "kota_nama", "direction": "ASC"}
