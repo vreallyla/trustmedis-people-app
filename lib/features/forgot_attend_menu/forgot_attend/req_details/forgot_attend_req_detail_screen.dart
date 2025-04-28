@@ -22,6 +22,7 @@ class ForgotAttendReqDetailScreen extends StatelessWidget {
               c.details[ForgotAttendVars.status],
             );
 
+
             return c.loading.value
                 ? const SizedBox()
                 : ButtonBackOrSubmitForm(

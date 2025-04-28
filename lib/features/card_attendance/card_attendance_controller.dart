@@ -24,6 +24,7 @@ import 'package:trustmedis_careezy/features/card_attendance/models/attend_model.
 import 'package:trustmedis_careezy/features/card_attendance/widgets/location_bottom_sheet.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+// test
 class CardAttendanceController extends GetxController {
   final loadingMap = true.obs;
   final Rx<AttendModel> attendData = AttendModel().obs;
@@ -39,6 +40,7 @@ class CardAttendanceController extends GetxController {
 
   // Location helper instance
   final loc = LocationHelpers();
+
 
   final RxBool switchTimeIsRun = false.obs;
 
@@ -454,7 +456,7 @@ class CardAttendanceController extends GetxController {
             'Gagal absen dikarenakan tidak dalam jangkauan radius absensi. Masuklah')) {
           dialogC.add(DialogMessageModel(
             message: e['message'],
-            title: 'Gagal Absensi',
+            title: 'Gagal Presensi',
             iconSvgPath: Assets.attendanceLoc,
             typeMsg: DialogMessageType.error,
           ));
@@ -462,7 +464,7 @@ class CardAttendanceController extends GetxController {
             e['message']) {
           dialogC.add(DialogMessageModel(
             message: e['message'],
-            title: 'Gagal Absensi',
+            title: 'Gagal Presensi',
             iconSvgPath: Assets.attendanceErrorOutOfRadius,
             typeMsg: DialogMessageType.error,
           ));
@@ -470,7 +472,7 @@ class CardAttendanceController extends GetxController {
             e['message']) {
           dialogC.add(DialogMessageModel(
             message: e['message'],
-            title: 'Gagal Absensi',
+            title: 'Gagal Presensi',
             iconSvgPath: Assets.attendanceErrorNoShift,
             typeMsg: DialogMessageType.error,
           ));
@@ -478,7 +480,7 @@ class CardAttendanceController extends GetxController {
             e['message']) {
           dialogC.add(DialogMessageModel(
             message: e['message'],
-            title: 'Gagal Absensi',
+            title: 'Gagal Presensi',
             buttonChild: const MText(
               text: 'Coba Lagi',
               level: MTextLevel.sm,
@@ -491,14 +493,14 @@ class CardAttendanceController extends GetxController {
             e['message']) {
           dialogC.add(DialogMessageModel(
             message: e['message'],
-            title: 'Gagal Absensi',
+            title: 'Gagal Presensi',
             iconSvgPath: Assets.attendanceErrorHoliday,
             typeMsg: DialogMessageType.error,
           ));
         } else {
           dialogC.add(DialogMessageModel(
             message: e['message'],
-            title: 'Gagal Absensi',
+            title: 'Gagal Presensi',
             typeMsg: DialogMessageType.error,
           ));
         }

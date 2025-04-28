@@ -18,6 +18,7 @@ import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/d
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/forgot_overtime_vars.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/req_details/widgets/forgot_overtime_cancel_form_bottom_sheet.dart';
 
+
 class ForgotOvertimeReqDetailController extends GetxController {
   final loading = true.obs;
   final String? id = Get.parameters['id'];

@@ -20,6 +20,7 @@ import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_scre
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/req_details/widgets/leave_cancel_form_bottom_sheet.dart';
 
+
 class LeaveReqDetailController extends GetxController {
   final loading = true.obs;
   final loadingCancel = false.obs;
