@@ -13,6 +13,7 @@ class OvertimeReqDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = Get.put(OvertimeReqDetailController());
 
+
     return ScaffoldTransaction(
       onRefresh: () async => await c.getDetails(),
       title: "Detil ${OvertimeVars.title}",

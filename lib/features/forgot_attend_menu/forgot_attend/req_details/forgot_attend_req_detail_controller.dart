@@ -18,6 +18,7 @@ import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/dat
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/forgot_attend_vars.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/req_details/widgets/forgot_attend_cancel_form_bottom_sheet.dart';
 
+
 class ForgotAttendReqDetailController extends GetxController {
   final loading = true.obs;
   final loadingCancel = false.obs;

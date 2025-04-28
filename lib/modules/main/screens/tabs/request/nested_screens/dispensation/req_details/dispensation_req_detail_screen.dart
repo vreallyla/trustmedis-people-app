@@ -1,12 +1,12 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
-
 import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_submit_form.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/req_details/dispensation_req_detail_controller.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/dispensation_vars.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/widgets/dispensation_details.dart';
+
 
 class DispensationReqDetailScreen extends StatelessWidget {
   const DispensationReqDetailScreen({super.key});
@@ -55,7 +55,6 @@ class DispensationReqDetailScreen extends StatelessWidget {
           final kComment = kStatus == 'CANCELLED'
               ? c.details[DispensationVars.cancellationReason]
               : c.details[DispensationVars.comment];
-
           final isDayType = kType == 'Harian';
           final kStartDate = c.details[DispensationVars.startDate];
           final kEndDate = c.details[DispensationVars.endDate];

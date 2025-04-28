@@ -36,7 +36,6 @@ class DispensationVars {
 
   static String cancellationReason = 'cancellationReason';
 
-
   // form name
   static String employeeCode = 'pegawaiNomor';
   static String employeeName = 'pegawaiNama';
