@@ -94,17 +94,6 @@ abstract class RDispensationQuery {
     }
   """;
 
-  static String update = r"""
-  mutation UpdateDispensationRequest(
-    $id: ID!
-    $update: DispensationRequestInput!
-  ) {
-    updateDispensationRequest(input: { id: $id, update: $update }) {
-      id
-    }
-  }
-""";
-
   static String approve = r"""
     mutation ApproveDispensationRequest($input: DispensationApprovalInput!) {
       approveDispensationRequest(input: $input) {
@@ -148,13 +137,6 @@ abstract class RDispensationQuery {
     }
   """;
 
-  static String cancelReq=r"""
-    mutation CancelDispensationRequest($input: CancelDispensationRequestInput!) {
-      cancelDispensationRequest(input: $input) {
-        id
-      }
-    }
-  """;
 
   static String approvalOne = r"""
     query ApprovalDispensationOne($id: ID!) {
