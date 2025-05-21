@@ -16,7 +16,7 @@ class F {
       case Flavor.staging:
         return 'Careezy [Staging]';
       case Flavor.production:
-        return 'Careezy by Trusmedis';
+        return 'Careezy Trusmedis';
     }
   }
     static String get envFilename => switch (appFlavor) {

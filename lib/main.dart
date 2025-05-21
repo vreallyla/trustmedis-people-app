@@ -21,7 +21,6 @@ FutureOr<void> main() async {
   // handdle issue notifications
   WidgetsFlutterBinding.ensureInitialized();
 
-
   // init env
   await dotenv.load(fileName: F.envFilename);
 
@@ -35,13 +34,16 @@ FutureOr<void> main() async {
   StorageController().setDeviceId();
 
   // init fcm
-  await Firebase.initializeApp(
-    options: F.appFlavor == Flavor.production
-        ? DefaultFirebaseDevOptions.currentPlatform
-        : F.appFlavor == Flavor.staging
-            ? DefaultFirebaseStagingOptions.currentPlatform
-            : DefaultFirebaseProdOptions.currentPlatform,
-  );
+  if (Firebase.apps.isEmpty) {
+    await Firebase.initializeApp(
+      name: 'app_${F.appFlavor.name}',
+      options: F.appFlavor == Flavor.production
+          ? DefaultFirebaseDevOptions.currentPlatform
+          : F.appFlavor == Flavor.staging
+              ? DefaultFirebaseStagingOptions.currentPlatform
+              : DefaultFirebaseProdOptions.currentPlatform,
+    );
+  }
   await FcmHelpers().initToken();
   FcmHelpers().onInit();
 

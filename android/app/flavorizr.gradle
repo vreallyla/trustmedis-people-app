@@ -15,7 +15,7 @@ android {
         production {
             dimension "flavor-type"
             applicationId "com.trusmedis.careezy"
-            resValue "string", "app_name", "Careezy by Trusmedis"
+            resValue "string", "app_name", "Careezy Trusmedis"
         }
     }
 }

@@ -17,7 +17,7 @@ flavors:
       bundleId: "com.trusmedis.careezy.staging"
   production:
     app:
-      name: "Careezy by Trusmedis"
+      name: "Trustmedis Careezy"
     android:
       flavorDimension: "app"
       applicationId: "com.trusmedis.careezy"
