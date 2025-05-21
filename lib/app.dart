@@ -13,6 +13,7 @@ import 'package:trustmedis_careezy/common/utils/fcm_helpers.dart';
 
 import 'package:trustmedis_careezy/common/utils/log.dart';
 import 'package:trustmedis_careezy/features/card_attendance/card_attendance_controller.dart';
+import 'package:trustmedis_careezy/flavors.dart';
 import 'package:trustmedis_careezy/modules/main/main_controller.dart';
 import 'package:trustmedis_careezy/modules/splash_screen/splash_screen.dart';
 import 'package:trustmedis_careezy/modules/splash_screen/splash_screen_controller.dart';
@@ -120,7 +121,7 @@ class _AppState extends State<App> {
     ]);
 
     return GetMaterialApp(
-      title: 'Flutter Demo',
+      title: F.name,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         // textTheme: GoogleFonts.poppinsTextTheme(textTheme).copyWith(
