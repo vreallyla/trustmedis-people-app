@@ -54,7 +54,7 @@ class ValidateHelpers {
   /// example:
   /// old value of [validateC].getValidate([getParentValidateKey]) -> ``` [{'foo':['bar'],'john':['doe']}] ```
   /// after excecuted setChildValidateByKey('foo') -> ``` [{'john':['doe']}] ```
-  removeChildValidateByKey(String childKey) {
+  void removeChildValidateByKey(String childKey) {
     final currValidateData = validateC.getValidate(parentKey!);
     Map<String, List<String>> response = {};
 

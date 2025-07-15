@@ -31,7 +31,11 @@ class CardCanvas extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.all(Radius.circular(radius)),
-            color: isTransparent ? bg.withOpacity(0.3) : bg),
+            color: isTransparent
+                ? bg.withAlpha(
+                    (0.3 * 255).toInt(),
+                  )
+                : bg),
         child: getChild,
       );
     }
@@ -39,7 +43,11 @@ class CardCanvas extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.all(Radius.circular(radius)),
-        color: isTransparent ? bg.withOpacity(0.3) : bg,
+        color: isTransparent
+            ? bg.withAlpha(
+                (0.3 * 255).toInt(),
+              )
+            : bg,
       ),
       child: getChild,
     );

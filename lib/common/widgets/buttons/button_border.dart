@@ -14,7 +14,7 @@ import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class ButtonBorder extends StatelessWidget {
   const ButtonBorder({
-    Key? key,
+    super.key,
     required this.textButton,
     this.width,
     this.isLoading = false,
@@ -27,7 +27,7 @@ class ButtonBorder extends StatelessWidget {
     this.suffixIcon,
     this.prefixIcon,
     this.onPressed,
-  }) : super(key: key);
+  });
 
   final String textButton;
   final bool isLoading;
@@ -83,12 +83,12 @@ class ButtonBorder extends StatelessWidget {
                 ? ElevatedButton(
                     onPressed: excPressed,
                     style: ButtonStyle(
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                         RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4.0),
                         ),
                       ),
-                      backgroundColor: MaterialStateColor.resolveWith(
+                      backgroundColor: WidgetStateProperty.resolveWith(
                         (states) => (MColors.grey.l2),
                       ),
                     ),

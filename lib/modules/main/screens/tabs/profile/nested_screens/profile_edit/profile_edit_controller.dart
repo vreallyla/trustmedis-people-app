@@ -886,7 +886,7 @@ class ProfileEditController extends GetxController {
     }
   }
 
-  onSubmitProfile() async {
+  Future<void> onSubmitProfile() async {
     try {
       if (!biodataForm.isValidateValid()) return;
 
@@ -937,7 +937,7 @@ class ProfileEditController extends GetxController {
     }
   }
 
-  onSubmitAddress() async {
+  Future<void> onSubmitAddress() async {
     try {
       if (!addressForm.isValidateValid()) return;
 
@@ -990,7 +990,7 @@ class ProfileEditController extends GetxController {
     }
   }
 
-  onSubmitEducation() async {
+  Future<void> onSubmitEducation() async {
     try {
       if (!educationForm.isValidateValid()) {
         return;
@@ -1052,8 +1052,7 @@ class ProfileEditController extends GetxController {
                     kUniversityID: education['university']?['id'] != null
                         ? int.parse(education['university']['id'].toString())
                         : null
-                  })
-              .toList(),
+                  }),
           {
             kCertificatePictureID:
                 (data[kCertificatePictureID] ?? []).length == 0
@@ -1092,7 +1091,7 @@ class ProfileEditController extends GetxController {
     }
   }
 
-  onSubmitCertificateTraine() async {
+  Future<void> onSubmitCertificateTraine() async {
     try {
       if (!certificateTraineForm.isValidateValid()) return;
 
@@ -1176,7 +1175,7 @@ class ProfileEditController extends GetxController {
     }
   }
 
-  onSubmitFamily() async {
+  Future<void> onSubmitFamily() async {
     try {
       if (!familyForm.isValidateValid()) return;
 
@@ -1241,7 +1240,7 @@ class ProfileEditController extends GetxController {
     }
   }
 
-  onSubmitStrSip() async {
+  Future<void> onSubmitStrSip() async {
     try {
       final bool strValid = strForm.isValidateValid();
       final bool sipValid = sipForm.isValidateValid();
@@ -1309,7 +1308,7 @@ class ProfileEditController extends GetxController {
               kPermitNumber: e[kPermitNumber],
               kType: e[kType],
             };
-          }).toList(),
+          }),
           ...(isStrActive.value
               ? [
                   {

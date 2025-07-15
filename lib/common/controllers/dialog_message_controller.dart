@@ -76,7 +76,7 @@ class DialogMessageConttroler extends GetxController {
     super.onClose();
   }
 
-  disposeWorker() {
+  void disposeWorker() {
     debounceDialogEngine.dispose();
   }
 

@@ -48,12 +48,10 @@ class _OnboardingCarouselSlideState extends State<OnboardingCarouselSlide> {
   Widget build(BuildContext context) {
     final height = Get.height * 0.60;
 
-    CarouselController buttonCarouselController = CarouselController();
 
     return Stack(
       children: [
         CarouselSlider(
-          carouselController: buttonCarouselController,
           options: CarouselOptions(
             height: height,
             viewportFraction: 1,

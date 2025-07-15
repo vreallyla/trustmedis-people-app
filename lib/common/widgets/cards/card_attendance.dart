@@ -277,7 +277,7 @@ class _CardAttendanceTimeRunnerState extends State<CardAttendanceTimeRunner> {
   String dateNow = getCurrentDate();
   String timeNow = getCurrentTime();
 
-  intervalTime(_) async {
+  void intervalTime() async {
     final DateTime parsedDate = parseTz();
     final currentDate = getCurrentDate(date: parsedDate);
     final currentTime = getCurrentTime(date: parsedDate);
@@ -293,7 +293,7 @@ class _CardAttendanceTimeRunnerState extends State<CardAttendanceTimeRunner> {
     super.initState();
     dateInterval = Timer.periodic(
       const Duration(seconds: 1),
-      (_) => intervalTime(_),
+      (_) => intervalTime(),
     );
   }
 

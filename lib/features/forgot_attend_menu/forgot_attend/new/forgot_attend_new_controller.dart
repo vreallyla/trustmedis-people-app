@@ -54,20 +54,20 @@ class ForgotAttendNewController extends GetxController {
 
     super.onInit();
 
-    _everType = ever(formHelpers.formData[ForgotAttendVars.type], (_) {
+    _everType = ever(formHelpers.formData[ForgotAttendVars.type], (val) {
       formHelpers.removeValidateMessage(ForgotAttendVars.checkinTime);
       formHelpers.removeValidateMessage(ForgotAttendVars.checkoutTime);
 
-      if (_ is! List<ComboBoxModel>) {
+      if (val is! List<ComboBoxModel>) {
         return;
       }
 
-      if ((_).isEmpty) {
+      if ((val).isEmpty) {
         formHelpers.formData[ForgotAttendVars.checkinTime].value = null;
         formHelpers.formData[ForgotAttendVars.checkoutTime].value = null;
-      } else if ((_)[0].value == 'Lupa jam masuk') {
+      } else if ((val)[0].value == 'Lupa jam masuk') {
         formHelpers.formData[ForgotAttendVars.checkoutTime].value = null;
-      } else if ((_)[0].value == 'Lupa jam keluar') {
+      } else if ((val)[0].value == 'Lupa jam keluar') {
         formHelpers.formData[ForgotAttendVars.checkinTime].value = null;
       }
     });
@@ -252,15 +252,15 @@ class ForgotAttendNewController extends GetxController {
         title: 'Berhasil Konfirmasi Kehadiran',
         typeMsg: DialogMessageType.success,
       ));
-    } catch (_) {
+    } catch (err) {
       isSubmitData.value = false;
 
-      if (GetKeys.checkError(_)) return;
+      if (GetKeys.checkError(err)) return;
 
       String defaultMsg = 'Pengajuan kehadiran Anda gagal. Silakan coba lagi.';
 
       dialogC.add(DialogMessageModel(
-        message: _ is Map ? _['message'] ?? defaultMsg : defaultMsg,
+        message: err is Map ? err['message'] ?? defaultMsg : defaultMsg,
         title: 'Pengajuan Kehadiran Gagal',
         typeMsg: DialogMessageType.error,
         iconSvgPath: Assets.dialogRemove,

@@ -101,14 +101,12 @@ class DataListWithDateAndCategoryFilterVars {
     CardTransFilterCategory(label: statusRowAllLabel, value: statusRowAll),
     ...statusOpts
         .where((element) => element.value != statusRowCancel)
-        .map((e) => CardTransFilterCategory(label: e.label, value: e.value))
-        .toList(),
+        .map((e) => CardTransFilterCategory(label: e.label, value: e.value)),
   ];
 
   static List<CardTransFilterCategory> categoryWithCanceledOpts = [
     CardTransFilterCategory(label: statusRowAllLabel, value: statusRowAll),
     ...statusOpts
-        .map((e) => CardTransFilterCategory(label: e.label, value: e.value))
-        .toList(),
+        .map((e) => CardTransFilterCategory(label: e.label, value: e.value)),
   ];
 }

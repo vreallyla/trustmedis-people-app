@@ -215,8 +215,7 @@ class ProfileDetailController extends GetxController {
       universityName: education['university']?['name'],
       fileName: education['certificate']?['originalName'] != null
           ? (education['certificate']?['originalName'] +
-              '.' +
-              education['certificate']?['extension'])
+              '.${education['certificate']?['extension']}')
           : null,
     );
 
@@ -343,7 +342,7 @@ class ProfileDetailController extends GetxController {
             : null,
         permitDocumentID: sipDoc['id'] != null ? int.parse(sipDoc['id']) : null,
         permitDocumentName: sipDoc['id'] != null
-            ? (sipDoc['originalName'] + '.' + sipDoc['extension'])
+            ? (sipDoc['originalName'] + '.${sipDoc['extension']}')
             : null,
         permitDocumentUrl: sipDoc['pathUrl'],
         permitID: sipResponse['id'] != null
@@ -362,7 +361,7 @@ class ProfileDetailController extends GetxController {
             : null,
         permitDocumentID: strDoc['id'] != null ? int.parse(strDoc['id']) : null,
         permitDocumentName: strDoc['id'] != null
-            ? (strDoc['originalName'] + '.' + strDoc['extension'])
+            ? (strDoc['originalName'] + '.${strDoc['extension']}')
             : null,
         permitDocumentUrl: strDoc['pathUrl'],
         permitID: strResponse['id'] != null

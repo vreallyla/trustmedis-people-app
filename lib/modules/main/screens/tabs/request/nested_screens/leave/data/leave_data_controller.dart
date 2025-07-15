@@ -92,7 +92,7 @@ class LeaveDataController extends GetxController {
   }
 
   DataListWithDateAndCategoryFilterRowModel onRequestRow(
-      i, Map<String, dynamic> dt) {
+      int i, Map<String, dynamic> dt) {
     String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
       dt['status'],
     );
@@ -123,7 +123,7 @@ class LeaveDataController extends GetxController {
 
     if (status != null) {
       vars = {
-         'leaveRequest': {
+        'leaveRequest': {
           'status': {'eq': status}
         },
       };
@@ -157,8 +157,7 @@ class LeaveDataController extends GetxController {
   }
 
   DataListWithDateAndCategoryFilterRowModel onApprovalRow(
-      i, Map<String, dynamic> dt) {
-
+      int i, Map<String, dynamic> dt) {
     final request = dt['leaveRequest'] ?? {};
     final employee = request['employee'] ?? {};
     final leave = request['leave'] ?? {};

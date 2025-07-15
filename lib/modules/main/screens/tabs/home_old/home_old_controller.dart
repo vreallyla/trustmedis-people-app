@@ -36,7 +36,7 @@ class HomeController extends GetxController {
 
   @override
   void onInit() {
-    alreadyCheckinWorker = debounce(alreadyCheckin, countinAttend,
+    alreadyCheckinWorker = debounce(alreadyCheckin, (bool _) => countinAttend(),
         time: const Duration(milliseconds: 500));
 
     super.onInit();
@@ -56,7 +56,7 @@ class HomeController extends GetxController {
     super.onClose();
   }
 
-  countinAttend(_) {
+  void countinAttend() {
     if (countInterval != null) countInterval!.cancel();
 
     if (checkInDate.value == null || !alreadyCheckin.value) return;

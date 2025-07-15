@@ -19,7 +19,7 @@ class FcmRedirectController extends GetxController {
   final loadingC = Get.find<LoadingController>();
   final authC = Get.find<AuthCredentialController>();
 
-  redirectNow() async {
+  void redirectNow() async {
     final token = storageC.getToken();
     final branchCode = storageC.getBranch();
 

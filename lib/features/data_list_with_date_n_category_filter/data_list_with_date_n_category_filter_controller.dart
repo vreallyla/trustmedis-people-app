@@ -118,13 +118,13 @@ class DataListWithDateAndCategoryFilterController extends GetxController {
     if (resp.category != null) categorySelected.value = resp.category!;
   }
 
-  refreshList(RefreshController controller) async {
+  void refreshList(RefreshController controller) async {
     paginate.resetOffside();
     await getList(withoutLoading: true);
     controller.refreshCompleted();
   }
 
-  nextList(RefreshController controller, _) async {
+  void nextList(RefreshController controller, _) async {
     paginate.nextOffside();
     await getList(withoutLoading: true, isNext: true);
     controller.loadComplete();

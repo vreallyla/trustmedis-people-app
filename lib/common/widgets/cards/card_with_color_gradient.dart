@@ -3,14 +3,14 @@ import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model
 
 class CardWithColorGradient extends StatelessWidget {
   const CardWithColorGradient({
-    Key? key,
+    super.key,
     this.width = double.infinity,
     this.height,
     this.paddingLevel = SpacingLevel.l2,
     this.roundLevel = SpacingLevel.l2,
     required this.child,
     required this.colorGradient,
-  }) : super(key: key);
+  });
 
   final double? width;
   final double? height;

@@ -155,7 +155,7 @@ class _InputFilesState extends State<InputFiles> {
         (InputFilesModel(
           url: fetch['pathUrl'].toString(),
           value: fetch['id'].toString(),
-          label: fetch['originalName'] + '.' + fetch['extension'],
+          label: fetch['originalName'] + '.${fetch['extension']}',
         ))
       ];
     }
@@ -251,7 +251,7 @@ class _InputFilesState extends State<InputFiles> {
         (InputFilesModel(
           url: fetch['pathUrl'].toString(),
           value: fetch['id'].toString(),
-          label: fetch['originalName'] + '.' + fetch['extension'],
+          label: fetch['originalName'] + '.${fetch['extension']}',
         ))
       ];
     }
@@ -346,37 +346,35 @@ class _InputFilesState extends State<InputFiles> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ...widget.values
-                    .map((dt) => MSpacingSide(
-                          bottomLevel: SpacingLevel.l0_5,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              InkWell(
-                                onTap: () => onPreviewFile(dt.url),
-                                child: SizedBox(
-                                  width: Get.width - 98,
-                                  child: MText(
-                                    text: dt.label,
-                                    level: MTextLevel.sm,
-                                    color: MColors.blue.l5,
-                                    maxLines: 3,
-                                    isElipsis: true,
-                                  ),
-                                ),
+                ...widget.values.map((dt) => MSpacingSide(
+                      bottomLevel: SpacingLevel.l0_5,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          InkWell(
+                            onTap: () => onPreviewFile(dt.url),
+                            child: SizedBox(
+                              width: Get.width - 98,
+                              child: MText(
+                                text: dt.label,
+                                level: MTextLevel.sm,
+                                color: MColors.blue.l5,
+                                maxLines: 3,
+                                isElipsis: true,
                               ),
-                              InkWell(
-                                onTap: () => removeFile(dt),
-                                child: IconifyIcon(
-                                  icon: 'tabler:circle-x',
-                                  size: spacingList[SpacingLevel.l2_5]!,
-                                  color: MColors.red.l6,
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
-                        ))
-                    .toList(),
+                          InkWell(
+                            onTap: () => removeFile(dt),
+                            child: IconifyIcon(
+                              icon: 'tabler:circle-x',
+                              size: spacingList[SpacingLevel.l2_5]!,
+                              color: MColors.red.l6,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )),
 
                 // GAP
                 if (widget.values.isNotEmpty)

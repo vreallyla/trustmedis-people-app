@@ -63,18 +63,18 @@ class DispensationNewController extends GetxController {
     balanceDuration.value = 0;
 
     _everStartDate =
-        ever(formHelpers.formData[DispensationVars.startDate], (_) {
-      if (_.runtimeType == DateTime &&
-          checkDateRangeInvalid(_ as DateTime,
+        ever(formHelpers.formData[DispensationVars.startDate], (val) {
+      if (val.runtimeType == DateTime &&
+          checkDateRangeInvalid(val as DateTime,
               formHelpers.formData[DispensationVars.endDate].value)) {
         formHelpers.formData[DispensationVars.endDate].value = null;
       }
     });
-    _everEndDate = ever(formHelpers.formData[DispensationVars.endDate], (_) {
-      if (_.runtimeType == DateTime &&
+    _everEndDate = ever(formHelpers.formData[DispensationVars.endDate], (val) {
+      if (val.runtimeType == DateTime &&
           checkDateRangeInvalid(
               formHelpers.formData[DispensationVars.startDate].value,
-              _ as DateTime)) {
+              val as DateTime)) {
         formHelpers.formData[DispensationVars.startDate].value = null;
       }
     });
@@ -93,18 +93,20 @@ class DispensationNewController extends GetxController {
     });
 
     _everType =
-        ever(formHelpers.formData[DispensationVars.dispensationId], (_) {
-      if (_ is! List<ComboBoxModel> || _.isEmpty || _[0].others is! Map) return;
+        ever(formHelpers.formData[DispensationVars.dispensationId], (val) {
+      if (val is! List<ComboBoxModel> || val.isEmpty || val[0].others is! Map) {
+        return;
+      }
 
-      final newCond = _[0].others?['type'] == 'Harian';
+      final newCond = val[0].others?['type'] == 'Harian';
 
-      if ((_[0].others?['type'] == 'Harian') && newCond != isDayType.value) {
+      if ((val[0].others?['type'] == 'Harian') && newCond != isDayType.value) {
         formHelpers.formData[DispensationVars.startDate].value = null;
         formHelpers.formData[DispensationVars.endDate].value = null;
         formHelpers.formData[DispensationVars.countHour].value =
             TextEditingController(text: '0 Hari');
       }
-      if ((_[0].others?['type'] == 'Jam') && newCond != isDayType.value) {
+      if ((val[0].others?['type'] == 'Jam') && newCond != isDayType.value) {
         isInsufficientBalance.value = false;
 
         formHelpers.formData[DispensationVars.date].value = null;
@@ -113,11 +115,11 @@ class DispensationNewController extends GetxController {
         formHelpers.formData[DispensationVars.countHour].value =
             TextEditingController(text: '0 Jam 0 Menit');
       }
-      Logger().info(_[0].others);
+      Logger().info(val[0].others);
 
-      isDayType.value = _[0].others?['type'] == 'Harian';
+      isDayType.value = val[0].others?['type'] == 'Harian';
       balanceDuration.value =
-          int.parse(_[0].others?['balance']?.toString() ?? '0');
+          int.parse(val[0].others?['balance']?.toString() ?? '0');
 
       formHelpers.removeChildValidateByKey(DispensationVars.countHour);
       isInsufficientBalance.value = false;
@@ -352,15 +354,15 @@ class DispensationNewController extends GetxController {
             'Pengajuan dispensasi Anda berhasil. Anda dapat melihat status dispensasi.',
         typeMsg: DialogMessageType.success,
       ));
-    } catch (_) {
+    } catch (err) {
       isSubmitData.value = false;
 
-      if (GetKeys.checkError(_)) return;
+      if (GetKeys.checkError(err)) return;
 
       String defaultMsg = 'Pengajuan dispensasi Anda gagal. Silakan coba lagi.';
 
       dialogC.add(DialogMessageModel(
-        message: _ is Map ? _['message'] ?? defaultMsg : defaultMsg,
+        message: err is Map ? err['message'] ?? defaultMsg : defaultMsg,
         title: 'Pengajuan Dispensasi Gagal',
         typeMsg: DialogMessageType.error,
         iconSvgPath: Assets.dialogRemove,

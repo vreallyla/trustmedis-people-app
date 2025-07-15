@@ -90,7 +90,7 @@ class ForgotAttendDataController extends GetxController {
   }
 
   DataListWithDateAndCategoryFilterRowModel onRequestRow(
-      i, Map<String, dynamic> dt) {
+      int i, Map<String, dynamic> dt) {
     String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
       dt['status'],
     );
@@ -151,7 +151,7 @@ class ForgotAttendDataController extends GetxController {
   }
 
   DataListWithDateAndCategoryFilterRowModel onApprovalRow(
-      i, Map<String, dynamic> dt) {
+      int i, Map<String, dynamic> dt) {
     String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
       dt['status'],
     );

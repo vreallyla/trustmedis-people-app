@@ -54,18 +54,18 @@ class ForgotOvertimeNewController extends GetxController {
 
     super.onInit();
 
-    _everType = ever(formHelpers.formData[ForgotOvertimeVars.type], (_) {
+    _everType = ever(formHelpers.formData[ForgotOvertimeVars.type], (val) {
       formHelpers.removeValidateMessage(ForgotOvertimeVars.checkinTime);
       formHelpers.removeValidateMessage(ForgotOvertimeVars.checkoutTime);
 
-      if (_ is! List<ComboBoxModel>) return;
+      if (val is! List<ComboBoxModel>) return;
 
-      if ((_).isEmpty) {
+      if ((val).isEmpty) {
         formHelpers.formData[ForgotOvertimeVars.checkinTime].value = null;
         formHelpers.formData[ForgotOvertimeVars.checkoutTime].value = null;
-      } else if ((_)[0].value == 'Lupa Jam Masuk') {
+      } else if ((val)[0].value == 'Lupa Jam Masuk') {
         formHelpers.formData[ForgotOvertimeVars.checkoutTime].value = null;
-      } else if ((_)[0].value == 'Lupa Jam Keluar') {
+      } else if ((val)[0].value == 'Lupa Jam Keluar') {
         formHelpers.formData[ForgotOvertimeVars.checkinTime].value = null;
       }
     });
@@ -257,16 +257,16 @@ class ForgotOvertimeNewController extends GetxController {
         title: 'Update Absensi Berhasil',
         typeMsg: DialogMessageType.success,
       ));
-    } catch (_) {
+    } catch (err) {
       isSubmitData.value = false;
 
-      if (GetKeys.checkError(_)) return;
+      if (GetKeys.checkError(err)) return;
 
       String defaultMsg =
           'Pengajuan update absensi Anda gagal. Silakan coba lagi.';
 
       dialogC.add(DialogMessageModel(
-        message: _ is Map ? _['message'] ?? defaultMsg : defaultMsg,
+        message: err is Map ? err['message'] ?? defaultMsg : defaultMsg,
         title: 'Update Absensi Gagal',
         typeMsg: DialogMessageType.error,
         iconSvgPath: Assets.dialogRemove,

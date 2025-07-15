@@ -296,7 +296,7 @@ class AuthController extends GetxController {
     return (fetch['data'] ?? []).toList();
   }
 
-  openOtpForm() {
+  void openOtpForm() {
     Get.back();
     Get.bottomSheet(
         ButtomSheetOtp(

@@ -179,13 +179,13 @@ class _InputTextAreaState extends State<InputTextArea> {
     return null;
   }
 
-  onShowPassword() {
+  void onShowPassword() {
     setState(() {
       showPassword = !showPassword;
     });
   }
 
-  onChanged(String val) {
+  void onChanged(String val) {
     if (val.isNotEmpty) {
       if (!showRemoveValueIcon) {
         setState(() {
@@ -205,7 +205,7 @@ class _InputTextAreaState extends State<InputTextArea> {
     if (widget.onChanged != null) widget.onChanged!(val);
   }
 
-  addValidate() {
+  void addValidate() {
     final helpers = widget.formHelpers;
     final childKey = widget.name;
 

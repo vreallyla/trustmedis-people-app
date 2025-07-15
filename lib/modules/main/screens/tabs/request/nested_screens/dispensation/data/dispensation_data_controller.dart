@@ -94,7 +94,7 @@ class DispensationDataController extends GetxController {
   }
 
   DataListWithDateAndCategoryFilterRowModel onRequestRow(
-      i, Map<String, dynamic> dt) {
+      int i, Map<String, dynamic> dt) {
     String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
       dt['status'],
     );
@@ -175,7 +175,7 @@ class DispensationDataController extends GetxController {
   }
 
   DataListWithDateAndCategoryFilterRowModel onApprovalRow(
-      i, Map<String, dynamic> dt) {
+      int i, Map<String, dynamic> dt) {
     final request = dt['dispensationRequest'] ?? {};
     final employee = request['employee'] ?? {};
     final dispensation = request['dispensation'] ?? {};

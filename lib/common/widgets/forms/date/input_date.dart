@@ -154,14 +154,14 @@ class _InputDateState extends State<InputDate> {
                 surfaceTintColor: Colors.white, // bg body
 
                 todayBackgroundColor:
-                    const MaterialStatePropertyAll(Colors.transparent),
+                    const WidgetStatePropertyAll(Colors.transparent),
                 todayBorder: const BorderSide(
                   width: 1,
                   color: Colors.red,
                 ),
 
                 todayForegroundColor:
-                    MaterialStatePropertyAll(MColors.greenIHC.l6),
+                    WidgetStatePropertyAll(MColors.greenIHC.l6),
                 rangePickerBackgroundColor: Colors.amber,
                 rangeSelectionBackgroundColor: Colors.black,
                 weekdayStyle: TextStyle(color: MColors.dark.l2),

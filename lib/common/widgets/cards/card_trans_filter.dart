@@ -229,7 +229,7 @@ class _CardTransFilterState extends State<CardTransFilter> {
                           ),
                         ),
                       );
-                    }).toList(),
+                    }),
                   ],
                 ),
               ),

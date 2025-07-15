@@ -27,7 +27,7 @@ class MainScreenState extends State<MainScreen> {
     changeTab();
   }
 
-  changeTab() async {
+  void changeTab() async {
     // if (controller.menuKey.value != null) return;
 
     final tab = Get.parameters['tab'];

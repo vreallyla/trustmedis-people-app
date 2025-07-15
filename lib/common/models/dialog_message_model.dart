@@ -23,7 +23,7 @@ class DialogMessageModel {
     this.buttonChild,
   });
 
-  toMap() {
+  Map<String, dynamic> toMap() {
     return {
       'typeMsg': typeMsg,
       'title': title,

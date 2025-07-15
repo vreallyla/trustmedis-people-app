@@ -8,7 +8,7 @@ abstract class RLeaveQuery {
   static String statusRejected = 'REJECTED';
   static const int rowLimit = PageList.limitMd;
 
-  static reqList(RLeaveStatusType? status) {
+  static String reqList(RLeaveStatusType? status) {
     // filter replacing
     String statusFinal = '';
 

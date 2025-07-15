@@ -49,17 +49,18 @@ class _HomeHeadCheckinActionState extends State<HomeHeadCheckinAction> {
             padding: EdgeInsets.all(spacingList[SpacingLevel.l2]!),
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              color: MColors.blueIHC.l3.withOpacity(.3),
+              color: MColors.blueIHC.l3.withAlpha((.3 * 255).toInt()),
               borderRadius: BorderRadius.circular(24),
               border: Border(
                 top: BorderSide(
                   width: 3,
-                  color: Colors.white.withOpacity(0.6000000238418579),
+                  color: Colors.white
+                      .withAlpha((0.6000000238418579 * 255).toInt()),
                 ),
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(.3),
+                  color: Colors.black.withAlpha((.3 * 255).toInt()),
                   blurRadius: 15,
                   offset: const Offset(0, 200),
                   spreadRadius: -5,

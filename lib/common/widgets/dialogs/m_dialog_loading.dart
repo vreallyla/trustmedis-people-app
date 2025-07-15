@@ -22,7 +22,7 @@ class _MDialogLoadingState extends State<MDialogLoading> {
     return PopScope(
       canPop: false,
       child: Scaffold(
-        backgroundColor: Colors.grey.withOpacity(0.05),
+        backgroundColor: Colors.grey.withAlpha((0.05 * 255).toInt()),
         body: SafeArea(
             child: Center(
           child: ClipRRect(
@@ -38,7 +38,7 @@ class _MDialogLoadingState extends State<MDialogLoading> {
                   height: 100,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(1),
+                    color: Colors.white,
                     borderRadius: const BorderRadius.all(Radius.circular(12)),
                   ),
                   child: Column(

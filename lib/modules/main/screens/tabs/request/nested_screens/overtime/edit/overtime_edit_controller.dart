@@ -296,7 +296,9 @@ class OvertimeEditController extends GetxController {
 
     if (fetch == null ||
         fetch['__typename'] != 'MasterOvertimeConnection' ||
-        fetch['nodes'] is! List) return [];
+        fetch['nodes'] is! List) {
+      return [];
+    }
 
     return fetch['nodes'].toList();
   }
@@ -367,25 +369,25 @@ class OvertimeEditController extends GetxController {
         title: 'Update  Lembur Berhasil',
         typeMsg: DialogMessageType.success,
       ));
-    } catch (_) {
+    } catch (err) {
       isSubmitData.value = false;
 
-      final hasMsg = _ is Map && _.containsKey('message');
+      final hasMsg = err is Map && err.containsKey('message');
 
-      if (GetKeys.checkError(_)) return;
+      if (GetKeys.checkError(err)) return;
 
       detailC.getDetails(withLoading: true);
 
       dialogC.add(DialogMessageModel(
         message: hasMsg
-            ? _['message']
+            ? err['message']
             : 'Pembaruan Pengajuan lembur Anda gagal. Silakan coba lagi.',
         title: 'Update Lembur Gagal',
         typeMsg: DialogMessageType.error,
         iconSvgPath: Assets.dialogRemove,
       ));
 
-      Logger().error(_);
+      Logger().error(err);
     }
   }
 }

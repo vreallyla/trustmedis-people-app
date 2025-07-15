@@ -28,7 +28,7 @@ class RequestNestedScafold extends StatelessWidget {
     final mainC = Get.find<MainController>();
     return PopScope(
       canPop: false,
-      onPopInvoked: (_) {
+      onPopInvokedWithResult: (bool didPop, _) {
         mainC.removeNextRouteOnLast();
       },
       child: ScafoldMain(

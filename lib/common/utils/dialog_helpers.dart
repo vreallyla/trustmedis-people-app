@@ -10,7 +10,7 @@ import 'package:trustmedis_careezy/common/widgets/dialogs/m_dialog_loading.dart'
 class DialogHelpers {
   bool isLoadingShowing = false;
 
-  run(DialogMessageModel model) async {
+  void run(DialogMessageModel model) async {
     Get.dialog(
       barrierDismissible: false,
       MDialogCommon(
@@ -32,7 +32,7 @@ class DialogHelpers {
         title: 'Segera Hadir'));
   }
 
-  confirm(DialogConfirmModel model) async {
+  void confirm(DialogConfirmModel model) async {
     Get.dialog(
         barrierDismissible: false,
         MDialogConfirm(
@@ -46,7 +46,7 @@ class DialogHelpers {
         ));
   }
 
-  withInput(DialogWithInputModel model) async {
+  void withInput(DialogWithInputModel model) async {
     Get.dialog(
         barrierDismissible: false,
         MDialogWInput(
@@ -62,7 +62,7 @@ class DialogHelpers {
         ));
   }
 
-  showLoading() {
+  void showLoading() {
     if (isLoadingShowing) return;
 
     isLoadingShowing = true;
@@ -72,7 +72,7 @@ class DialogHelpers {
     );
   }
 
-  closeLoading() {
+  void closeLoading() {
     if (!isLoadingShowing) return;
     isLoadingShowing = false;
 

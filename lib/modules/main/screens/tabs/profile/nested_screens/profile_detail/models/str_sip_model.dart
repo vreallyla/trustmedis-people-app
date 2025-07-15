@@ -21,7 +21,7 @@ class StrSipModel {
     this.type,
   });
 
-  toMap() {
+  Map<String, dynamic> toMap() {
     return {
       'expiredDate': expiredDate,
       'issuedDate': issuedDate,

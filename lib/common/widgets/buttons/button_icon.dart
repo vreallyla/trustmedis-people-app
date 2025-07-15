@@ -4,7 +4,7 @@ import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model
 
 class ButtonIcon extends StatelessWidget {
   const ButtonIcon({
-    Key? key,
+    super.key,
     this.width,
     this.height,
     required this.onPressed,
@@ -16,7 +16,7 @@ class ButtonIcon extends StatelessWidget {
     this.isRound = false,
     this.iconWidth = 20,
     this.iconHeight = 20,
-  }) : super(key: key);
+  });
 
   final String imgUrl;
   final bool isSvg;
@@ -42,10 +42,10 @@ class ButtonIcon extends StatelessWidget {
       ),
       iconSize: 60,
       style: ButtonStyle(
-        backgroundColor: MaterialStateProperty.all(bg ?? Colors.transparent),
-        padding: MaterialStateProperty.all<EdgeInsets>(
+        backgroundColor: WidgetStateProperty.all(bg ?? Colors.transparent),
+        padding: WidgetStateProperty.all<EdgeInsets>(
             EdgeInsets.all(spacingList[SpacingLevel.l1]!)),
-        shape: MaterialStateProperty.all(
+        shape: WidgetStateProperty.all(
           RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(isRound ? 50 : 4.0),
             side: BorderSide(

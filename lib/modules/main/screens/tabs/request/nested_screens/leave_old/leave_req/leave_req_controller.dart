@@ -74,7 +74,7 @@ class LeaveReqController extends GetxController {
     super.onClose();
   }
 
-  getList({
+  Future<void> getList({
     bool withoutLoading = false,
     bool isNext = false,
   }) async {
@@ -145,13 +145,13 @@ class LeaveReqController extends GetxController {
         : tempData;
   }
 
-  refreshList(RefreshController controller) async {
+  Future<void> refreshList(RefreshController controller) async {
     paginate.resetOffside();
     await getList(withoutLoading: true);
     controller.refreshCompleted();
   }
 
-  nextList(RefreshController controller, _) async {
+  Future<void> nextList(RefreshController controller, _) async {
     paginate.nextOffside();
     await getList(withoutLoading: true, isNext: true);
     controller.loadComplete();
@@ -188,7 +188,7 @@ class LeaveReqController extends GetxController {
     );
   }
 
-  openCreateForm() {
+  void openCreateForm() {
     formHelpers.reset();
     formHelpers.removeValidate();
     alreadySubmit.value = false;
@@ -250,8 +250,8 @@ class LeaveReqController extends GetxController {
           typeMsg: ToastMessageType.success,
         ),
       );
-    } catch (_) {
-      Logger().error(_);
+    } catch (err) {
+      Logger().error(err);
     }
   }
 }

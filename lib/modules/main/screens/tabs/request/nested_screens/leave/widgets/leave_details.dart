@@ -178,16 +178,16 @@ class LeaveDetails extends StatelessWidget {
             ),
           ),
 
-          ...(cardOthers ?? [])
-              .map<Widget>((e) => Column(
-                    children: [
-                      const MSpacingGap(
-                        level: SpacingLevel.l2_5,
-                      ),
-                      e
-                    ],
-                  ))
-              .toList(),
+          ...(cardOthers ?? []).map<Widget>(
+            (e) => Column(
+              children: [
+                const MSpacingGap(
+                  level: SpacingLevel.l2_5,
+                ),
+                e
+              ],
+            ),
+          ),
         ],
       ),
     );

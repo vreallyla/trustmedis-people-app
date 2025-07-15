@@ -33,8 +33,8 @@ class _ProfileEditOldScreenState extends State<ProfileEditOldScreen> {
     final controller = Get.find<ProfileEditOldController>();
     return PopScope(
       canPop: false,
-      onPopInvoked: (_) {
-        if (_) {
+      onPopInvokedWithResult: (bool didPop, _) {
+        if (didPop) {
           return;
         }
         controller.closeScreen();
