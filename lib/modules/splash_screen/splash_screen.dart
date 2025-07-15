@@ -12,7 +12,7 @@ class SplashScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final _ = Get.find<SplashScreenController>();
+    final c = Get.find<SplashScreenController>();
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(0.0),
@@ -35,8 +35,8 @@ class SplashScreen extends StatelessWidget {
           ),
           Obx(
             () => AnimatedOpacity(
-              opacity: _.switchFade.value,
-              duration: _.fadeTime,
+              opacity: c.switchFade.value,
+              duration: c.fadeTime,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

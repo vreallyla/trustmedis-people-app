@@ -68,8 +68,7 @@ class LocationHelpers {
     } else {
       // When we reach here, permissions are granted and we can
       // continue accessing the position of the device.
-      final response = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.best);
+      final response = await Geolocator.getCurrentPosition();
 
       final details = await _getAddressFromLatLng(response);
 
@@ -107,7 +106,7 @@ class LocationHelpers {
           'heading': loc.heading,
         }); // Reset contexts
       });
-      
+
       await Sentry.captureException(
         e,
         stackTrace: i,

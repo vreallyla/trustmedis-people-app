@@ -15,7 +15,7 @@ enum ButtonLevel { sm, md, lg }
 
 class ButtonPrimary extends StatelessWidget {
   const ButtonPrimary({
-    Key? key,
+    super.key,
     required this.textButton,
     this.textLoading = 'Sedang Dikirim...',
     this.width,
@@ -30,7 +30,7 @@ class ButtonPrimary extends StatelessWidget {
     this.child,
     this.withIcon = false,
     required this.onPressed,
-  }) : super(key: key);
+  });
 
   final String textButton;
   final String textLoading;
@@ -83,78 +83,86 @@ class ButtonPrimary extends StatelessWidget {
     }
 
     // ignore: non_constant_identifier_names
-    Widget Button() => MediaQuery.of(context).viewInsets.bottom > 0 &&
-            hiddenWhenKeyboardOpen
-        ? const SizedBox()
-        : withIcon
-            ? Directionality(
-                textDirection: TextDirection.rtl,
-                child: ElevatedButton.icon(
-                  icon: IconifyIcon(
-                    icon: 'tabler:arrow-right',
-                    size: spacingList[SpacingLevel.l2]!,
-                    color: Colors.white,
-                  ),
-                  style: ButtonStyle(
-                      padding: MaterialStateProperty.all(
-                        const EdgeInsets.symmetric(horizontal: 0),
+    Widget Button() =>
+        MediaQuery.of(context).viewInsets.bottom > 0 && hiddenWhenKeyboardOpen
+            ? const SizedBox()
+            : withIcon
+                ? Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: ElevatedButton.icon(
+                      icon: IconifyIcon(
+                        icon: 'tabler:arrow-right',
+                        size: spacingList[SpacingLevel.l2]!,
+                        color: Colors.white,
                       ),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                          RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(4.0),
-                      )),
-                      backgroundColor:
-                          MaterialStateColor.resolveWith((states) => (isDisabled
+                      style: ButtonStyle(
+                        padding: WidgetStateProperty.all(
+                          const EdgeInsets.symmetric(horizontal: 0),
+                        ),
+                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                            RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(4.0),
+                        )),
+                        backgroundColor: WidgetStateColor.resolveWith(
+                          (states) => (isDisabled
                                   ? MColors.grey.l2
                                   : isSoft
                                       ? bgSoft
                                       : bgBold)
-                              .withOpacity(isLoading ? 0.4 : 1))),
-                  onPressed: beforePressed,
-                  label: child ??
-                      MText(
-                        text: isLoading ? (textLoading) : textButton,
-                        level: fontSize,
-                        color: (isDisabled
-                            ? MColors.grey.l5
-                            : isSoft
-                                ? bgBold
-                                : Colors.white),
+                              .withAlpha(
+                            ((isLoading ? 0.4 : 1) * 255).toInt(),
+                          ),
+                        ),
                       ),
-                ),
-              )
-            : ElevatedButton(
-                style: ButtonStyle(
-                    padding: MaterialStateProperty.all(
-                      const EdgeInsets.symmetric(horizontal: 0),
+                      onPressed: beforePressed,
+                      label: child ??
+                          MText(
+                            text: isLoading ? (textLoading) : textButton,
+                            level: fontSize,
+                            color: (isDisabled
+                                ? MColors.grey.l5
+                                : isSoft
+                                    ? bgBold
+                                    : Colors.white),
+                          ),
                     ),
-                    shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                        RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(4.0),
-                    )),
-                    backgroundColor:
-                        MaterialStateColor.resolveWith((states) => (isDisabled
+                  )
+                : ElevatedButton(
+                    style: ButtonStyle(
+                      padding: WidgetStateProperty.all(
+                        const EdgeInsets.symmetric(horizontal: 0),
+                      ),
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                          RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(4.0),
+                      )),
+                      backgroundColor: WidgetStateColor.resolveWith(
+                        (states) => (isDisabled
                                 ? MColors.grey.l2
                                 : isSoft
                                     ? bgSoft
                                     : bgBold)
-                            .withOpacity(isLoading ? 0.4 : 1))),
-                onPressed: beforePressed,
-                child: MSpacing(
-                  level: SpacingLevel.l2,
-                  symmetric: MSpacingType.horizontal,
-                  child: child ??
-                      MText(
-                        text: isLoading ? (textLoading) : textButton,
-                        level: fontSize,
-                        color: (isDisabled
-                            ? MColors.grey.l5
-                            : isSoft
-                                ? bgBold
-                                : Colors.white),
+                            .withAlpha(
+                          ((isLoading ? 0.4 : 1) * 255).toInt(),
+                        ),
                       ),
-                ),
-              );
+                    ),
+                    onPressed: beforePressed,
+                    child: MSpacing(
+                      level: SpacingLevel.l2,
+                      symmetric: MSpacingType.horizontal,
+                      child: child ??
+                          MText(
+                            text: isLoading ? (textLoading) : textButton,
+                            level: fontSize,
+                            color: (isDisabled
+                                ? MColors.grey.l5
+                                : isSoft
+                                    ? bgBold
+                                    : Colors.white),
+                          ),
+                    ),
+                  );
 
     return width == null
         ? SizedBox(

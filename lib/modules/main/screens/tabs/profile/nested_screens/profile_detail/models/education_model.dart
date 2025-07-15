@@ -16,16 +16,16 @@ class EducationModel {
     this.fileUrl,
     this.fileName,
     this.educationID,
-     this.educationLevel,
-     this.graduationYear,
-     this.institution,
-     this.major,
-     required this.id,
+    this.educationLevel,
+    this.graduationYear,
+    this.institution,
+    this.major,
+    required this.id,
     this.universityID,
     this.universityName,
   });
 
-  toMap() {
+  Map<String, dynamic> toMap() {
     return {
       'fileID': fileID,
       'educationID': educationID,

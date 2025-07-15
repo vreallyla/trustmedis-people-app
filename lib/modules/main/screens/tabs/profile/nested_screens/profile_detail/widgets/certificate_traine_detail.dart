@@ -54,37 +54,33 @@ class CertificateTraineDetail extends StatelessWidget {
                       isBold: true,
                     ),
                   if (c.vars.value.certificates.isNotEmpty)
-                    ...c.vars.value.certificates
-                        .map((e) => InkWell(
-                              onTap: () => {
-                                Get.toNamed(RouteKeys().profileEdit,
-                                    parameters: {
-                                      'id': e.licenseID.toString(),
-                                      'type': 'certificate',
-                                      'preview': '1',
-                                      'titleName':
-                                          'Detil Sertifikat dan Pelatihan',
-                                    })
-                              },
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Expanded(
-                                    child: Text2Row(
-                                        title: 'Nama', value: e.licenseName),
-                                  ),
-                                  const MSpacingGap(
-                                    level: SpacingLevel.l2,
-                                    symmetric: MSpacingType.horizontal,
-                                  ),
-                                  Expanded(
-                                    child: Text2Row(
-                                        title: 'Nomor', value: e.licenseNumber),
-                                  ),
-                                ],
+                    ...c.vars.value.certificates.map((e) => InkWell(
+                          onTap: () => {
+                            Get.toNamed(RouteKeys().profileEdit, parameters: {
+                              'id': e.licenseID.toString(),
+                              'type': 'certificate',
+                              'preview': '1',
+                              'titleName': 'Detil Sertifikat dan Pelatihan',
+                            })
+                          },
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Text2Row(
+                                    title: 'Nama', value: e.licenseName),
                               ),
-                            ))
-                        .toList(),
+                              const MSpacingGap(
+                                level: SpacingLevel.l2,
+                                symmetric: MSpacingType.horizontal,
+                              ),
+                              Expanded(
+                                child: Text2Row(
+                                    title: 'Nomor', value: e.licenseNumber),
+                              ),
+                            ],
+                          ),
+                        )),
                   // TITTLE
                   const MTitle(value: 'Pelatihan'),
                   if (c.vars.value.trainings.isEmpty)
@@ -95,37 +91,33 @@ class CertificateTraineDetail extends StatelessWidget {
                     ),
 
                   if (c.vars.value.trainings.isNotEmpty)
-                    ...c.vars.value.trainings
-                        .map((e) => InkWell(
-                              onTap: () => {
-                                Get.toNamed(RouteKeys().profileEdit,
-                                    parameters: {
-                                      'id': e.licenseID.toString(),
-                                      'type': 'training',
-                                      'preview': '1',
-                                      'titleName':
-                                          'Detil Sertifikat dan Pelatihan',
-                                    })
-                              },
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Expanded(
-                                    child: Text2Row(
-                                        title: 'Nama', value: e.licenseName),
-                                  ),
-                                  const MSpacingGap(
-                                    level: SpacingLevel.l2,
-                                    symmetric: MSpacingType.horizontal,
-                                  ),
-                                  Expanded(
-                                    child: Text2Row(
-                                        title: 'Nomor', value: e.licenseNumber),
-                                  ),
-                                ],
+                    ...c.vars.value.trainings.map((e) => InkWell(
+                          onTap: () => {
+                            Get.toNamed(RouteKeys().profileEdit, parameters: {
+                              'id': e.licenseID.toString(),
+                              'type': 'training',
+                              'preview': '1',
+                              'titleName': 'Detil Sertifikat dan Pelatihan',
+                            })
+                          },
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Text2Row(
+                                    title: 'Nama', value: e.licenseName),
                               ),
-                            ))
-                        .toList(),
+                              const MSpacingGap(
+                                level: SpacingLevel.l2,
+                                symmetric: MSpacingType.horizontal,
+                              ),
+                              Expanded(
+                                child: Text2Row(
+                                    title: 'Nomor', value: e.licenseNumber),
+                              ),
+                            ],
+                          ),
+                        )),
                 ],
         ),
       ),

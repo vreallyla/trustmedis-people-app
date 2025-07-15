@@ -31,7 +31,6 @@ class _HomeAnnounceTopCardState extends State<HomeAnnounceTopCard>
   // Get the HomeController instance
   final c = Get.find<HomeController>();
 
-  CarouselController buttonCarouselController = CarouselController();
 
   // Animation controller and animation for rotation
   late AnimationController _controller;
@@ -275,7 +274,6 @@ class _HomeAnnounceTopCardState extends State<HomeAnnounceTopCard>
           ],
         ),
         child: CarouselSlider(
-            carouselController: buttonCarouselController,
             options: CarouselOptions(
               height: 278,
               viewportFraction: 1,

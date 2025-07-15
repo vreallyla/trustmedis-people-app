@@ -96,7 +96,7 @@ class ShiftSwitchReqController extends GetxController {
     super.onClose();
   }
 
-  openCreateForm() {
+  void openCreateForm() {
     formHelpers.reset();
     formHelpers.removeValidate();
     alreadySubmit.value = false;
@@ -106,7 +106,7 @@ class ShiftSwitchReqController extends GetxController {
     );
   }
 
-  openStaffFungsiOpts({bool withoutBack = false}) {
+  void openStaffFungsiOpts({bool withoutBack = false}) {
     if (!withoutBack) {
       // exc: invalid validate handdle
       if (!formHelpers.isValidateValid()) return;
@@ -186,8 +186,8 @@ class ShiftSwitchReqController extends GetxController {
             typeMsg: ToastMessageType.success,
           ),
         );
-      } catch (_) {
-        Logger().error(_);
+      } catch (err) {
+        Logger().error(err);
       }
     }
 
@@ -277,7 +277,7 @@ class ShiftSwitchReqController extends GetxController {
     );
   }
 
-  getList({
+  Future<void> getList({
     bool withoutLoading = false,
     bool isNext = false,
   }) async {
@@ -347,13 +347,13 @@ class ShiftSwitchReqController extends GetxController {
         : tempData;
   }
 
-  refreshList(RefreshController controller) async {
+  Future<void> refreshList(RefreshController controller) async {
     paginate.resetOffside();
     await getList(withoutLoading: true);
     controller.refreshCompleted();
   }
 
-  nextList(RefreshController controller, _) async {
+  Future<void> nextList(RefreshController controller, _) async {
     paginate.nextOffside();
     await getList(withoutLoading: true, isNext: true);
     controller.loadComplete();

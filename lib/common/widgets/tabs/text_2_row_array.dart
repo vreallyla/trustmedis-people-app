@@ -41,28 +41,25 @@ class Text2RowArray extends StatelessWidget {
           const MSpacingGap(
             level: SpacingLevel.l1,
           ),
-          ...values
-              .map(
-                (e) => Column(
-                  children: [
-                    Skeleton.replace(
-                      replacement:
-                          Bone.text(words: Random.secure().nextInt(2) + 4),
-                      child: MText(
-                        text: e ?? '-',
-                        level: MTextLevel.sm,
-                        color: typographyDefaultColor,
-                        isBold: true,
-                        maxLines: 1,
-                      ),
-                    ),
-                    const MSpacingGap(
-                      level: SpacingLevel.l0,
-                    ),
-                  ],
+          ...values.map(
+            (e) => Column(
+              children: [
+                Skeleton.replace(
+                  replacement: Bone.text(words: Random.secure().nextInt(2) + 4),
+                  child: MText(
+                    text: e ?? '-',
+                    level: MTextLevel.sm,
+                    color: typographyDefaultColor,
+                    isBold: true,
+                    maxLines: 1,
+                  ),
                 ),
-              )
-              .toList(),
+                const MSpacingGap(
+                  level: SpacingLevel.l0,
+                ),
+              ],
+            ),
+          ),
           // const MSpacingGap(
           //   level: SpacingLevel.l0,
           // ),

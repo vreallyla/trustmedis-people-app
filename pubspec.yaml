@@ -19,7 +19,8 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 version: 1.21.13
 
 environment:
-  sdk: ">=3.2.6 <4.0.0"
+  sdk: ">=3.3.0 <4.0.0"       # Sesuaikan jika perlu
+  flutter: ">=3.32.0"
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -33,7 +34,7 @@ dependencies:
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  sentry_flutter: ^8.8.0
+  sentry_flutter: ^9.4.0
   cupertino_icons: ^1.0.2
   google_fonts: ^6.1.0
   flutter_svg: ^2.0.9
@@ -41,39 +42,39 @@ dependencies:
   collection: ^1.18.0
   graphql: ^5.1.3
   get_storage: ^2.1.1
-  geolocator: ^11.0.0
-  geocoding: ^3.0.0
-  skeletonizer: ^1.0.1
+  geolocator: ^14.0.2
+  geocoding: ^4.0.0
+  skeletonizer: ^2.1.0+1
   cached_network_image: ^3.3.1
   nanoid2: ^2.0.1
-  intl: ^0.18.1
+  intl: ^0.20.2
   image_picker: ^1.1.1
-  mime: ^1.0.5
+  mime: ^2.0.0
   http: ^1.2.1
   http_parser: ^4.0.2
-  carousel_slider: ^4.2.1
+  carousel_slider: ^5.1.1
   flutter_otp_text_field: ^1.1.2+1
   infinite_scroll: ^1.1.1
   pull_to_refresh_plus: ^2.0.3
   webview_flutter: ^4.7.0
-  firebase_messaging: ^14.9.2
-  firebase_core: ^2.31.0
-  permission_handler: ^11.3.1
-  flutter_local_notifications: ^17.1.2
-  device_info_plus: ^10.1.0
+  firebase_messaging: ^15.2.9
+  firebase_core: ^3.15.1
+  permission_handler: ^12.0.1
+  flutter_local_notifications: ^19.3.0
+  device_info_plus: ^11.5.0
   iconify_design: ^1.0.1
-  internet_connection_checker: ^1.0.0+1
-  flutter_localization: ^0.2.1
+  internet_connection_checker: ^3.0.1
+  flutter_localization: ^0.3.3
   flutter_localizations:
     sdk: flutter
-  flutter_launcher_icons: ^0.13.1
-  timezone: ^0.9.4
+  flutter_launcher_icons: ^0.14.4
+  timezone: ^0.10.1
   in_app_update: ^4.2.3
   flutter_pdfview: ^1.4.0
   dio: ^5.7.0
   path_provider: ^2.1.4
   url_launcher: ^6.3.1
-  file_picker: ^6.2.0
+  file_picker: ^10.2.0
   flutter_dotenv: ^5.2.1
   flutter_flavorizr: ^2.3.0
 
@@ -86,7 +87,7 @@ dev_dependencies:
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  flutter_lints: ^2.0.0
+  flutter_lints: ^6.0.0
   test: ^1.24.9
 
 # For information on the generic Dart part of this file, see the

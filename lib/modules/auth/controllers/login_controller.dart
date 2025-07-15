@@ -66,7 +66,7 @@ class LoginController extends GetxController {
 
   /// fetch to BE Event
   /// check acccess roles
-  send() async {
+  void send() async {
     // exc: invalid validate handdle
     if (!formHelpers.isValidateValid()) return;
 

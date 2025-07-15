@@ -21,7 +21,7 @@ class DialogConfirmModel {
     this.buttonTextCancel = 'Cancel',
   });
 
-  toMap() {
+  Map<String, dynamic> toMap() {
     return {
       'typeMsg': typeMsg,
       'title': title,

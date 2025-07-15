@@ -3,7 +3,7 @@ import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model
 
 class CardPlain extends StatelessWidget {
   const CardPlain({
-    Key? key,
+    super.key,
     this.withShadow = false,
     this.width = double.infinity,
     this.borderColor,
@@ -12,7 +12,7 @@ class CardPlain extends StatelessWidget {
     this.roundLevel = SpacingLevel.l2,
     this.paddingSymmetric,
     required this.child,
-  }) : super(key: key);
+  });
 
   final bool? withShadow;
   final double? width;

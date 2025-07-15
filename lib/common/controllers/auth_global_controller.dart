@@ -39,7 +39,7 @@ class AuthCredentialController extends GetxController {
     super.onClose();
   }
 
-  disposeWorker() {
+  void disposeWorker() {
     everDebounce.dispose();
   }
 

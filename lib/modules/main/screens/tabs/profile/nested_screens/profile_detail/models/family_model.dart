@@ -9,7 +9,7 @@ class FamilyModel {
   final String occupation;
 
   FamilyModel({
-     this.childNumber,
+    this.childNumber,
     required this.dateOfBirth,
     this.employeeFamilyID,
     required this.maritalStatus,
@@ -19,7 +19,7 @@ class FamilyModel {
     required this.occupation,
   });
 
-  toJson() {
+  Map<String, dynamic> toJson() {
     return {
       'childNumber': childNumber,
       'dateOfBirth': dateOfBirth,

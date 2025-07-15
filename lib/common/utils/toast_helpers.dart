@@ -14,7 +14,7 @@ import 'package:trustmedis_careezy/styles/m_colors.dart';
 class ToastHelpers {
   final double paddingDefault = spacingList[SpacingLevel.l2]!;
 
-  run(ToastMessageModel model) async {
+  void run(ToastMessageModel model) async {
     Logger().info('run snackbar');
     Get.showSnackbar(GetSnackBar(
       onTap: (_) {
@@ -76,15 +76,21 @@ class ToastHelpers {
   Color getBgColor(ToastMessageType type) {
     if ([ToastMessageType.success, ToastMessageType.fcmSuccess]
         .where((e) => e == type)
-        .isNotEmpty) return MColors.green.l1;
+        .isNotEmpty) {
+      return MColors.green.l1;
+    }
     if ([ToastMessageType.information, ToastMessageType.fcmInfo]
         .where((e) => e == type)
-        .isNotEmpty) return MColors.indigo.l0;
+        .isNotEmpty) {
+      return MColors.indigo.l0;
+    }
     if (type == ToastMessageType.fcmInfo) return MColors.indigo.l0;
     if (type == ToastMessageType.warning) return MColors.yellow.l0;
     if ([ToastMessageType.error, ToastMessageType.fcmError]
         .where((e) => e == type)
-        .isNotEmpty) return MColors.red.l1;
+        .isNotEmpty) {
+      return MColors.red.l1;
+    }
 
     return MColors.blueIHC.l0;
   }
@@ -92,14 +98,20 @@ class ToastHelpers {
   Color getBgColor2(ToastMessageType type) {
     if ([ToastMessageType.success, ToastMessageType.fcmSuccess]
         .where((e) => e == type)
-        .isNotEmpty) return MColors.green.l5;
+        .isNotEmpty) {
+      return MColors.green.l5;
+    }
     if ([ToastMessageType.information, ToastMessageType.fcmInfo]
         .where((e) => e == type)
-        .isNotEmpty) return MColors.indigo.l5;
+        .isNotEmpty) {
+      return MColors.indigo.l5;
+    }
     if (type == ToastMessageType.warning) return MColors.yellow.l6;
     if ([ToastMessageType.error, ToastMessageType.fcmError]
         .where((e) => e == type)
-        .isNotEmpty) return MColors.red.l6;
+        .isNotEmpty) {
+      return MColors.red.l6;
+    }
 
     return MColors.blueIHC.l6;
   }
@@ -107,14 +119,20 @@ class ToastHelpers {
   Color getBorderColor(ToastMessageType type) {
     if ([ToastMessageType.success, ToastMessageType.fcmSuccess]
         .where((e) => e == type)
-        .isNotEmpty) return MColors.green.l4;
+        .isNotEmpty) {
+      return MColors.green.l4;
+    }
     if ([ToastMessageType.information, ToastMessageType.fcmInfo]
         .where((e) => e == type)
-        .isNotEmpty) return MColors.indigo.l4;
+        .isNotEmpty) {
+      return MColors.indigo.l4;
+    }
     if (type == ToastMessageType.warning) return MColors.yellow.l4;
     if ([ToastMessageType.error, ToastMessageType.fcmError]
         .where((e) => e == type)
-        .isNotEmpty) return MColors.red.l4;
+        .isNotEmpty) {
+      return MColors.red.l4;
+    }
 
     return MColors.blueIHC.l3;
   }

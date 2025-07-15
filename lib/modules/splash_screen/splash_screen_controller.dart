@@ -71,7 +71,7 @@ class SplashScreenController extends GetxController {
   }
 
   /// check auth valid -> save profile data to statemanagement
-  getProfiles(String token) async {
+  Future<void> getProfiles(String token) async {
     final String? branchCode = storageC.getBranch();
 
     // if (branchCode == null || !BranchModel().checkBranchValid(branchCode)) {

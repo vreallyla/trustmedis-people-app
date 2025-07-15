@@ -42,7 +42,7 @@ class ForgotAttendApprovalDetailController extends GetxController {
   final loadingC = Get.find<LoadingController>();
 
   final details = <String, dynamic>{}.obs;
-  final LeaveDetails = <String, dynamic>{}.obs;
+  final leaveDetails = <String, dynamic>{}.obs;
   final forgotAttendDetails = <String, dynamic>{}.obs;
   final approvalDetails = [].obs;
   final employeeDetails = <String, dynamic>{}.obs;
@@ -98,7 +98,7 @@ class ForgotAttendApprovalDetailController extends GetxController {
 
     approvalDetails.value = (fetch['approvals'] ?? []).toList();
     details.value = fetch;
-    LeaveDetails.value = fetch['leaveRequest'] ?? {};
+    leaveDetails.value = fetch['leaveRequest'] ?? {};
     forgotAttendDetails.value = fetch['forgotAttendanceRequest'] ?? {};
     employeeDetails.value =
         (fetch['forgotAttendanceRequest'] ?? {})['employee'] ?? {};

@@ -3,13 +3,12 @@ import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class ButtonSecondary extends StatelessWidget {
   const ButtonSecondary(
-      {Key? key,
+      {super.key,
       required this.textButton,
       this.width,
       this.isLoading = false,
       required this.onPressed,
-      this.py = 0})
-      : super(key: key);
+      this.py = 0});
 
   final String textButton;
   final double? width;
@@ -22,11 +21,11 @@ class ButtonSecondary extends StatelessWidget {
     // ignore: non_constant_identifier_names
     ElevatedButton Button = ElevatedButton(
         style: ButtonStyle(
-            shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+            shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                 RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12.0),
             )),
-            backgroundColor: MaterialStateColor.resolveWith(
+            backgroundColor: WidgetStateColor.resolveWith(
                 (states) => defaultColors['btnSecondary'])),
         onPressed: onPressed,
         child: Padding(

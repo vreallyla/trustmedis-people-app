@@ -11,7 +11,7 @@ class BranchModel {
     ComboBoxModel(value: 'his4', label: 'HIS 4'),
   ];
 
-  getLabel(String? value) {
+  String getLabel(String? value) {
     final find = data.firstWhereOrNull((e) => e.value == value);
 
     return find?.label ?? 'Tidak Terdaftar';

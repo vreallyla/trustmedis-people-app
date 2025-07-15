@@ -167,7 +167,9 @@ class NotificationController extends GetxController {
         fetch == null ||
         fetch.keys.isEmpty ||
         fetch['__typename'] != 'NotificationConnection' ||
-        fetch['nodes'] is! List) return;
+        fetch['nodes'] is! List) {
+      return;
+    }
 
     data.value = [
       ...(isNext ? data : []),

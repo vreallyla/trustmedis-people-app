@@ -21,7 +21,7 @@ class CertificateTraineModel {
     this.fileSrc,
   });
 
-  toCertificateMap() {
+  Map<String, dynamic> toCertificateMap() {
     return {
       'licenseID': licenseID,
       'licenseNumber': licenseNumber,
@@ -32,7 +32,7 @@ class CertificateTraineModel {
     };
   }
 
-  toTraineMap() {
+  Map<String, dynamic> toTraineMap() {
     return {
       'trainingID': licenseID,
       'trainingNumber': licenseNumber,

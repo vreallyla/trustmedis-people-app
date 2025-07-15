@@ -25,7 +25,7 @@ class MDialogScafold extends StatelessWidget {
 
     return PopScope(
       canPop: false,
-      onPopInvoked: (_) async {
+      onPopInvokedWithResult: (bool didPop, _) {
         excBack();
       },
       child: Scaffold(
@@ -39,7 +39,7 @@ class MDialogScafold extends StatelessWidget {
                   width: vars.width,
                   height: vars.height,
                   decoration: BoxDecoration(
-                    color: Colors.grey.withOpacity(0.1),
+                    color: Colors.grey.withAlpha((0.1 * 255).toInt()),
                   ),
                 ),
               ),

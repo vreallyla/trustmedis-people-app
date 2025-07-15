@@ -172,14 +172,14 @@ class ForgotAttendReqDetailController extends GetxController {
       ));
 
       await getDetails();
-    } catch (_) {
-      if (GetKeys.checkError(_)) return;
+    } catch (err) {
+      if (GetKeys.checkError(err)) return;
 
       String defaultMsg =
           'Pembatalan Lupa Absensi Anda gagal. Silakan coba lagi.';
 
       dialogC.add(DialogMessageModel(
-        message: _ is Map ? _['message'] ?? defaultMsg : defaultMsg,
+        message: err is Map ? err['message'] ?? defaultMsg : defaultMsg,
         title: 'Pembatalan Gagal',
         typeMsg: DialogMessageType.error,
         iconSvgPath: Assets.dialogRemove,

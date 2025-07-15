@@ -42,7 +42,7 @@ class ForgotAttendApprovalDetailScreen extends StatelessWidget {
           entryDate: c.forgotAttendDetails[ForgotAttendVars.entryDate],
           exitDate: c.forgotAttendDetails[ForgotAttendVars.exitDate],
           comment: c.details[LeaveVars.status] == 'CANCELLED'
-              ? c.LeaveDetails[LeaveVars.cancellationReason]
+              ? c.forgotAttendDetails[LeaveVars.cancellationReason]
               : c.details[LeaveVars.comment],
         ),
       ),

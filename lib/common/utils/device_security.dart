@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
 
 class DeviceSecurity {
   static const MethodChannel _channel = MethodChannel('developer_mode_channel');
@@ -9,7 +10,7 @@ class DeviceSecurity {
       final bool isDevMode = await _channel.invokeMethod('isDeveloperMode');
       return isDevMode;
     } on PlatformException catch (e) {
-      print("Failed to get developer mode status: '${e.message}'.");
+      Logger().error("Failed to get developer mode status: '${e.message}'.");
       return false;
     }
   }
@@ -20,7 +21,7 @@ class DeviceSecurity {
       final bool isRooted = await _channel.invokeMethod('isDeviceRooted');
       return isRooted;
     } on PlatformException catch (e) {
-      print("Failed to get root status: '${e.message}'.");
+      Logger().error("Failed to get root status: '${e.message}'.");
       return false;
     }
   }

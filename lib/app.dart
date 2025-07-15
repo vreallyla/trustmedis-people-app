@@ -82,7 +82,7 @@ class _AppState extends State<App> {
   }
 
   @Deprecated('archived for documentation')
-  initFcm() async {
+  void initFcm() async {
     authC.vars.value.isOpenNotifFromBg = false;
 
     // Get any messages which caused the application to open from

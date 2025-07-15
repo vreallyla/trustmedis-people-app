@@ -39,7 +39,7 @@ class ShiftSwitchAcceptController extends GetxController {
   }
 
   // TODO:: ADD COND -> WHEN OUT OF DATE BY TODAY
-  getList({
+  Future<void> getList({
     bool withoutLoading = false,
     bool isNext = false,
   }) async {
@@ -96,13 +96,13 @@ class ShiftSwitchAcceptController extends GetxController {
         : tempData;
   }
 
-  refreshList(RefreshController controller) async {
+  Future<void> refreshList(RefreshController controller) async {
     paginate.resetOffside();
     await getList(withoutLoading: true);
     controller.refreshCompleted();
   }
 
-  nextList(RefreshController controller, _) async {
+  Future<void> nextList(RefreshController controller, _) async {
     paginate.nextOffside();
     await getList(withoutLoading: true, isNext: true);
     controller.loadComplete();

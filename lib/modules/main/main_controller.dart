@@ -44,31 +44,33 @@ class MainController extends GetxController {
     super.dispose();
   }
 
-  updateMenuKey(String key) {
+  void updateMenuKey(String key) {
     if (menuSelection().firstWhereOrNull((element) => element.title == key) ==
-        null) return;
+        null) {
+      return;
+    }
 
     menuKey.value = key;
   }
 
-  removeNextRouteOnLast() {
+  void removeNextRouteOnLast() {
     if (nextRouteOnMain.isEmpty) return;
 
     nextRouteOnMain.removeRange(
         nextRouteOnMain.length - 1, nextRouteOnMain.length);
   }
 
-  addNextRoute(String key) {
+  void addNextRoute(String key) {
     nextRouteOnMain.add(key);
   }
 
-  addNextOnReq(String key) {
+  void addNextOnReq(String key) {
     nextRouteOnMain.value = [];
     updateMenuKey(MainVars.tRequest);
     nextRouteOnMain.add(key);
   }
 
-  addNextOnApproval(String key) {
+  void addNextOnApproval(String key) {
     nextRouteOnMain.value = [];
     updateMenuKey(MainVars.tApproval);
     nextRouteOnMain.add(key);
@@ -139,7 +141,7 @@ class MainController extends GetxController {
   List<MainMenuModel> menuSelection() =>
       MainVars.menuList.map((e) => e.model).toList();
 
-  menuTabSelectionBasedRoles() {
+  void menuTabSelectionBasedRoles() {
     List<MainMenuModel> rep = [];
 
     for (var i = 0; i < menuSelection().length; i++) {

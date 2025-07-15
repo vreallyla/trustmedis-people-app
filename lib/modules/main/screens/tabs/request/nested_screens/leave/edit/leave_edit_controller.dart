@@ -74,9 +74,9 @@ class LeaveEditController extends GetxController {
       setBalances();
     });
 
-    _everDetailChanges = ever(detailC.details, (_) async {
-      final Map leave = _['leave'] ?? {};
-      final Map file = _['file'] ?? {};
+    _everDetailChanges = ever(detailC.details, (val) async {
+      final Map leave = val['leave'] ?? {};
+      final Map file = val['file'] ?? {};
 
 // SET DESC
       formHelpers.getTextController(LeaveVars.description).text =
@@ -335,16 +335,16 @@ class LeaveEditController extends GetxController {
             'Pengajuan Cuti Anda berhasil diperbaruhi. Anda dapat melihat status cuti.',
         typeMsg: DialogMessageType.success,
       ));
-    } catch (_) {
+    } catch (err) {
       isSubmitData.value = false;
 
-      if (GetKeys.checkError(_)) return;
+      if (GetKeys.checkError(err)) return;
 
       String defaultMsg =
           'Pembaruan Pengajuan Cuti Anda gagal. Silakan coba lagi.';
 
       dialogC.add(DialogMessageModel(
-        message: _ is Map ? _['message'] ?? defaultMsg : defaultMsg,
+        message: err is Map ? err['message'] ?? defaultMsg : defaultMsg,
         title: 'Update Cuti Gagal',
         typeMsg: DialogMessageType.error,
         iconSvgPath: Assets.dialogRemove,

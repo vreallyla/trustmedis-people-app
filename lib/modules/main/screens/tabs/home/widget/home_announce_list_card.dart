@@ -62,23 +62,27 @@ class HomeAnnounceListCard extends StatelessWidget {
                   ),
                   // START LIST CARD ---------------------------------------------
                   CardPlain(
-                      paddingLevel: SpacingLevel.zero,
-                      bgColor: MColors.grey.l0,
-                      child: Column(children: [
+                    paddingLevel: SpacingLevel.zero,
+                    bgColor: MColors.grey.l0,
+                    child: Column(
+                      children: [
                         // GAP
                         const MSpacingGap(
                           level: SpacingLevel.l1,
                         ),
 
-                        ...[1, 2, 3, 4]
-                            .map((e) => ButtonRowCard(
-                                    data: ButtonRowCardModel(
-                                  title: 'Town Hall Meeting',
-                                  subtitle: 'Kamis, 12 Agustus 2021',
-                                  imageLocal: Assets.mockupAva,
-                                )))
-                            .toList(),
-                      ])),
+                        ...[1, 2, 3, 4].map(
+                          (e) => ButtonRowCard(
+                            data: ButtonRowCardModel(
+                              title: 'Town Hall Meeting',
+                              subtitle: 'Kamis, 12 Agustus 2021',
+                              imageLocal: Assets.mockupAva,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   // END LIST CARD -----------------------------------------------
 
                   // GAP

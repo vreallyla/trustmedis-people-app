@@ -62,7 +62,7 @@ class ProfileHeader extends StatelessWidget {
                       ),
                       child: Container(
                         alignment: Alignment.center,
-                        color: MColors.grey.l5.withOpacity(0.4),
+                        color: MColors.grey.l5.withAlpha((0.4 * 255).toInt()),
                         width: double.infinity,
                         height: Get.statusBarHeight / 3,
                       ),
@@ -97,7 +97,7 @@ class ProfileHeader extends StatelessWidget {
                   ),
                   child: Container(
                     alignment: Alignment.center,
-                    color: MColors.grey.l6.withOpacity(0.4),
+                    color: MColors.grey.l6.withAlpha((0.4 * 255).toInt()),
                     width: double.infinity,
                     height: 70.0,
                     child: Obx(

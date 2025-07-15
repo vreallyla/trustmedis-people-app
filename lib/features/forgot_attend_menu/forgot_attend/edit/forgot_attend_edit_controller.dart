@@ -56,15 +56,18 @@ class ForgotAttendEditController extends GetxController {
   void onInit() {
     super.onInit();
 
-    _everType = ever(formHelpers.formData[ForgotAttendVars.type], (_) {
+    _everType = ever(formHelpers.formData[ForgotAttendVars.type], (value) {
       formHelpers.removeValidateMessage(ForgotAttendVars.checkinTime);
       formHelpers.removeValidateMessage(ForgotAttendVars.checkoutTime);
-      if ((_ as List<ComboBoxModel>).isEmpty) {
+      if (value is! List<ComboBoxModel>) {
+        return;
+      }
+      if (value.isEmpty) {
         formHelpers.formData[ForgotAttendVars.checkinTime].value = null;
         formHelpers.formData[ForgotAttendVars.checkoutTime].value = null;
-      } else if ((_ as List<ComboBoxModel>)[0].value == 'Lupa jam masuk') {
+      } else if ((value)[0].value == 'Lupa jam masuk') {
         formHelpers.formData[ForgotAttendVars.checkoutTime].value = null;
-      } else if ((_ as List<ComboBoxModel>)[0].value == 'Lupa jam keluar') {
+      } else if ((value)[0].value == 'Lupa jam keluar') {
         formHelpers.formData[ForgotAttendVars.checkinTime].value = null;
       }
     });
@@ -95,7 +98,7 @@ class ForgotAttendEditController extends GetxController {
       }
     });
 
-    _everDetailChanges = ever(detailC.details, (_) {
+    _everDetailChanges = ever(detailC.details, (val) {
       final kType = ForgotAttendVars.type;
       final kEntryDate = ForgotAttendVars.entryDate;
       final kExitDate = ForgotAttendVars.exitDate;
@@ -105,19 +108,19 @@ class ForgotAttendEditController extends GetxController {
 
       formHelpers.getComboBoxValues(kType).value = [
         ComboBoxModel(
-          label: _[kType],
-          value: _[kType],
+          label: val[kType],
+          value: val[kType],
         )
       ];
 
-      if (_[kEntryDate] != null) {
+      if (val[kEntryDate] != null) {
         formHelpers.getDateValues(kEntryDate).value =
-            DateTime.parse(_[kEntryDate]);
+            DateTime.parse(val[kEntryDate]);
       }
 
-      if (_[kExitDate] != null) {
+      if (val[kExitDate] != null) {
         formHelpers.getDateValues(kExitDate).value =
-            DateTime.parse(_[kExitDate]);
+            DateTime.parse(val[kExitDate]);
       }
 
       formHelpers.formData[kCheckinTime].value =
@@ -299,16 +302,16 @@ class ForgotAttendEditController extends GetxController {
         title: 'Update Lupa Absensi Berhasil',
         typeMsg: DialogMessageType.success,
       ));
-    } catch (_) {
+    } catch (err) {
       isSubmitData.value = false;
 
-      if (GetKeys.checkError(_)) return;
+      if (GetKeys.checkError(err)) return;
 
       String defaultMsg =
           'Pembaruan Pengajuan lupa absensi Anda gagal. Silakan coba lagi.';
 
       dialogC.add(DialogMessageModel(
-        message: _ is Map ? _['message'] ?? defaultMsg : defaultMsg,
+        message: err is Map ? err['message'] ?? defaultMsg : defaultMsg,
         title: 'Update Lupa Absensi Gagal',
         typeMsg: DialogMessageType.error,
         iconSvgPath: Assets.dialogRemove,

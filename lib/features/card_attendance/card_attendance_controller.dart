@@ -41,7 +41,6 @@ class CardAttendanceController extends GetxController {
   // Location helper instance
   final loc = LocationHelpers();
 
-
   final RxBool switchTimeIsRun = false.obs;
 
   // Observable variables for check-in and check-out dates
@@ -149,14 +148,16 @@ class CardAttendanceController extends GetxController {
   }
 
   // Function to handle attendance counting
-  countinAttend() {
+  void countinAttend() {
     // Cancel the interval timer if it exists
     if (countInterval != null) countInterval!.cancel();
 
     // Return if check-in date is null or user has not checked in
     if (checkInDate.value == null ||
         !alreadyCheckin.value ||
-        !switchTimeIsRun.value) return;
+        !switchTimeIsRun.value) {
+      return;
+    }
 
     // Set up a periodic timer to update the time runner every second
     countInterval = Timer.periodic(const Duration(seconds: 1), (_) {

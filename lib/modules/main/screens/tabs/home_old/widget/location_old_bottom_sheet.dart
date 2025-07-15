@@ -23,9 +23,9 @@ class LocationBottomSheet extends StatefulWidget {
   final String locationTitle;
   final String locationDetail;
   // ignore: prefer_typing_uninitialized_variables
-  final latitude;
+  final num latitude;
   // ignore: prefer_typing_uninitialized_variables
-  final longitude;
+  final num longitude;
 
   const LocationBottomSheet({
     super.key,
@@ -46,7 +46,7 @@ class _LocationBottomSheetState extends State<LocationBottomSheet> {
 
   bool loadingMap = true;
 
-  void onProgress(progress) {
+  void onProgress(int progress) {
     Logger().info({
       'https://hcm-dev.trustmedis.net/map?lat=${widget.latitude}&lng=${widget.longitude}&token=${authC.vars.value.token}',
       progress

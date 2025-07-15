@@ -220,13 +220,13 @@ class _InputTextState extends State<InputText> {
     return null;
   }
 
-  onShowPassword() {
+  void onShowPassword() {
     setState(() {
       showPassword = !showPassword;
     });
   }
 
-  onChanged(String val) {
+  void onChanged(String val) {
     if (val.isNotEmpty) {
       if (!showRemoveValueIcon) {
         setState(() {
@@ -246,7 +246,7 @@ class _InputTextState extends State<InputText> {
     if (widget.onChanged != null) widget.onChanged!(val);
   }
 
-  addValidate() {
+  void addValidate() {
     final helpers = widget.formHelpers;
     final childKey = widget.name;
 
@@ -279,7 +279,7 @@ class _InputTextState extends State<InputText> {
     return TextInputType.text;
   }
 
-  hasValidateError() =>
+  bool hasValidateError() =>
       (widget.formHelpers?.getValidateMessage(widget.name).length ?? 0) > 0;
 
   @override

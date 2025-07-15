@@ -66,7 +66,7 @@ class ToastMessageConttroler extends GetxController {
     super.onClose();
   }
 
-  disposeWorker() {
+  void disposeWorker() {
     debounceToastEngine.dispose();
   }
 

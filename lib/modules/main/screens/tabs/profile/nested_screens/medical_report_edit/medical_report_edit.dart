@@ -21,8 +21,8 @@ class MedicalRecordEditScreen extends StatelessWidget {
 
     return PopScope(
       canPop: false,
-      onPopInvoked: (_) {
-        if (_) {
+      onPopInvokedWithResult: (bool didPop, _) {
+        if (didPop) {
           return;
         }
         controller.closeScreen();

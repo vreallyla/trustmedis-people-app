@@ -98,7 +98,7 @@ class _InputComboBoxState extends State<InputComboBox> {
     super.didUpdateWidget(oldWidget);
   }
 
-  onOpenComboBox() {
+  void onOpenComboBox() {
     Get.dialog(InputComboBoxDialog(
       name: widget.name,
       label: widget.label,
@@ -161,7 +161,7 @@ class _InputComboBoxState extends State<InputComboBox> {
     widget.formHelpers!.checkValidateMessage(childKey);
   }
 
-  hasValidateError() =>
+  bool hasValidateError() =>
       (widget.formHelpers?.getValidateMessage(widget.name).length ?? 0) > 0;
 
   @override

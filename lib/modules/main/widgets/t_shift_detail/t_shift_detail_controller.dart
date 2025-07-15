@@ -130,7 +130,7 @@ class TShiftDetailController extends GetxController {
     });
   }
 
-  onApprove() {
+  void onApprove() {
     if (vars.value.approvalId == null) return;
 
     DialogHelpers().withInput(
@@ -176,7 +176,7 @@ class TShiftDetailController extends GetxController {
     );
   }
 
-  onReject() {
+  void onReject() {
     DialogHelpers().withInput(
       DialogWithInputModel(
         label: 'Comment',

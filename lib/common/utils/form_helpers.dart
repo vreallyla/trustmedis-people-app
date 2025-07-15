@@ -81,7 +81,7 @@ class FormHelpers {
   /// example:
   /// old value of [validateC].getValidate([getParentValidateKey]) -> ``` [{'foo':['bar'],'john':['doe']}] ```
   /// after excecuted setChildValidateByKey('foo') -> ``` [{'john':['doe']}] ```
-  removeChildValidateByKey(String childKey) {
+  void removeChildValidateByKey(String childKey) {
     final currValidateData = validateC.getValidate(_parentValidateKey);
     Map<String, List<String>> response = {};
 
@@ -93,7 +93,7 @@ class FormHelpers {
   }
 
   ///
-  removeValidate() {
+  void removeValidate() {
     validateC.removeValidate(_parentValidateKey);
   }
 
@@ -607,7 +607,8 @@ class ValidateRules {
     required this.rules,
   });
 
-  toMap() => {'name': name, 'label': label, 'type': type, 'rules': rules};
+  Map<String, dynamic> toMap() =>
+      {'name': name, 'label': label, 'type': type, 'rules': rules};
 }
 
 class ValidateMessage {

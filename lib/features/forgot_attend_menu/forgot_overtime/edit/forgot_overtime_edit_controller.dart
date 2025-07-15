@@ -56,15 +56,19 @@ class ForgotOvertimeEditController extends GetxController {
   void onInit() {
     super.onInit();
 
-    _everType = ever(formHelpers.formData[ForgotOvertimeVars.type], (_) {
+    _everType = ever(formHelpers.formData[ForgotOvertimeVars.type], (value) {
       formHelpers.removeValidateMessage(ForgotOvertimeVars.checkinTime);
       formHelpers.removeValidateMessage(ForgotOvertimeVars.checkoutTime);
-      if ((_ as List<ComboBoxModel>).isEmpty) {
+      if (value is! List<ComboBoxModel>) {
+        return;
+      }
+
+      if ((value).isEmpty) {
         formHelpers.formData[ForgotOvertimeVars.checkinTime].value = null;
         formHelpers.formData[ForgotOvertimeVars.checkoutTime].value = null;
-      } else if ((_ as List<ComboBoxModel>)[0].value == 'Lupa Jam Masuk') {
+      } else if ((value)[0].value == 'Lupa Jam Masuk') {
         formHelpers.formData[ForgotOvertimeVars.checkoutTime].value = null;
-      } else if ((_ as List<ComboBoxModel>)[0].value == 'Lupa Jam Keluar') {
+      } else if ((value)[0].value == 'Lupa Jam Keluar') {
         formHelpers.formData[ForgotOvertimeVars.checkinTime].value = null;
       }
     });
@@ -94,7 +98,7 @@ class ForgotOvertimeEditController extends GetxController {
         formHelpers.formData[ForgotOvertimeVars.entryDate].value = null;
       }
     });
-    _everDetailChanges = ever(detailC.details, (_) {
+    _everDetailChanges = ever(detailC.details, (val) {
       final kType = ForgotOvertimeVars.type;
       final kEntryDate = ForgotOvertimeVars.entryDate;
       final kExitDate = ForgotOvertimeVars.exitDate;
@@ -104,19 +108,19 @@ class ForgotOvertimeEditController extends GetxController {
 
       formHelpers.getComboBoxValues(kType).value = [
         ComboBoxModel(
-          label: _[kType],
-          value: _[kType],
+          label: val[kType],
+          value: val[kType],
         )
       ];
 
-      if (_[kEntryDate] != null) {
+      if (val[kEntryDate] != null) {
         formHelpers.getDateValues(kEntryDate).value =
-            DateTime.parse(_[kEntryDate]);
+            DateTime.parse(val[kEntryDate]);
       }
 
-      if (_[kExitDate] != null) {
+      if (val[kExitDate] != null) {
         formHelpers.getDateValues(kExitDate).value =
-            DateTime.parse(_[kExitDate]);
+            DateTime.parse(val[kExitDate]);
       }
 
       formHelpers.formData[kCheckinTime].value =
@@ -128,7 +132,7 @@ class ForgotOvertimeEditController extends GetxController {
           detailC.details[kCheckoutTime] != null
               ? parseTimeOfDay(detailC.details[kCheckoutTime])
               : null;
-      formHelpers.getTextController(kDesc).text = _[kDesc] ?? '';
+      formHelpers.getTextController(kDesc).text = val[kDesc] ?? '';
     });
   }
 
@@ -300,16 +304,16 @@ class ForgotOvertimeEditController extends GetxController {
         title: 'Update Absensi Berhasil',
         typeMsg: DialogMessageType.success,
       ));
-    } catch (_) {
+    } catch (err) {
       isSubmitData.value = false;
 
-      if (GetKeys.checkError(_)) return;
+      if (GetKeys.checkError(err)) return;
 
       String defaultMsg =
           'Pembaruan Pengajuan update absensi Anda gagal. Silakan coba lagi.';
 
       dialogC.add(DialogMessageModel(
-        message: _ is Map ? _['message'] ?? defaultMsg : defaultMsg,
+        message: err is Map ? err['message'] ?? defaultMsg : defaultMsg,
         title: 'Update Absensi Gagal',
         typeMsg: DialogMessageType.error,
         iconSvgPath: Assets.dialogRemove,

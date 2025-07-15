@@ -34,7 +34,7 @@ class _LocationBottomSheetState extends State<LocationBottomSheet> {
   final authC = Get.find<AuthCredentialController>();
   final c = Get.find<CardAttendanceController>();
 
-  void onProgress(progress) {
+  void onProgress(int progress) {
     // Logger().info({
     //   'https://hcm-dev.trustmedis.net/map?lat=${c.attendData.value.lat ?? ''}&lng=${c.attendData.value.long ?? ''}&token=${authC.vars.value.token}',
     //   progress
@@ -145,40 +145,37 @@ class _LocationBottomSheetState extends State<LocationBottomSheet> {
                         ),
 
                         // START: DETAIL
-                        ...c.attendData.value.details
-                            .map(
-                              (e) => RichText(
-                                overflow: TextOverflow.ellipsis,
-                                text: TextSpan(
-                                  text: 'Kurang ',
-                                  style: DefaultTextStyle.of(context)
-                                      .style
-                                      .copyWith(
+                        ...c.attendData.value.details.map(
+                          (e) => RichText(
+                            overflow: TextOverflow.ellipsis,
+                            text: TextSpan(
+                              text: 'Kurang ',
+                              style:
+                                  DefaultTextStyle.of(context).style.copyWith(
                                         color: typographyLightMoreColor,
                                         fontSize: 14,
                                       ),
-                                  children: <TextSpan>[
-                                    TextSpan(
-                                      text:
-                                          '${NumberFormat("#,##0.00", "id_ID").format(e.radiusDistances > 500 ? e.radiusDistances / 1000 : e.radiusDistances)} ${e.radiusDistances > 500 ? 'km' : 'm'} ',
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    const TextSpan(
-                                      text: 'dari radius ',
-                                    ),
-                                    TextSpan(
-                                      text: e.unitRadius,
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
+                              children: <TextSpan>[
+                                TextSpan(
+                                  text:
+                                      '${NumberFormat("#,##0.00", "id_ID").format(e.radiusDistances > 500 ? e.radiusDistances / 1000 : e.radiusDistances)} ${e.radiusDistances > 500 ? 'km' : 'm'} ',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
-                              ),
-                            )
-                            .toList(),
+                                const TextSpan(
+                                  text: 'dari radius ',
+                                ),
+                                TextSpan(
+                                  text: e.unitRadius,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                         // END: DETAIL
                       ],
                     ),

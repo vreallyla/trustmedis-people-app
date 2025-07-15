@@ -144,7 +144,7 @@ class TLeaveDetailController extends GetxController {
     });
   }
 
-  onApprove() {
+  void onApprove() {
     if (vars.value.approvalId == null) return;
 
     final String employeeName =
@@ -195,7 +195,7 @@ class TLeaveDetailController extends GetxController {
     );
   }
 
-  onReject() {
+  void onReject() {
     vars.value.getValue(TLeaveDetailVars.kName) ?? 'Anonim';
 
     final String employeeName =

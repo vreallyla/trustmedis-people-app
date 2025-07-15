@@ -106,7 +106,9 @@ class GraphQLHelper {
     if (token == null ||
             BoolHelpers.dateGt(from: startToRefreshToken) || // < 15 minutes
             BoolHelpers.dateGt(to: dueToRefreshToken) // > 25 minutes
-        ) return; // debug mode
+        ) {
+      return; // debug mode
+    }
 
     await StorageController().setDeviceId();
     await StorageController().updateFcmCredentials();
@@ -161,8 +163,12 @@ class GraphQLHelper {
         }, title: 'query vars');
       }
 
+      final customChecker = InternetConnectionChecker.createInstance(
+        checkTimeout: const Duration(seconds: 10),
+      );
+
       // handle no internet
-      if (!(await InternetConnectionChecker().hasConnection)) {
+      if (!(await customChecker.hasConnection)) {
         final repeat = await Get.toNamed(RouteKeys().errorNoInternet);
 
         if (repeat != true) throw {'message': GetKeys.keyNoOpen};

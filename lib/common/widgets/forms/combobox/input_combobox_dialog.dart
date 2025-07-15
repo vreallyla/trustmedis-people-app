@@ -168,7 +168,7 @@ class _InputComboBoxDialogState extends State<InputComboBoxDialog> {
                 width: Get.width,
                 height: Get.height,
                 decoration: BoxDecoration(
-                  color: Colors.grey.withOpacity(0.1),
+                  color: Colors.grey.withAlpha((0.1 * 255).toInt()),
                 ),
               ),
             ),
