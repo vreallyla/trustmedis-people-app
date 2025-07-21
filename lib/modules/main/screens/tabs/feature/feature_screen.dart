@@ -7,9 +7,11 @@ class FeatureScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      body: Center(
-        child: CardNoData(
-          message: 'still on progress',
+      body: SafeArea(
+        child: Center(
+          child: CardNoData(
+            message: 'still on progress',
+          ),
         ),
       ),
     );

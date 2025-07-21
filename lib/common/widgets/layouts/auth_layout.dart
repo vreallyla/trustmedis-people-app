@@ -44,80 +44,83 @@ class AuthLayout extends StatelessWidget {
       ),
       resizeToAvoidBottomInset: false, // Coba ubah ini menjadi false
       backgroundColor: Colors.white,
-      body: SizedBox(
-        child: Column(
-          children: [
-            // HEADER LOGO
-            if (!isKeyboardOpen())
-              SizedBox(
-                width: double.infinity,
-                height: Get.height * .3,
-                child: HeaderLogo(
-                  headerImage:
-                      isSecondary ? Assets.headerImageGrey : Assets.headerImage,
+      body: SafeArea(
+        child: SizedBox(
+          child: Column(
+            children: [
+              // HEADER LOGO
+              if (!isKeyboardOpen())
+                SizedBox(
+                  width: double.infinity,
+                  height: Get.height * .3,
+                  child: HeaderLogo(
+                    headerImage: isSecondary
+                        ? Assets.headerImageGrey
+                        : Assets.headerImage,
+                  ),
                 ),
-              ),
 
-            // Adjust padding when keyboard is open
-            // if (!isKeyboardOpen()) const Spacer(),
+              // Adjust padding when keyboard is open
+              // if (!isKeyboardOpen()) const Spacer(),
 
-            // CARD LOGIN
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(
-                        left: 16,
-                        right: 16,
-                        top: 16,
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 16),
-                      decoration: BoxDecoration(
-                        color: Colors.grey[100],
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: MSpacing(
-                        level: SpacingLevel.l2,
-                        symmetric: MSpacingType.horizontal,
-                        child: Column(
-                          children: [
-                            MText(
-                              text: title,
-                              isBold: true,
-                              level: MTextLevel.md,
-                              color: Colors.black,
-                            ),
-                            const SizedBox(height: 4),
-                            MText(
-                              text: subtitle,
-                              level: MTextLevel.sm,
-                              align: TextAlign.center,
-                              color: typographyLightColor,
-                            ),
-                          ],
+              // CARD LOGIN
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.only(
+                          left: 16,
+                          right: 16,
+                          top: 16,
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 16),
+                        decoration: BoxDecoration(
+                          color: Colors.grey[100],
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: MSpacing(
+                          level: SpacingLevel.l2,
+                          symmetric: MSpacingType.horizontal,
+                          child: Column(
+                            children: [
+                              MText(
+                                text: title,
+                                isBold: true,
+                                level: MTextLevel.md,
+                                color: Colors.black,
+                              ),
+                              const SizedBox(height: 4),
+                              MText(
+                                text: subtitle,
+                                level: MTextLevel.sm,
+                                align: TextAlign.center,
+                                color: typographyLightColor,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
 
-                    // GAP
-                    const MSpacingGap(
-                      level: SpacingLevel.l5,
-                    ),
+                      // GAP
+                      const MSpacingGap(
+                        level: SpacingLevel.l5,
+                      ),
 
-                    // CHILD
-                    MSpacing(
-                      level: SpacingLevel.l2,
-                      symmetric: MSpacingType.horizontal,
-                      child: child,
-                    ),
-                  ],
+                      // CHILD
+                      MSpacing(
+                        level: SpacingLevel.l2,
+                        symmetric: MSpacingType.horizontal,
+                        child: child,
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

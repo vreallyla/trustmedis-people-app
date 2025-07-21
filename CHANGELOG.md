@@ -23,6 +23,7 @@ All notable changes to this project will be documented in this file.
 - Map View Check-In dan Check-Out [16866](https://redmine.trustmedis.net/issues/16866)
 - Penyesuain Flag Waktu Login [16874](https://redmine.trustmedis.net/issues/16874)
 -  Update Versi Flutter & Android SDK [18351](https://redmine.trustmedis.net/issues/18351)
+-  Gesture Navigation pada Android 15 [18614](https://redmine.trustmedis.net/issues/18614)
 
 
 ### Changed

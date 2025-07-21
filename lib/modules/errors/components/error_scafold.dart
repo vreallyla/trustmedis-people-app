@@ -52,63 +52,65 @@ class ErrorScafold extends StatelessWidget {
           statusBarIconBrightness: Brightness.dark,
         ),
       ),
-      body: Container(
-        color: MColors.grey.l0,
-        child: MSpacing(
-          level: SpacingLevel.l3,
-          symmetric: MSpacingType.horizontal,
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // IMAGE ICON
-                Image.asset(iconAssetPath),
-
-                // GAP
-                const MSpacingGap(
-                  level: SpacingLevel.l3,
-                ),
-
-                // TITLE
-                MText(
-                  text: title,
-                  color: typographyMiddleColor,
-                  level: MTextLevel.md,
-                  isBold: true,
-                ),
-
-                // GAP
-                const MSpacingGap(
-                  level: SpacingLevel.l1,
-                ),
-
-                // DETAIL
-                MText(
-                  text: detail,
-                  color: typographyLightColor,
-                  level: MTextLevel.sm,
-                  align: TextAlign.center,
-                ),
-
-                // GAP
-                const MSpacingGap(
-                  level: SpacingLevel.l4,
-                ),
-
-                // BUTTON
-                ButtonPrimary(
-                  textButton: textButton!,
-                  level: ButtonLevel.md,
-                  onPressed: () {
-                    if (onButtonPressed == null) {
-                      return Get.back();
-                    }
-
-                    onButtonPressed!();
-                  },
-                  width: double.infinity,
-                ),
-              ],
+      body: SafeArea(
+        child: Container(
+          color: MColors.grey.l0,
+          child: MSpacing(
+            level: SpacingLevel.l3,
+            symmetric: MSpacingType.horizontal,
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  // IMAGE ICON
+                  Image.asset(iconAssetPath),
+        
+                  // GAP
+                  const MSpacingGap(
+                    level: SpacingLevel.l3,
+                  ),
+        
+                  // TITLE
+                  MText(
+                    text: title,
+                    color: typographyMiddleColor,
+                    level: MTextLevel.md,
+                    isBold: true,
+                  ),
+        
+                  // GAP
+                  const MSpacingGap(
+                    level: SpacingLevel.l1,
+                  ),
+        
+                  // DETAIL
+                  MText(
+                    text: detail,
+                    color: typographyLightColor,
+                    level: MTextLevel.sm,
+                    align: TextAlign.center,
+                  ),
+        
+                  // GAP
+                  const MSpacingGap(
+                    level: SpacingLevel.l4,
+                  ),
+        
+                  // BUTTON
+                  ButtonPrimary(
+                    textButton: textButton!,
+                    level: ButtonLevel.md,
+                    onPressed: () {
+                      if (onButtonPressed == null) {
+                        return Get.back();
+                      }
+        
+                      onButtonPressed!();
+                    },
+                    width: double.infinity,
+                  ),
+                ],
+              ),
             ),
           ),
         ),

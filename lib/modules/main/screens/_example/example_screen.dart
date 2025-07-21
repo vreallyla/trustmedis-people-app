@@ -35,7 +35,7 @@ class Example extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Flutter Simple Example')),
-      body: WebViewWidget(controller: controller()),
+      body: SafeArea(child: WebViewWidget(controller: controller())),
     );
   }
 }

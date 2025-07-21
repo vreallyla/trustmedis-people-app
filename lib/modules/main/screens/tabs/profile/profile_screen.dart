@@ -14,17 +14,19 @@ class ProfileScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: Colors.white,
-      body: RefreshIndicator(
-        onRefresh: () async {
-          await controller.getProfiles();
-        },
-        child: CustomScrollView(
-          slivers: <Widget>[
-            const ProfileSliderHeader(),
-            SliverList(
-              delegate: SliverChildListDelegate([const ProfileList()]),
-            ),
-          ],
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: () async {
+            await controller.getProfiles();
+          },
+          child: CustomScrollView(
+            slivers: <Widget>[
+              const ProfileSliderHeader(),
+              SliverList(
+                delegate: SliverChildListDelegate([const ProfileList()]),
+              ),
+            ],
+          ),
         ),
       ),
     );
