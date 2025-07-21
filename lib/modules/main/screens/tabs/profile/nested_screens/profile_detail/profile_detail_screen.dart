@@ -96,51 +96,53 @@ class ProfileDetailScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      body: RefreshIndicator(
-        onRefresh: c.onLoad,
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          scrollDirection: Axis.vertical,
-          child: Column(
-            children: [
-              SizedBox(
-                width: double.infinity,
-                height: Get.height,
-                child: Column(
-                  children: [
-                    const ProfileHeader(),
-                    const ProfileTabs(),
-                    Expanded(
-                      child: SingleChildScrollView(
-                        child: Container(
-                          width: double.infinity,
-                          padding:
-                              EdgeInsets.all(spacingList[SpacingLevel.l2]!),
-                          child: Obx(() => bodyTab(c.tabActive.value)),
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: c.onLoad,
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            scrollDirection: Axis.vertical,
+            child: Column(
+              children: [
+                SizedBox(
+                  width: double.infinity,
+                  height: Get.height,
+                  child: Column(
+                    children: [
+                      const ProfileHeader(),
+                      const ProfileTabs(),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: Container(
+                            width: double.infinity,
+                            padding:
+                                EdgeInsets.all(spacingList[SpacingLevel.l2]!),
+                            child: Obx(() => bodyTab(c.tabActive.value)),
+                          ),
                         ),
                       ),
-                    ),
-                    Obx(() {
-                      if (!c.isLoading.value) {
-                        return Container(
-                          padding:
-                              EdgeInsets.all(spacingList[SpacingLevel.l2]!),
-                          width: double.infinity,
-                          child: ButtonPrimary(
-                            level: ButtonLevel.md,
-                            onPressed: onRedirectTo,
-                            textButton:
-                                c.isCreate.value ? 'Tambah Data' : 'Ubah',
-                          ),
-                        );
-                      }
-
-                      return const SizedBox();
-                    }),
-                  ],
+                      Obx(() {
+                        if (!c.isLoading.value) {
+                          return Container(
+                            padding:
+                                EdgeInsets.all(spacingList[SpacingLevel.l2]!),
+                            width: double.infinity,
+                            child: ButtonPrimary(
+                              level: ButtonLevel.md,
+                              onPressed: onRedirectTo,
+                              textButton:
+                                  c.isCreate.value ? 'Tambah Data' : 'Ubah',
+                            ),
+                          );
+                        }
+        
+                        return const SizedBox();
+                      }),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

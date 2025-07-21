@@ -44,8 +44,8 @@ class MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Obx(() => controller.widgetContent()),
-      bottomNavigationBar: const MainMenuBar(),
+      body: SafeArea(child: Obx(() => controller.widgetContent())),
+      bottomNavigationBar: SafeArea(child: const MainMenuBar()),
     );
   }
 }

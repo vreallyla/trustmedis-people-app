@@ -72,41 +72,43 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
       backgroundColor: MColors.grey.l1,
-      body: RefreshIndicator(
-        onRefresh: () async {
-          await c.reload();
-        },
-        child: ListView.builder(
-          itemCount: 1,
-          // controller: _scrollController,
-          itemBuilder: (__, ___) => Stack(
-            children: [
-              const HeaderBackground(),
-              Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: spacingList[SpacingLevel.l2]!,
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: () async {
+            await c.reload();
+          },
+          child: ListView.builder(
+            itemCount: 1,
+            // controller: _scrollController,
+            itemBuilder: (__, ___) => Stack(
+              children: [
+                const HeaderBackground(),
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: spacingList[SpacingLevel.l2]!,
+                  ),
+                  child: Column(
+                    children: [
+                      // LOGO & NOTIF
+                      HomeHead(focusNode: focusNode),
+
+                      // GAP
+                      const MSpacingGap(
+                        level: SpacingLevel.l2,
+                      ),
+
+                      // MENU
+                      const HomeMenuCard(),
+
+                      // GAP
+                      const MSpacingGap(
+                        level: SpacingLevel.l2,
+                      ),
+                    ],
+                  ),
                 ),
-                child: Column(
-                  children: [
-                    // LOGO & NOTIF
-                    HomeHead(focusNode: focusNode),
-
-                    // GAP
-                    const MSpacingGap(
-                      level: SpacingLevel.l2,
-                    ),
-
-                    // MENU
-                    const HomeMenuCard(),
-
-                    // GAP
-                    const MSpacingGap(
-                      level: SpacingLevel.l2,
-                    ),
-                  ],
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

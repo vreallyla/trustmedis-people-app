@@ -14,42 +14,44 @@ class AuthScreen extends StatelessWidget {
     final _ = Get.put(AuthController());
 
     return Scaffold(
-      body: Stack(
-        children: [
-          const OnboardingCarouselSlide(),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 20,
-              ),
-              child: Container(
-                margin: const EdgeInsets.only(
-                    bottom: 140), // Adjust for floating effect
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
+      body: SafeArea(
+        child: Stack(
+          children: [
+            const OnboardingCarouselSlide(),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
                 ),
-                child: const Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    OnboardingCarouselDesc(),
-
-                    // BUTTON TRIGGER: LOGIN FORM
-                    ButtonOpenLoginForm(),
-                  ],
+                child: Container(
+                  margin: const EdgeInsets.only(
+                      bottom: 140), // Adjust for floating effect
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: const Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      OnboardingCarouselDesc(),
+        
+                      // BUTTON TRIGGER: LOGIN FORM
+                      ButtonOpenLoginForm(),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          const Positioned(
-            bottom: 10,
-            left: 0,
-            right: 0,
-            child: AuthFooter(),
-          )
-        ],
+            const Positioned(
+              bottom: 10,
+              left: 0,
+              right: 0,
+              child: AuthFooter(),
+            )
+          ],
+        ),
       ),
     );
   }

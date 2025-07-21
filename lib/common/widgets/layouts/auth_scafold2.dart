@@ -37,77 +37,79 @@ class AuthScafold2 extends StatelessWidget {
         ),
       ),
       backgroundColor: Colors.white,
-      body: SingleChildScrollView(
-        scrollDirection: Axis.vertical,
-        child: Column(
-          children: [
-            // START HEAD ---------------------------------------------
-            Container(
-              color: MColors.grey.l1,
-              width: double.infinity,
-              child: Stack(
-                alignment: Alignment.bottomCenter,
-                children: [
-                  // SPLASH COLORS
-                  Image.asset(
-                    Assets.splashColors2,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
-
-                  // LOGO
-                  MSpacingSide(
-                    bottomLevel: SpacingLevel.l0,
-                    child: Image.asset(
-                      Assets.logo1,
-                      height: 112,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          scrollDirection: Axis.vertical,
+          child: Column(
+            children: [
+              // START HEAD ---------------------------------------------
+              Container(
+                color: MColors.grey.l1,
+                width: double.infinity,
+                child: Stack(
+                  alignment: Alignment.bottomCenter,
+                  children: [
+                    // SPLASH COLORS
+                    Image.asset(
+                      Assets.splashColors2,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
                     ),
-                  ),
-                ],
-              ),
-            ),
-            // END HEAD -----------------------------------------------
-            // START BODY ---------------------------------------------
-            Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: spacingList[SpacingLevel.l2]!,
+        
+                    // LOGO
+                    MSpacingSide(
+                      bottomLevel: SpacingLevel.l0,
+                      child: Image.asset(
+                        Assets.logo1,
+                        height: 112,
+                      ),
+                    ),
+                  ],
                 ),
-                child: Column(children: [
-                  // GAP
-                  SizedBox(
-                    height: spaceLogoNContent,
+              ),
+              // END HEAD -----------------------------------------------
+              // START BODY ---------------------------------------------
+              Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: spacingList[SpacingLevel.l2]!,
                   ),
-
-                  // TITLE
-                  MText(
-                    text: title,
-                    isBold: true,
-                    level: MTextLevel.xl,
-                    color: Colors.black,
-                  ),
-
-                  // GAP
-                  const MSpacingGap(
-                    level: SpacingLevel.l1,
-                  ),
-
-                  // SUBTITLE
-                  MText(
-                    text: subtitle,
-                    level: MTextLevel.sm,
-                    color: typographyLightColor,
-                  ),
-
-                  // GAP
-                  const MSpacingGap(
-                    level: SpacingLevel.l5,
-                  ),
-
-                  // CHILD
-                  child,
-                ]))
-            // END BODY -----------------------------------------------
-          ],
+                  child: Column(children: [
+                    // GAP
+                    SizedBox(
+                      height: spaceLogoNContent,
+                    ),
+        
+                    // TITLE
+                    MText(
+                      text: title,
+                      isBold: true,
+                      level: MTextLevel.xl,
+                      color: Colors.black,
+                    ),
+        
+                    // GAP
+                    const MSpacingGap(
+                      level: SpacingLevel.l1,
+                    ),
+        
+                    // SUBTITLE
+                    MText(
+                      text: subtitle,
+                      level: MTextLevel.sm,
+                      color: typographyLightColor,
+                    ),
+        
+                    // GAP
+                    const MSpacingGap(
+                      level: SpacingLevel.l5,
+                    ),
+        
+                    // CHILD
+                    child,
+                  ]))
+              // END BODY -----------------------------------------------
+            ],
+          ),
         ),
       ),
     );

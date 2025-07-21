@@ -60,117 +60,119 @@ class ScaffoldTransaction extends StatelessWidget {
           ),
         ),
       ),
-      body: Column(
-        children: [
-          // START TITLE SECTION ---------------------------------------------
-          Container(
-            height: 80,
-            decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [MColors.blueIHC.l6, MColors.blueIHC.l8],
-                  begin: Alignment.centerRight,
-                  end: Alignment.centerLeft,
-                ),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Colors.black26,
-                    blurRadius: 15.0,
-                    spreadRadius: -5.0,
-                    offset: Offset(0, 5),
+      body: SafeArea(
+        child: Column(
+          children: [
+            // START TITLE SECTION ---------------------------------------------
+            Container(
+              height: 80,
+              decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [MColors.blueIHC.l6, MColors.blueIHC.l8],
+                    begin: Alignment.centerRight,
+                    end: Alignment.centerLeft,
                   ),
-                ]),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                // BACK BUTTON
-                IconButton(
-                  onPressed: () => Get.back(),
-                  padding:
-                      EdgeInsets.only(bottom: spacingList[SpacingLevel.l1_5]!),
-                  icon: const IconifyIcon(
-                    icon: 'tabler:chevron-left',
-                    size: 24,
-                    color: Colors.white,
-                  ),
-                ),
-                // TITLE
-                Expanded(
-                  child: MSpacingSide(
-                    bottomLevel: SpacingLevel.l2_5,
-                    child: MText(
-                      text: title,
-                      color: Colors.white,
-                      isBold: true,
-                      align: TextAlign.center,
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black26,
+                      blurRadius: 15.0,
+                      spreadRadius: -5.0,
+                      offset: Offset(0, 5),
                     ),
-                  ),
-                ),
-                // PLUS BUTTON
-                if (onPlusPressed != null)
+                  ]),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  // BACK BUTTON
                   IconButton(
-                    onPressed: handdlePlusPressed,
-                    padding: EdgeInsets.only(
-                        bottom: spacingList[SpacingLevel.l1_5]!),
+                    onPressed: () => Get.back(),
+                    padding:
+                        EdgeInsets.only(bottom: spacingList[SpacingLevel.l1_5]!),
                     icon: const IconifyIcon(
-                      icon: 'tabler:plus',
+                      icon: 'tabler:chevron-left',
                       size: 24,
                       color: Colors.white,
                     ),
                   ),
-
-                // EDIT BUTTON
-                if (onEditPressed != null)
-                  IconButton(
-                    onPressed: onEditPressed,
-                    padding: EdgeInsets.only(
-                        bottom: spacingList[SpacingLevel.l1_5]!),
-                    icon: const IconifyIcon(
-                      icon: 'tabler:edit',
-                      size: 24,
-                      color: Colors.white,
+                  // TITLE
+                  Expanded(
+                    child: MSpacingSide(
+                      bottomLevel: SpacingLevel.l2_5,
+                      child: MText(
+                        text: title,
+                        color: Colors.white,
+                        isBold: true,
+                        align: TextAlign.center,
+                      ),
                     ),
                   ),
-
-                if (onEditPressed == null && onPlusPressed == null)
-                  SizedBox(
-                    width: spacingList[SpacingLevel.l6]!,
-                  ),
-              ],
+                  // PLUS BUTTON
+                  if (onPlusPressed != null)
+                    IconButton(
+                      onPressed: handdlePlusPressed,
+                      padding: EdgeInsets.only(
+                          bottom: spacingList[SpacingLevel.l1_5]!),
+                      icon: const IconifyIcon(
+                        icon: 'tabler:plus',
+                        size: 24,
+                        color: Colors.white,
+                      ),
+                    ),
+        
+                  // EDIT BUTTON
+                  if (onEditPressed != null)
+                    IconButton(
+                      onPressed: onEditPressed,
+                      padding: EdgeInsets.only(
+                          bottom: spacingList[SpacingLevel.l1_5]!),
+                      icon: const IconifyIcon(
+                        icon: 'tabler:edit',
+                        size: 24,
+                        color: Colors.white,
+                      ),
+                    ),
+        
+                  if (onEditPressed == null && onPlusPressed == null)
+                    SizedBox(
+                      width: spacingList[SpacingLevel.l6]!,
+                    ),
+                ],
+              ),
             ),
-          ),
-          // END TITLE SECTION -----------------------------------------------
-
-          // HEAD SECTION ----------------------------------------------------
-          if (head != null) head!,
-
-          // GAP
-          const MSpacingGap(
-            level: SpacingLevel.l1,
-          ),
-
-          // CHILD SECTION ---------------------------------------------------
-          Expanded(
-            child: withScroll!
-                ? onRefresh != null
-                    ? RefreshIndicator(
-                        onRefresh: onRefresh!,
-                        child: ListView.builder(
-                          itemCount: 1,
-                          itemBuilder: (__, ___) => bodyContent(),
-                        ),
-                      )
-                    : bodyContent()
-                : MSpacing(
-                    level: SpacingLevel.l2,
-                    symmetric:
-                        withoutPaddingVertical ? MSpacingType.horizontal : null,
-                    child: child,
-                  ),
-          ),
-
-          if (foot != null) foot!,
-        ],
+            // END TITLE SECTION -----------------------------------------------
+        
+            // HEAD SECTION ----------------------------------------------------
+            if (head != null) head!,
+        
+            // GAP
+            const MSpacingGap(
+              level: SpacingLevel.l1,
+            ),
+        
+            // CHILD SECTION ---------------------------------------------------
+            Expanded(
+              child: withScroll!
+                  ? onRefresh != null
+                      ? RefreshIndicator(
+                          onRefresh: onRefresh!,
+                          child: ListView.builder(
+                            itemCount: 1,
+                            itemBuilder: (__, ___) => bodyContent(),
+                          ),
+                        )
+                      : bodyContent()
+                  : MSpacing(
+                      level: SpacingLevel.l2,
+                      symmetric:
+                          withoutPaddingVertical ? MSpacingType.horizontal : null,
+                      child: child,
+                    ),
+            ),
+        
+            if (foot != null) foot!,
+          ],
+        ),
       ),
       backgroundColor: bgColor ?? MColors.grey.l1,
     );
