@@ -17,7 +17,7 @@ class ButtonText extends StatelessWidget {
         text: text,
         level: MTextLevel.sm,
         isBold: true,
-        color: MColors.greenIHC.l6,
+        color: MColors.secondary.l6,
       ),
     );
   }

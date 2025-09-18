@@ -53,13 +53,13 @@ class CardAttendance extends StatelessWidget {
     Color borderColor() {
       if (isLoading! || isDisabled!) return MColors.grey.l1;
 
-      return checkInTime is String ? MColors.red.l3 : MColors.greenIHC.l4;
+      return checkInTime is String ? MColors.red.l3 : MColors.secondary.l4;
     }
 
     Color textColor() {
       if (isLoading! || isDisabled!) return MColors.grey.l4;
 
-      return checkInTime is String ? MColors.red.l6 : MColors.greenIHC.l7;
+      return checkInTime is String ? MColors.red.l6 : MColors.secondary.l7;
     }
 
     List<Color> bgGradients() {
@@ -67,7 +67,7 @@ class CardAttendance extends StatelessWidget {
 
       return checkInTime is String
           ? [MColors.red.l0, MColors.red.l2]
-          : [MColors.greenIHC.l3, MColors.greenIHC.l2];
+          : [MColors.secondary.l3, MColors.secondary.l2];
     }
 
     void runTap() {
@@ -106,7 +106,7 @@ class CardAttendance extends StatelessWidget {
                               padding:
                                   EdgeInsets.all(spacingList[SpacingLevel.l1]!),
                               decoration: BoxDecoration(
-                                color: MColors.greenIHC.l6,
+                                color: MColors.secondary.l6,
                                 borderRadius: BorderRadius.circular(100),
                               ),
                               child: IconifyIcon(

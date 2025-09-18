@@ -23,13 +23,13 @@ class CardAttendance extends StatelessWidget {
     // Color borderColor() {
     //   if (isLoading()) return MColors.grey.l1;
 
-    //   return c.alreadyCheckin.value ? MColors.red.l3 : MColors.greenIHC.l4;
+    //   return c.alreadyCheckin.value ? MColors.red.l3 : MColors.secondary.l4;
     // }
 
     // Color textColor() {
     //   if (isLoading()) return MColors.grey.l4;
 
-    //   return c.alreadyCheckin.value ? MColors.red.l6 : MColors.greenIHC.l7;
+    //   return c.alreadyCheckin.value ? MColors.red.l6 : MColors.secondary.l7;
     // }
 
     // List<Color> bgGradients() {
@@ -37,12 +37,12 @@ class CardAttendance extends StatelessWidget {
 
     //   return c.alreadyCheckin.value
     //       ? [MColors.red.l0, MColors.red.l2]
-    //       : [MColors.greenIHC.l3, MColors.greenIHC.l2];
+    //       : [MColors.secondary.l3, MColors.secondary.l2];
     // }
 
     return CardWithHead(
       title: 'Kehadiran',
-      titleBgGradients: [MColors.blueIHC.l5, MColors.blueIHC.l8],
+      titleBgGradients: [MColors.primary.l5, MColors.primary.l8],
       child: const Row(
         children: [
           CardAttendaceTimeCard(),

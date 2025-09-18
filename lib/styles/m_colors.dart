@@ -12,6 +12,45 @@ Map<String, dynamic> defaultColors = {
 
 /// every properties contains [MColorShades] Class
 abstract class MColors {
+  static final MColorShades primary = MColorShades(
+    l0: const Color(0xFFF4FBFD),
+    l1: const Color(0xFFE4F4FB),
+    l2: const Color(0xFFCAE9F7),
+    l3: const Color(0xFF98D0F0),
+    l4: const Color(0xFF5FA3D4),
+    l5: const Color(0xFF3472A9),
+    l6: const Color(0xFF093B70),
+    l7: const Color(0xFF062D60),
+    l8: const Color(0xFF042250),
+    l9: const Color(0xFF021740),
+  );
+
+  static final MColorShades secondary = MColorShades(
+    l0: const Color(0xFFFFFCF3),
+    l1: const Color(0xFFFFF9E8),
+    l2: const Color(0xFFFEF4D1),
+    l3: const Color(0xFFFDE7A4),
+    l4: const Color(0xFFFAD576),
+    l5: const Color(0xFFF6C254),
+    l6: const Color(0xFFF0A61E),
+    l7: const Color(0xFFCE8615),
+    l8: const Color(0xFFAC690F),
+    l9: const Color(0xFF8B4F09),
+  );
+
+  static final MColorShades accent = MColorShades(
+    l0: const Color(0xFFF4FEF5),
+    l1: const Color(0xFFE9FDEC),
+    l2: const Color(0xFFD4FBDA),
+    l3: const Color(0xFFAAF7BF),
+    l4: const Color(0xFF7BE9A4),
+    l5: const Color(0xFF57D492),
+    l6: const Color(0xFF28B87A),
+    l7: const Color(0xFF1D9E73),
+    l8: const Color(0xFF14846A),
+    l9: const Color(0xFF0C6A5E),
+  );
+
   // DARK COLOR
   static final MColorShades dark = MColorShades(
     l0: const Color(0xFFC1C2C5),

@@ -32,13 +32,13 @@ class BadgeTransStatus extends StatelessWidget {
     }
 
     Color getTextColor() {
-      if (BadgeTransStatusType.approved == status) return MColors.greenIHC.l1;
+      if (BadgeTransStatusType.approved == status) return MColors.secondary.l1;
       if (BadgeTransStatusType.pending == status) return MColors.yellow.l0;
       return MColors.red.l0;
     }
 
     Color getBgColor() {
-      if (BadgeTransStatusType.approved == status) return MColors.greenIHC.l6;
+      if (BadgeTransStatusType.approved == status) return MColors.secondary.l6;
       if (BadgeTransStatusType.pending == status) return MColors.yellow.l8;
       return MColors.red.l6;
     }

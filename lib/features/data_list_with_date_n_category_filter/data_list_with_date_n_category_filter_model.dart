@@ -9,7 +9,7 @@ class DataListWithDateAndCategoryFilterRowModel {
   final String? subtitle1Iconify;
   final String? subtitle2;
   final String? subtitle2Iconify;
-  final String iconifyLeft;
+  final String? iconifyLeft;
   final Color? iconifyLeftColor;
   final Color? iconifyLeftBgColor;
   final List<CardTransRowStatus>? statusOpts;
@@ -22,7 +22,7 @@ class DataListWithDateAndCategoryFilterRowModel {
     this.subtitle1Iconify,
     this.subtitle2,
     this.subtitle2Iconify,
-    required this.iconifyLeft,
+     this.iconifyLeft,
     this.iconifyLeftColor,
     this.iconifyLeftBgColor,
     required this.statusOpts,

@@ -27,8 +27,8 @@ class HomeAnnounceCard extends StatelessWidget {
                     height: 10,
                     decoration: BoxDecoration(
                       color: i == c.carouselIndex.value
-                          ? MColors.blueIHC.l6
-                          : MColors.blueIHC.l2,
+                          ? MColors.primary.l6
+                          : MColors.primary.l2,
                       borderRadius: const BorderRadius.all(
                         Radius.circular(10),
                       ),

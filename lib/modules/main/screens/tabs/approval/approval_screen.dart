@@ -85,7 +85,7 @@ class ApprovalScreen extends StatelessWidget {
             level: SpacingLevel.l1,
             child: CardCanvas(
               radius: 8,
-              bg: MColors.blueIHC.l0,
+              bg: MColors.primary.l0,
               child: Row(
                 children: [
                   MSpacingSide(

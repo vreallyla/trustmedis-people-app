@@ -124,13 +124,13 @@ class MainVars {
   final btnLeave = ButtonMenuIconModel(
     title: sLeave,
     imgUrl: Assets.menuLeave,
-    imgBg: MColors.greenIHC.l1,
+    imgBg: MColors.secondary.l1,
   );
 
   final btnOthers = ButtonMenuIconModel(
     title: sOthers,
     imgUrl: Assets.menuOthers,
-    imgBg: MColors.greenIHC.l1,
+    imgBg: MColors.secondary.l1,
   );
 
   final btnOutStation = ButtonMenuIconModel(
@@ -189,7 +189,7 @@ class MainVars {
     ButtonMenuIcon(
       title: 'Leave',
       imgUrl: Assets.menuLeave,
-      imgBg: MColors.greenIHC.l1,
+      imgBg: MColors.secondary.l1,
     ),
     ButtonMenuIcon(
       title: 'Overtime',

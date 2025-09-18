@@ -47,8 +47,8 @@ class HomeSliverHeader extends StatelessWidget {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      MColors.blueIHC.l5,
-                      MColors.blueIHC.l8,
+                      MColors.primary.l5,
+                      MColors.primary.l8,
                       // background: linear-gradient(180deg, #18457F 0%, #071B49 100%);
                     ],
                   ),

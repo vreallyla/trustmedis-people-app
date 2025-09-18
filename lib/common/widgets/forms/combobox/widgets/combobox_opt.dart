@@ -48,7 +48,7 @@ class ComboBoxOpt extends StatelessWidget {
                     ? MText(
                         text: text,
                         level: MTextLevel.md,
-                        color: MColors.greenIHC.l6,
+                        color: MColors.secondary.l6,
                         isElipsis: true,
                       )
                     : MText(
@@ -78,7 +78,7 @@ class ComboBoxOpt extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border.all(
           width: 2,
-          color: isActive ? MColors.greenIHC.l6 : MColors.grey.l4,
+          color: isActive ? MColors.secondary.l6 : MColors.grey.l4,
         ),
         borderRadius: BorderRadius.all(
           Radius.circular(useCheckIcon ? 4 : 32),
@@ -92,7 +92,7 @@ class ComboBoxOpt extends StatelessWidget {
                 borderRadius: BorderRadius.all(
                   Radius.circular(useCheckIcon ? 2 : 32),
                 ),
-                color: MColors.greenIHC.l6,
+                color: MColors.secondary.l6,
               ),
             )
           : const SizedBox(),

@@ -39,7 +39,7 @@ class RequestScreen extends StatelessWidget {
               ButtonCard(
                 imageUrl: Assets.approvalMenuLeave,
                 title: 'Leave',
-                imageBg: MColors.greenIHC.l1,
+                imageBg: MColors.secondary.l1,
                 imageType: ButtonCardType.assetSvg,
                 hasHr: true,
                 hasChevron: true,

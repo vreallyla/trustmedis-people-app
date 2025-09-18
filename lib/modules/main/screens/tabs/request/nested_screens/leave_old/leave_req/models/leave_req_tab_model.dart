@@ -23,8 +23,8 @@ class LeaveReqTabModel {
         widget: BadgeBasicModel(
           text: 'Approved',
           imgUrl: Assets.iconStatusCheck,
-          bgColor: MColors.greenIHC.l1,
-          textColor: MColors.greenIHC.l6,
+          bgColor: MColors.secondary.l1,
+          textColor: MColors.secondary.l6,
         ),
       ),
       BadgeWidgetByKeyType(
@@ -32,7 +32,7 @@ class LeaveReqTabModel {
         widget: BadgeBasicModel(
           text: 'Pending',
           imgUrl: Assets.iconStatusPending,
-          bgColor: MColors.yellow.l0,
+          bgColor: MColors.yellow.l2,
           textColor: MColors.yellow.l8,
         ),
       ),

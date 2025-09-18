@@ -146,7 +146,7 @@ class _CardTransFilterState extends State<CardTransFilter> {
             width: double.infinity,
             padding: EdgeInsets.all(spacingList[SpacingLevel.l1]!),
             decoration: BoxDecoration(
-              color: MColors.blueIHC.l0,
+              color: MColors.grey.l1,
               borderRadius: BorderRadius.all(
                 Radius.circular(spacingList[SpacingLevel.l1]!),
               ),
@@ -209,7 +209,7 @@ class _CardTransFilterState extends State<CardTransFilter> {
                               vertical: spacingList[SpacingLevel.l0]!,
                             ),
                             decoration: BoxDecoration(
-                              color: isSelected ? MColors.greenIHC.l6 : null,
+                              color: isSelected ? MColors.secondary.l6 : null,
                               borderRadius: BorderRadius.all(
                                 Radius.circular(spacingList[SpacingLevel.l0]!),
                               ),

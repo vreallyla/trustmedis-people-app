@@ -332,7 +332,7 @@ class _InputTextState extends State<InputText> {
               ),
               borderSide: BorderSide(
                 width: 1,
-                color: hasValidateError() ? MColors.red.l6 : MColors.blueIHC.l4,
+                color: hasValidateError() ? MColors.red.l6 : MColors.primary.l4,
               ),
             ),
             helperStyle: TextStyle(color: MColors.grey.l6),

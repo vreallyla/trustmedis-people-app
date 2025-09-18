@@ -49,8 +49,8 @@ class ButtonPrimary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color bgBold = isDanger ? MColors.red.l6 : MColors.greenIHC.l6;
-    final Color bgSoft = MColors.greenIHC.l1;
+    final Color bgBold = isDanger ? MColors.red.l6 : MColors.secondary.l6;
+    final Color bgSoft = MColors.secondary.l1;
     final double height = ButtonVars.getHeight(level);
     final MTextLevel fontSize = ButtonVars.getfontSize(level);
 

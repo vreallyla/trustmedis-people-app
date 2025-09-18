@@ -23,7 +23,7 @@ class HomeMenuBox extends StatelessWidget {
     return Stack(
       children: [
         Container(
-          color: MColors.blueIHC.l8,
+          color: MColors.primary.l8,
           width: double.infinity,
           height: 25,
         ),

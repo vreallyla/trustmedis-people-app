@@ -37,7 +37,7 @@ class AuthLayout extends StatelessWidget {
         preferredSize: const Size.fromHeight(0),
         child: AppBar(
           systemOverlayStyle: SystemUiOverlayStyle(
-            statusBarColor: MColors.blueIHC.l1,
+            statusBarColor: MColors.primary.l1,
             statusBarIconBrightness: Brightness.dark,
           ),
         ),

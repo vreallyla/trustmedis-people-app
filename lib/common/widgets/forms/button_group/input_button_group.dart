@@ -200,11 +200,11 @@ class _InputButtonGroupState extends State<InputButtonGroup> {
         decoration: BoxDecoration(
           border: Border.all(
             color: widget.values.contains(e.value)
-                ? MColors.greenIHC.l6
+                ? MColors.secondary.l6
                 : MColors.grey.l4,
           ),
           color: widget.values.contains(e.value)
-              ? MColors.greenIHC.l6
+              ? MColors.secondary.l6
               : Colors.transparent,
           borderRadius: const BorderRadius.all(
             Radius.circular(4),

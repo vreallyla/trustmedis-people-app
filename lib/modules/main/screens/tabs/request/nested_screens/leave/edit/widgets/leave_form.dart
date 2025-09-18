@@ -140,7 +140,7 @@ class LeaveForm extends StatelessWidget {
                         vertical: spacingList[SpacingLevel.l1]!,
                       ),
                       decoration: BoxDecoration(
-                        color: MColors.greenIHC.l3,
+                        color: MColors.secondary.l3,
                         borderRadius: BorderRadius.all(
                           Radius.circular(
                             spacingList[SpacingLevel.l2]!,
@@ -153,7 +153,7 @@ class LeaveForm extends StatelessWidget {
                         children: [
                           IconifyIcon(
                             icon: "tabler:calendar-event",
-                            color: MColors.greenIHC.l8,
+                            color: MColors.secondary.l8,
                             size: 16,
                           ),
                           const MSpacingGap(
@@ -163,7 +163,7 @@ class LeaveForm extends StatelessWidget {
                           MText(
                             text:
                                 "Sisa Cuti: ${c.leaveBalance.value < 0 ? '∞' : c.leaveBalance.value} Hari",
-                            color: MColors.greenIHC.l8,
+                            color: MColors.secondary.l8,
                             isBold: true,
                             level: MTextLevel.xs,
                           ),

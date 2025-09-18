@@ -92,7 +92,7 @@ class ToastHelpers {
       return MColors.red.l1;
     }
 
-    return MColors.blueIHC.l0;
+    return MColors.primary.l0;
   }
 
   Color getBgColor2(ToastMessageType type) {
@@ -113,7 +113,7 @@ class ToastHelpers {
       return MColors.red.l6;
     }
 
-    return MColors.blueIHC.l6;
+    return MColors.primary.l6;
   }
 
   Color getBorderColor(ToastMessageType type) {
@@ -134,7 +134,7 @@ class ToastHelpers {
       return MColors.red.l4;
     }
 
-    return MColors.blueIHC.l3;
+    return MColors.primary.l3;
   }
 
   String getTitle(ToastMessageType type, String? title) {

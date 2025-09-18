@@ -49,7 +49,7 @@ class _HomeHeadCheckinActionState extends State<HomeHeadCheckinAction> {
             padding: EdgeInsets.all(spacingList[SpacingLevel.l2]!),
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              color: MColors.blueIHC.l3.withAlpha((.3 * 255).toInt()),
+              color: MColors.primary.l3.withAlpha((.3 * 255).toInt()),
               borderRadius: BorderRadius.circular(24),
               border: Border(
                 top: BorderSide(
@@ -83,8 +83,8 @@ class _HomeHeadCheckinActionState extends State<HomeHeadCheckinAction> {
                         timeClock: homeC.checkInDate.value != null
                             ? DateFormat.Hm().format(homeC.checkInDate.value!)
                             : '00:00',
-                        bg: MColors.greenIHC.l2,
-                        textColor: MColors.greenIHC.l7,
+                        bg: MColors.secondary.l2,
+                        textColor: MColors.secondary.l7,
                       ),
                     ),
                     // END: CHECK IN INFO

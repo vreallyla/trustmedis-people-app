@@ -61,7 +61,7 @@ class _NotificationListState extends State<NotificationList> {
           subtitle: '22 December 2022',
           imageType: ButtonCardType.assetSvg,
           imageUrl: Assets.iconPin,
-          imageBg: MColors.greenIHC.l1,
+          imageBg: MColors.secondary.l1,
         )),
   ];
 

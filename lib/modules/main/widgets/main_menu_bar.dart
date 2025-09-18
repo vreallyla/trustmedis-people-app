@@ -59,11 +59,11 @@ class _MainMenuBarState extends State<MainMenuBar> {
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
             border: Border.all(
-              color: MColors.blueIHC.l4,
+              color: MColors.primary.l4,
               width: 4,
             ),
             shape: BoxShape.circle,
-            color: MColors.blueIHC.l6,
+            color: MColors.primary.l6,
           ),
           child: const IconifyIcon(
             icon: 'octicon:plus-16',

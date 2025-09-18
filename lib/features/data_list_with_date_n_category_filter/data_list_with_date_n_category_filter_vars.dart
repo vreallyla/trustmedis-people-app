@@ -75,8 +75,8 @@ class DataListWithDateAndCategoryFilterVars {
       label: statusRowPendingLabel,
     ),
     CardTransRowStatus(
-      bgColor: MColors.greenIHC.l2,
-      textColor: MColors.greenIHC.l8,
+      bgColor: MColors.green.l2,
+      textColor: MColors.green.l8,
       iconify: 'tabler:check',
       value: statusRowApprove,
       label: statusRowApproveLabel,

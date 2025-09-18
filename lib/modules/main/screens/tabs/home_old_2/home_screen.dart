@@ -23,7 +23,7 @@ class HomeScreen extends StatelessWidget {
         child: AppBar(
           systemOverlayStyle: SystemUiOverlayStyle(
             // Status bar color
-            statusBarColor: MColors.blueIHC.l1,
+            statusBarColor: MColors.primary.l1,
             statusBarIconBrightness: Brightness.dark,
           ),
         ),

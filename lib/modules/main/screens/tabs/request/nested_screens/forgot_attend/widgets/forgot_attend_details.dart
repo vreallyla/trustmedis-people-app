@@ -99,7 +99,7 @@ class ForgotAttendDetails extends StatelessWidget {
                     CardRowDetailWithMultipleColsModel(
                       label: 'Jam Masuk Baru',
                       value: checkIn,
-                      valueColor: MColors.greenIHC.l7,
+                      valueColor: MColors.secondary.l7,
                     ),
                     CardRowDetailWithMultipleColsModel(
                       label: 'Jam Keluar Baru',

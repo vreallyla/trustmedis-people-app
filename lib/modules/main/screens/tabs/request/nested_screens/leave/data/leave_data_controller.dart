@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:trustmedis_careezy/common/constants/assets.dart';
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
@@ -105,7 +104,6 @@ class LeaveDataController extends GetxController {
           date: dt['requestDate'] is String
               ? DateTime.parse(dt['requestDate'])
               : null),
-      iconifyLeft: Assets.transLeave,
       statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
       statusValue: status,
       onTap: () => Get.toNamed("${RouteKeys().leave}/${dt['id']}"),
@@ -171,7 +169,6 @@ class LeaveDataController extends GetxController {
           ? getCurrentDate(date: DateTime.parse(dt['createdAt']))
           : '',
       subtitle2: leave['name'] ?? "Pengajuan tidak diketahui",
-      iconifyLeft: Assets.transLeave,
       subtitle2Iconify: 'tabler:edit',
       statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
       statusValue: status,

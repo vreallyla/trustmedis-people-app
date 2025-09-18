@@ -64,7 +64,7 @@ class Text2RowPdf extends StatelessWidget {
                 text: name ?? '-',
                 level: MTextLevel.sm,
                 color:
-                    name != null ? MColors.blueIHC.l5 : typographyDefaultColor,
+                    name != null ? MColors.primary.l5 : typographyDefaultColor,
                 isBold: true,
                 maxLines: 1,
               ),

@@ -27,7 +27,7 @@ class ScafoldMain extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        surfaceTintColor: MColors.blueIHC.l6,
+        surfaceTintColor: MColors.primary.l6,
         backgroundColor: Colors.white,
         actions: actions,
         leading: backEvent == null

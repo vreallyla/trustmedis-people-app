@@ -103,7 +103,6 @@ class OvertimeDataController extends GetxController {
           ? getCurrentDate(date: DateTime.parse((dt)['startDate']!))
           : '',
       subtitle2: "${(((dt)['totalMinute'] ?? 0) / 60).round()} Jam",
-      iconifyLeft: 'tabler:clock-hour-9-filled',
       statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
       statusValue: status,
       onTap: () => Get.toNamed("${RouteKeys().overtime}/${dt['id']}"),
@@ -218,7 +217,6 @@ class OvertimeDataController extends GetxController {
       title: employee['pegawaiNama'] ?? '',
       subtitle1: overtime['name'] ?? '',
       subtitle2: calcHoursTotal(),
-      iconifyLeft: 'tabler:clock-hour-9-filled',
       statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
       statusValue: status,
       onTap: () => Get.toNamed(
