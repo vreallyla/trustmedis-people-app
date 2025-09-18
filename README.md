@@ -2,7 +2,7 @@
   <a href="https://trustmedis.com" target="blank"><img src="https://trustmedis.com/wp-content/uploads/2020/03/Brand-Guideline-trustmedis-1.png.webp" width="200" alt="Trustmedis Logo" /></a>
 </p>
 
-# Careezy Mobile Application
+# Cirql Mobile Application
 ## Table of Contents
 - [About the Project](#about-the-project)
 	- [Introduction](#introduction)

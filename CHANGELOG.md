@@ -33,7 +33,8 @@ All notable changes to this project will be documented in this file.
 - Penyesuaian Color Palette Careezy. [16813](https://redmine.trustmedis.net/issues/16813)
 - perubahan nama careezy di playstore [17388](https://redmine.trustmedis.net/issues/17388)
 
-- Redesign UI Cirql [19711](https://redmine.trustmedis.net/issues/19711)
+- Rebranding Cirql [19711](https://redmine.trustmedis.net/issues/19711)
+- Redesign UI Cirql [19712](https://redmine.trustmedis.net/issues/19712)
 
 
 ### Fixed 

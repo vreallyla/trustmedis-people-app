@@ -12,11 +12,11 @@ class F {
   static String get title {
     switch (appFlavor) {
       case Flavor.development:
-        return 'Careezy [Dev]';
+        return 'Cirql [Dev]';
       case Flavor.staging:
-        return 'Careezy [Staging]';
+        return 'Cirql [Staging]';
       case Flavor.production:
-        return 'Careezy Trusmedis';
+        return 'Cirql by Trustmedis';
     }
   }
     static String get envFilename => switch (appFlavor) {

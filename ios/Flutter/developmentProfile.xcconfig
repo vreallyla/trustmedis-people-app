@@ -2,5 +2,5 @@
 #include "Generated.xcconfig"
 
 ASSET_PREFIX=development
-BUNDLE_NAME=Careezy [Dev]
-BUNDLE_DISPLAY_NAME=Careezy [Dev]
+BUNDLE_NAME=Cirql [Dev]
+BUNDLE_DISPLAY_NAME=Cirql [Dev]

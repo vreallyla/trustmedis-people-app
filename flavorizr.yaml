@@ -1,7 +1,7 @@
 flavors:
   development:
     app:
-      name: "Careezy [Dev]"
+      name: "Cirql [Dev]"
     android:
       flavorDimension: "app"
       applicationId: "com.trusmedis.careezy.dev"
@@ -9,7 +9,7 @@ flavors:
       bundleId: "com.trusmedis.careezy.dev"
   staging:
     app:
-      name: "Careezy [Staging]"
+      name: "Cirql [Staging]"
     android:
       flavorDimension: "app"
       applicationId: "com.trusmedis.careezy.staging"
@@ -17,7 +17,7 @@ flavors:
       bundleId: "com.trusmedis.careezy.staging"
   production:
     app:
-      name: "Trustmedis Careezy"
+      name: "Cirql by Trustmedis"
     android:
       flavorDimension: "app"
       applicationId: "com.trusmedis.careezy"
