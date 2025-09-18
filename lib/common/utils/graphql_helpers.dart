@@ -16,8 +16,8 @@ import 'package:trustmedis_careezy/common/queries/auth_query.dart';
 import 'package:trustmedis_careezy/common/utils/bool_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/device_info_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/internet_checker.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 class GraphQLHelper {
   // Controllers for managing authentication, loading, dialog messages, and validation
@@ -153,6 +153,8 @@ class GraphQLHelper {
       bool showAll = false,
       bool withoutRefreshJwtCred = false,
       Map<String, String> headers = const {}}) async {
+    final startTime = DateTime.now();
+
     try {
       // Print query
       if (showQuery || queryString.contains('mutation ')) {
@@ -163,12 +165,15 @@ class GraphQLHelper {
         }, title: 'query vars');
       }
 
-      final customChecker = InternetConnectionChecker.createInstance(
-        checkTimeout: const Duration(seconds: 10),
-      );
+      if (!(await InternetChecker().hasInternet())) {
+        if (loadingKey != null) {
+          await Future.delayed(const Duration(milliseconds: 250));
 
-      // handle no internet
-      if (!(await customChecker.hasConnection)) {
+          loadingC.setFalse(loadingKey);
+          await Future.delayed(const Duration(milliseconds: 100));
+        }
+        Logger().error('no internet');
+
         final repeat = await Get.toNamed(RouteKeys().errorNoInternet);
 
         if (repeat != true) throw {'message': GetKeys.keyNoOpen};
@@ -187,10 +192,11 @@ class GraphQLHelper {
         );
       }
 
-      bool isValidateError = false;
+      Logger().info({
+        'duration': '${DateTime.now().difference(startTime).inMilliseconds} ms',
+      }, title: 'check internet');
 
-      // Set loading state to true if loading key is provided
-      if (loadingKey != null) loadingC.setTrue(loadingKey);
+      bool isValidateError = false;
 
       // Recursive call to refresh JWT credentials if needed
       if (!withoutRefreshJwtCred) {
@@ -478,6 +484,8 @@ class GraphQLPlainHelper {
     bool useBranch = true,
     Map<String, String> headers = const {},
   }) async {
+    final startTime = DateTime.now();
+
     try {
       // Print query
       Logger().info({queryString, variables}, title: 'query vars');
@@ -623,6 +631,8 @@ class GraphQLPlainHelper {
     } catch (e, i) {
       await Sentry.captureException(
         {
+          'duration':
+              '${DateTime.now().difference(startTime).inMilliseconds} ms',
           'payload': {
             'url': dotenv.env['GRAPHQL_URL'],
             'query': queryString,
