@@ -1,10 +1,11 @@
+import 'dart:io';
+
 import 'package:firebase_messaging/firebase_messaging.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:in_app_update/in_app_update.dart';
-import 'package:trustmedis_careezy/common/constants/config.dart';
 import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
 import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
 import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
@@ -21,7 +22,6 @@ import 'package:trustmedis_careezy/routes/screen_routes.dart';
 // import 'package:google_fonts/google_fonts.dart';
 import 'package:trustmedis_careezy/styles/m_colors.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
 class App extends StatefulWidget {
   const App({super.key});
@@ -33,46 +33,22 @@ class App extends StatefulWidget {
 class _AppState extends State<App> {
   final authC = Get.put(AuthCredentialController());
 
-  Future<void> checkForUpdate() async {
-    try {
-      AppUpdateInfo info = await InAppUpdate.checkForUpdate();
-      Logger().info(info, title: 'Update Info');
-    } on PlatformException catch (e, trace) {
-      if (e.code == 'TASK_FAILURE' &&
-          e.message?.contains('ERROR_APP_NOT_OWNED') == true) {
-        Logger().error(
-            'The app is not owned by any user on this device. Please ensure the app is installed from the Play Store.',
-            title: 'Update Error');
-      } else {
-        Logger().error(e, title: 'Update Error');
-      }
-      if (!Config.isDev) {
-        await Sentry.captureException(
-          {'type': 'check playstore errors', 'details': e},
-          stackTrace: trace,
-        );
-      }
-    } catch (e, trace) {
-      Logger().error(e, title: 'Unexpected Error');
-      if (!Config.isDev) {
-        await Sentry.captureException(
-          {'type': 'check playstore errors', 'details': e},
-          stackTrace: trace,
-        );
-      }
-    }
-  }
+  void checkForUpdate() async {
+    if (!Platform.isAndroid) return;
 
-  void update() async {
-    await InAppUpdate.startFlexibleUpdate();
-    InAppUpdate.completeFlexibleUpdate()
-        .then((_) {})
-        .catchError((e, trace) async {
-      await Sentry.captureException(
-        {'type': 'update playstore errors', 'details': e},
-        stackTrace: trace,
-      );
-    });
+    try {
+      final info = await InAppUpdate.checkForUpdate();
+
+      if (info.updateAvailability == UpdateAvailability.updateAvailable) {
+        // Wajib update: layar penuh dari Play Core, user tak bisa lanjut tanpa update
+        await InAppUpdate.performImmediateUpdate();
+        // Setelah selesai, app akan kembali (atau direstart oleh sistem).
+      }
+    } catch (e) {
+      // Gagal cek/update (mis. bukan dari Play Store / tidak ada update).
+      // Biarkan user lanjut pakai app, atau tampilkan log saja.
+      debugPrint('[InAppUpdate] error: $e');
+    }
   }
 
   @override

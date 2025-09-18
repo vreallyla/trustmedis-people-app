@@ -40,6 +40,8 @@ class FcmHelpers {
   }
 
   void onListener() async {
+    NotificationHelpers().onListener();
+
     // on background message received
     FirebaseMessaging.onMessageOpenedApp
         .listen((message) => _onFirebaseMessageTap(message: message));

@@ -35,6 +35,7 @@ All notable changes to this project will be documented in this file.
 
 - Rebranding Cirql [19711](https://redmine.trustmedis.net/issues/19711)
 - Redesign UI Cirql [19712](https://redmine.trustmedis.net/issues/19712)
+- Notifikasi Update Aplikasi [19710](https://redmine.trustmedis.net/issues/19710)
 
 
 ### Fixed 
