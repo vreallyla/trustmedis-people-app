@@ -23,7 +23,7 @@ class LoginScreen extends StatelessWidget {
 
     return AuthLayout(
       title: 'Masuk',
-      subtitle: 'Masuk ke akun untuk menikmati fitur HRIS',
+      subtitle: 'Masuk ke akun untuk menikmati fitur Trustmedis',
       child: Column(
         children: [
           // START: USERNAME

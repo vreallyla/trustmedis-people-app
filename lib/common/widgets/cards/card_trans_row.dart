@@ -24,7 +24,7 @@ class CardTransRow extends StatelessWidget {
     this.subtitle1Iconify = 'tabler:calendar-event',
     this.subtitle2,
     this.subtitle2Iconify = 'tabler:clock-hour-8',
-    required this.iconifyLeft,
+    this.iconifyLeft,
     this.iconifyLeftColor,
     this.iconifyLeftBgColor,
     this.statusOpts = const [],
@@ -37,7 +37,7 @@ class CardTransRow extends StatelessWidget {
   final String? subtitle1Iconify;
   final String? subtitle2;
   final String? subtitle2Iconify;
-  final String iconifyLeft;
+  final String? iconifyLeft;
   final Color? iconifyLeftColor;
   final Color? iconifyLeftBgColor;
   final List<CardTransRowStatus>? statusOpts;
@@ -46,10 +46,10 @@ class CardTransRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isImg = ['.jpg', '.jpeg', '.png', '.gif', 'webp']
-        .any((e) => iconifyLeft.toLowerCase().contains(e));
+        .any((e) => iconifyLeft?.toLowerCase().contains(e) == true);
 
     final bool isSvg =
-        ['.svg'].any((e) => iconifyLeft.toLowerCase().contains(e));
+        ['.svg'].any((e) => iconifyLeft?.toLowerCase().contains(e) == true);
 
     void handleOnTap() {
       if (onTap != null) return onTap!();
@@ -79,40 +79,42 @@ class CardTransRow extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // ICON
-                      Container(
-                        width: 32,
-                        height: 32,
-                        decoration: BoxDecoration(
-                          color: iconifyLeftBgColor ?? MColors.blueIHC.l0,
-                          borderRadius: const BorderRadius.all(
-                            Radius.circular(40),
+                      if (iconifyLeft != null)
+                        Container(
+                          width: 32,
+                          height: 32,
+                          decoration: BoxDecoration(
+                            color: iconifyLeftBgColor ?? MColors.primary.l0,
+                            borderRadius: const BorderRadius.all(
+                              Radius.circular(40),
+                            ),
+                          ),
+                          child: Center(
+                            child: isSvg
+                                ? SvgPicture.asset(
+                                    iconifyLeft!,
+                                    width: 16,
+                                  )
+                                : isImg
+                                    ? Image.asset(
+                                        iconifyLeft!,
+                                        width: 16,
+                                      )
+                                    : IconifyIcon(
+                                        icon: iconifyLeft!,
+                                        color: iconifyLeftColor ??
+                                            MColors.primary.l6,
+                                        size: 16,
+                                      ),
                           ),
                         ),
-                        child: Center(
-                          child: isSvg
-                              ? SvgPicture.asset(
-                                  iconifyLeft,
-                                  width: 16,
-                                )
-                              : isImg
-                                  ? Image.asset(
-                                      iconifyLeft,
-                                      width: 16,
-                                    )
-                                  : IconifyIcon(
-                                      icon: iconifyLeft,
-                                      color: iconifyLeftColor ??
-                                          MColors.blueIHC.l6,
-                                      size: 16,
-                                    ),
-                        ),
-                      ),
 
                       //  GAP
-                      const MSpacingGap(
-                        level: SpacingLevel.l1_5,
-                        symmetric: MSpacingType.horizontal,
-                      ),
+                      if (iconifyLeft != null)
+                        const MSpacingGap(
+                          level: SpacingLevel.l1_5,
+                          symmetric: MSpacingType.horizontal,
+                        ),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -302,9 +304,10 @@ class SkeletonLoading extends StatelessWidget {
             ],
           ),
         ),
-        const Bone.button(
+        Bone.button(
           width: 81,
           height: 21,
+          borderRadius: BorderRadius.circular(12),
         ),
       ],
     );

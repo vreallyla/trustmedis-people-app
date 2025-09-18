@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:trustmedis_careezy/common/constants/assets.dart';
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
@@ -119,7 +118,6 @@ class DispensationDataController extends GetxController {
           : dt['date'] is String
               ? getCurrentDate(date: DateTime.parse(dt['date'])).split(', ')[1]
               : 'Tanggal belum diset',
-      iconifyLeft: Assets.transDispensation,
       statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
       statusValue: status,
       onTap: () => Get.toNamed("${RouteKeys().dispensation}/${dt['id']}"),
@@ -203,7 +201,6 @@ class DispensationDataController extends GetxController {
                   .split(', ')[1]
               : 'Tanggal belum diset',
       subtitle2: dispensation['name'] ?? "Pengajuan tidak diketahui",
-      iconifyLeft: Assets.transDispensation,
       subtitle2Iconify: 'tabler:edit',
       statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
       statusValue: status,

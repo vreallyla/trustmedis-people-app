@@ -125,7 +125,7 @@ flutter:
     - assets/logo-1.png
     - assets/splash-line-1.svg
     - assets/simfonia-logo.webp
-    - assets/careezy-logo.svg
+    - assets/cirql-logo.svg
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

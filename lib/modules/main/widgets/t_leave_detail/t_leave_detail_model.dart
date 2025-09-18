@@ -22,7 +22,7 @@ class TLeaveDetailModel {
       value: RLeaveQuery.statusPending,
     ),
     TabColors(
-      color: MColors.greenIHC.l6,
+      color: MColors.secondary.l6,
       value: RLeaveQuery.statusApproved,
     ),
     TabColors(

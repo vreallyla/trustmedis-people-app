@@ -130,7 +130,7 @@ class _AppState extends State<App> {
         //   bodyLarge: GoogleFonts.poppins(textStyle: textTheme.bodyLarge),
         // ),
         fontFamily: 'Avenir',
-        colorScheme: ColorScheme.fromSeed(seedColor: MColors.greenIHC.l6),
+        colorScheme: ColorScheme.fromSeed(seedColor: MColors.secondary.l6),
         useMaterial3: true,
       ),
       home: const SplashScreen(),

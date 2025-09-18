@@ -29,7 +29,7 @@ class ShiftSwitchAcceptTabtModel {
       value: RShiftQuery.statusPending,
     ),
     TabColors(
-      color: MColors.greenIHC.l6,
+      color: MColors.secondary.l6,
       value: RShiftQuery.statusApproved,
     ),
     TabColors(

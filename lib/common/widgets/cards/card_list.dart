@@ -85,7 +85,7 @@ class CardList extends StatelessWidget {
                     child: MText(
                       text: 'Lihat semua',
                       level: MTextLevel.xs,
-                      color: MColors.greenIHC.l6,
+                      color: MColors.secondary.l6,
                       isBold: true,
                     ),
                   ),

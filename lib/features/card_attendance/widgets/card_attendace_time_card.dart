@@ -35,13 +35,13 @@ class CardAttendaceTimeCard extends StatelessWidget {
     Color borderColor() {
       if (isLoading()) return MColors.grey.l1;
 
-      return c.alreadyCheckin.value ? MColors.red.l1 : MColors.greenIHC.l2;
+      return c.alreadyCheckin.value ? MColors.red.l1 : MColors.secondary.l2;
     }
 
     Color textColor() {
       if (isLoading()) return MColors.grey.l4;
 
-      return c.alreadyCheckin.value ? MColors.red.l6 : MColors.greenIHC.l7;
+      return c.alreadyCheckin.value ? MColors.red.l6 : MColors.secondary.l7;
     }
 
     List<Color> bgGradients() {
@@ -49,7 +49,7 @@ class CardAttendaceTimeCard extends StatelessWidget {
 
       return c.alreadyCheckin.value
           ? [MColors.red.l6, MColors.red.l6]
-          : [MColors.greenIHC.l6, MColors.greenIHC.l6];
+          : [MColors.secondary.l6, MColors.secondary.l6];
     }
 
     return Expanded(
@@ -202,7 +202,7 @@ class CardAttendaceTimeCard extends StatelessWidget {
     //                       padding:
     //                           EdgeInsets.all(spacingList[SpacingLevel.l1]!),
     //                       decoration: BoxDecoration(
-    //                         color: MColors.greenIHC.l6,
+    //                         color: MColors.secondary.l6,
     //                         borderRadius: BorderRadius.circular(100),
     //                       ),
     //                       child: IconifyIcon(

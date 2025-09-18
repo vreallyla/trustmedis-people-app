@@ -21,7 +21,7 @@ class MIconCircle extends StatelessWidget {
           borderRadius: BorderRadius.all(
             Radius.circular(diameter * 2),
           ),
-          color: bg ?? MColors.greenIHC.l6),
+          color: bg ?? MColors.secondary.l6),
       child: SvgPicture.asset(
         imgUrl,
       ),

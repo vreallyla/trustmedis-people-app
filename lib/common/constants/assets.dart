@@ -52,7 +52,7 @@ abstract class Assets {
   static String logoBg1 = 'assets/logo-bg-1.svg';
   static String logoBg2 = 'assets/logo-bg-2.svg';
   static String logo = 'assets/logo.svg';
-  static String logoSplashScreen = 'assets/careezy-logo.svg';
+  static String logoSplashScreen = 'assets/cirql-logo.svg';
   static String logo1 = 'assets/logo-1.png';
   static String splashColors = 'assets/splash-colors.png';
   static String splashColors2 = 'assets/splash-colors-2.png';
@@ -143,7 +143,7 @@ abstract class Assets {
   static String toastError2 = 'assets/icons/toast-time-2.svg';
   static String toastWarning = 'assets/icons/toast-warning.svg';
   static String toastWarning2 = 'assets/icons/toast-warning-2.svg';
-  static String careezyWhite = 'assets/icons/careezy-white.svg';
+  static String cirqlWhite = 'assets/icons/cirql-white.svg';
 
   // ava mockup
   static String mockupAva = 'assets/mockups/ava.jpeg';

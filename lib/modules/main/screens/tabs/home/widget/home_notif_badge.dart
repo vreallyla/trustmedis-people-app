@@ -60,16 +60,16 @@ class HomeNotifBadge extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.all(spacingList[SpacingLevel.l1]!),
               decoration: BoxDecoration(
-                color: MColors.greenIHC.l1,
+                color: MColors.secondary.l1,
                 borderRadius: BorderRadius.circular(100),
-                border: Border.all(width: 2, color: MColors.greenIHC.l6),
+                border: Border.all(width: 2, color: MColors.secondary.l6),
               ),
               child: Row(
                 children: [
                   Container(
                     padding: EdgeInsets.all(spacingList[SpacingLevel.l1]!),
                     decoration: BoxDecoration(
-                      color: MColors.greenIHC.l9,
+                      color: MColors.secondary.l9,
                       borderRadius: BorderRadius.circular(100),
                     ),
                     child: const IconifyIcon(
@@ -86,7 +86,7 @@ class HomeNotifBadge extends StatelessWidget {
                     child: MText(
                       text:
                           'Anda memiliki ${c.notificationCount.value} notifikasi hari ini',
-                      color: MColors.greenIHC.l9,
+                      color: MColors.secondary.l9,
                       level: MTextLevel.sm,
                       isElipsis: true,
                     ),
@@ -94,7 +94,7 @@ class HomeNotifBadge extends StatelessWidget {
                   IconifyIcon(
                     icon: "tabler:chevron-right",
                     size: 22,
-                    color: MColors.greenIHC.l9,
+                    color: MColors.secondary.l9,
                   ),
                   const MSpacingGap(
                     level: SpacingLevel.l0_5,

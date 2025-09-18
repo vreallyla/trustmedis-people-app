@@ -34,7 +34,7 @@ class HomeHead extends StatelessWidget {
               ),
 
               // LOGO
-              // SvgPicture.asset(Assets.careezyWhite),
+              // SvgPicture.asset(Assets.cirqlWhite),
 
               // GAP
               if (c.carouselData.isNotEmpty)

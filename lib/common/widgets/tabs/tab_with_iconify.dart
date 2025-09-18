@@ -48,7 +48,7 @@ class TabWithIconify extends StatelessWidget {
                     bottom: activeVal == e.value
                         ? BorderSide(
                             width: 1,
-                            color: MColors.blueIHC.l6,
+                            color: MColors.primary.l6,
                           )
                         : BorderSide.none,
                   ),

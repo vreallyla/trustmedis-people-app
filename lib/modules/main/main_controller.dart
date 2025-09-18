@@ -93,7 +93,7 @@ class MainController extends GetxController {
                     spacingList[SpacingLevel.l1_5]!,
                   ),
                   decoration: BoxDecoration(
-                    color: MColors.blueIHC.l0,
+                    color: MColors.primary.l0,
                     borderRadius: const BorderRadius.all(
                       Radius.circular(100),
                     ),

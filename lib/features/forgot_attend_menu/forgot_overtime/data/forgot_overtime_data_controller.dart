@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:trustmedis_careezy/common/constants/assets.dart';
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
@@ -101,7 +100,6 @@ class ForgotOvertimeDataController extends GetxController {
           date: dt['entryDate'] is String
               ? DateTime.parse(dt['entryDate'])
               : null),
-      iconifyLeft: Assets.infoNoDataForgotAttend,
       statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
       statusValue: status,
       onTap: () => Get.toNamed("${RouteKeys().forgotOvertime}/${dt['id']}"),
@@ -166,7 +164,6 @@ class ForgotOvertimeDataController extends GetxController {
           ? getCurrentDate(date: DateTime.parse(dt['createdAt']))
           : '',
       subtitle2: request['type'] ?? "Pengajuan tidak diketahui",
-      iconifyLeft: Assets.infoNoDataForgotAttend,
       subtitle2Iconify: 'tabler:edit',
       statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
       statusValue: status,

@@ -23,7 +23,7 @@ class MenuIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Color textColor() {
-      return isActive ? MColors.blueIHC.l6 : MColors.grey.l5;
+      return isActive ? MColors.primary.l6 : MColors.grey.l5;
     }
 
     return Padding(

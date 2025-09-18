@@ -56,7 +56,7 @@ class ProfileList extends StatelessWidget {
               onPressed: ErrorHelpers().toComingSoon,
               title: 'Pengaturan',
               imageUrl: Assets.profileMenuSetting,
-              imageBg: MColors.greenIHC.l1,
+              imageBg: MColors.secondary.l1,
               imageType: ButtonCardType.assetSvg,
               hasHr: true,
               hasChevron: true,

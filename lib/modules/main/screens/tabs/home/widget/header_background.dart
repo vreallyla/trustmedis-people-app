@@ -28,7 +28,7 @@ class HeaderBackground extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                SvgPicture.asset(Assets.careezyWhite),
+                SvgPicture.asset(Assets.cirqlWhite),
                 InkWell(
                   onTap: () => Get.toNamed(
                     RouteKeys().notifications,
@@ -36,7 +36,7 @@ class HeaderBackground extends StatelessWidget {
                   child: Container(
                     padding: EdgeInsets.all(spacingList[SpacingLevel.l1]!),
                     decoration: BoxDecoration(
-                      color: MColors.blueIHC.l5,
+                      color: MColors.primary.l5,
                       borderRadius: BorderRadius.circular(100),
                     ),
                     child: const IconifyIcon(

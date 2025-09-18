@@ -14,6 +14,7 @@ class AuthScreen extends StatelessWidget {
     final _ = Get.put(AuthController());
 
     return Scaffold(
+      backgroundColor: Colors.white,
       body: SafeArea(
         child: Stack(
           children: [

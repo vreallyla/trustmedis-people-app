@@ -99,7 +99,7 @@ class _LocationBottomSheetState extends State<LocationBottomSheet> {
                 MIconCircle(
                   imgUrl: Assets.iconPin,
                   diameter: 40,
-                  bg: MColors.greenIHC.l1,
+                  bg: MColors.secondary.l1,
                 ),
                 const SizedBox(
                   width: 8,

@@ -99,7 +99,7 @@ class _LocationBottomSheetState extends State<LocationBottomSheet> {
                             height: 32,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: MColors.blueIHC.l6,
+                              color: MColors.primary.l6,
                               borderRadius: BorderRadius.circular(32),
                             ),
                             child: const IconifyIcon(
@@ -129,7 +129,7 @@ class _LocationBottomSheetState extends State<LocationBottomSheet> {
                     diameter: 40,
                     bg: c.alreadyCheckin.value
                         ? MColors.red.l1
-                        : MColors.greenIHC.l1,
+                        : MColors.secondary.l1,
                   ),
                   const SizedBox(
                     width: 8,

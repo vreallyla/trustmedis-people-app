@@ -30,7 +30,7 @@ class HomeSliverHeader extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [const Color(0xFF485DD5), MColors.blueIHC.l6],
+              colors: [const Color(0xFF485DD5), MColors.primary.l6],
             ),
           ),
         ),

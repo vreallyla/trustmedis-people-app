@@ -53,7 +53,7 @@ class ScaffoldTransaction extends StatelessWidget {
           backgroundColor: Colors.white,
           systemOverlayStyle: SystemUiOverlayStyle(
             statusBarColor:
-                MColors.blueIHC.l3, // Warna latar belakang status bar
+                MColors.primary.l3, // Warna latar belakang status bar
             statusBarIconBrightness: Brightness.dark, // Warna ikon status bar
             statusBarBrightness:
                 Brightness.dark, // Warna teks status bar (untuk iOS)
@@ -68,7 +68,7 @@ class ScaffoldTransaction extends StatelessWidget {
               height: 80,
               decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [MColors.blueIHC.l6, MColors.blueIHC.l8],
+                    colors: [MColors.primary.l6, MColors.primary.l8],
                     begin: Alignment.centerRight,
                     end: Alignment.centerLeft,
                   ),

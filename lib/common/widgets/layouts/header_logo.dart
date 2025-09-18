@@ -22,7 +22,7 @@ class HeaderLogo extends StatelessWidget {
             child: Image.asset(headerImage, fit: BoxFit.cover),
           ),
           Center(
-            child: SvgPicture.asset(Assets.careezyWhite),
+            child: SvgPicture.asset(Assets.cirqlWhite),
           ),
         ],
       ),

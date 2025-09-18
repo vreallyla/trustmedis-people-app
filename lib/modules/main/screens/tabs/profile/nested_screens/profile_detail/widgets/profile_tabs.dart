@@ -49,7 +49,7 @@ class ProfileTabs extends StatelessWidget {
                           : BoxDecoration(
                               border: Border(
                                 bottom: BorderSide(
-                                  color: MColors.blueIHC.l6,
+                                  color: MColors.primary.l6,
                                   width: 1,
                                 ),
                               ),

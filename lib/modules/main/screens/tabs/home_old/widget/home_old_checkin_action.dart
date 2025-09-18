@@ -59,8 +59,8 @@ class _HomeCheckinActionState extends State<HomeCheckinAction> {
                                 ? DateFormat.Hm()
                                     .format(homeC.checkInDate.value!)
                                 : '00:00',
-                            bg: MColors.greenIHC.l1,
-                            textColor: MColors.greenIHC.l7,
+                            bg: MColors.secondary.l1,
+                            textColor: MColors.secondary.l7,
                           ),
                         ),
                         // END: CHECK IN INFO

@@ -26,7 +26,7 @@ class HomeHeadBranchInfo extends StatelessWidget {
           vertical: spacingList[SpacingLevel.l1]!,
         ),
         decoration: BoxDecoration(
-          color: MColors.blueIHC.l3.withAlpha((0.30 * 255).toInt()),
+          color: MColors.primary.l3.withAlpha((0.30 * 255).toInt()),
           borderRadius: BorderRadius.circular(100),
           border: Border(
             top: BorderSide(

@@ -126,7 +126,7 @@ class _ButtomSheetOtpState extends State<ButtomSheetOtp> {
             margin: const EdgeInsets.only(right: 16.0),
             contentPadding: const EdgeInsets.symmetric(horizontal: 6.0),
             focusedBorderColor:
-                otpInvalid ? MColors.red.l4 : MColors.greenIHC.l6,
+                otpInvalid ? MColors.red.l4 : MColors.secondary.l6,
             borderColor: otpInvalid ? MColors.red.l6 : MColors.grey.l4,
             enabledBorderColor: otpInvalid ? MColors.red.l6 : MColors.grey.l4,
             showCursor: false,

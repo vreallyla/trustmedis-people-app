@@ -10,8 +10,8 @@ abstract class AuthVars {
       imageAsset: Assets.onboarding1,
       overlayAsset: Assets.overlayImage1,
       gradientColors: [
-        MColors.blueIHC.l7,
-        MColors.blueIHC.l9,
+        MColors.primary.l7,
+        MColors.primary.l9,
       ],
     ),
     OnboardingCarouselModel(
@@ -20,8 +20,8 @@ abstract class AuthVars {
       imageAsset: Assets.onboarding2,
       overlayAsset: Assets.overlayImage2,
       gradientColors: [
-        MColors.greenIHC.l5,
-        MColors.greenIHC.l6,
+        MColors.secondary.l7,
+        MColors.secondary.l9,
       ],
     ),
   ];

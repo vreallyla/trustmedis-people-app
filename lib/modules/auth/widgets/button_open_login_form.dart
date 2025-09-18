@@ -33,6 +33,7 @@ class ButtonOpenLoginForm extends StatelessWidget {
                 onPressed: () => Get.toNamed(RouteKeys().authLogin),
                 textButton: 'Mulai',
                 withIcon: true,
+
                 width: double.infinity,
               ),
             ],

@@ -224,7 +224,7 @@ class _InputComboBoxBottomSheetState extends State<InputComboBoxBottomSheet> {
           height: 20,
           width: 20,
           decoration: BoxDecoration(
-            color: isChecked ? MColors.blueIHC.l6 : Colors.white,
+            color: isChecked ? MColors.primary.l6 : Colors.white,
             border: Border.all(
                 color: typographyLightColor, width: !isChecked ? 1 : 0),
             borderRadius: const BorderRadius.all(
