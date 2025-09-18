@@ -1,0 +1,17 @@
+flutter_launcher_icons:
+  android: true            # jangan pakai "launcher_icon" kecuali perlu custom name
+  ios: true
+  min_sdk_android: 21
+
+  # (opsional) fallback untuk build tanpa flavor
+  image_path: assets/cirql-logo.png
+
+  flavors:
+    development:
+      image_path: assets/cirql-logo-dev.png
+      # adaptive_icon_background: "#093B70"   # optional
+      # adaptive_icon_foreground: assets/fg-dev.png
+    staging:
+      image_path: assets/cirql-logo-staging.png
+    production:
+      image_path: assets/cirql-logo.png
