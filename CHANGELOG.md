@@ -44,6 +44,8 @@ All notable changes to this project will be documented in this file.
 - Perbaikan Label Tombol Presensi. [16514](https://redmine.trustmedis.net/issues/16514)
 - [Edit Profil] Tempat Lahir Field Empty Opts
 
+- Update 16kb policy. [19746](https://redmine.trustmedis.net/issues/19746)
+
 ### Deprecated
 
 -
