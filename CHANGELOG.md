@@ -46,6 +46,7 @@ All notable changes to this project will be documented in this file.
 - [Edit Profil] Tempat Lahir Field Empty Opts
 
 - Update 16kb policy. [19746](https://redmine.trustmedis.net/issues/19746)
+- Sanitize Error Sentry Cirql. [19843](https://redmine.trustmedis.net/issues/19843)
 
 ### Deprecated
 
