@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
@@ -28,6 +30,8 @@ import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
 import 'package:trustmedis_careezy/common/utils/device_info_helpers.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'package:http/http.dart' as http;
+
 class AuthController extends GetxController {
   final onboardingCarouselIndex = 0.obs;
 
@@ -36,6 +40,8 @@ class AuthController extends GetxController {
   final branch = ''.obs;
   final otpValue = TextEditingController().obs;
   final isOtpSubmitActive = true.obs;
+  final isLoadedTnC = false.obs;
+  final isRedirectToTnCPage = false.obs;
 
   final otpDurationInMinutes = 0.obs;
 
@@ -47,6 +53,15 @@ class AuthController extends GetxController {
   final dialog = Get.find<DialogMessageConttroler>();
   final credential = Get.find<AuthCredentialController>();
   final loading = Get.find<LoadingController>();
+
+  final storageC = StorageController();
+
+  @override
+  void onReady() {
+    fetchTncData();
+
+    super.onReady();
+  }
 
   Future<bool> otpResend() async {
     final vars = {
@@ -304,5 +319,49 @@ class AuthController extends GetxController {
           onSubmit: otpSubmit,
         ),
         isScrollControlled: true);
+  }
+
+  Future<void> fetchTncData() async {
+    final tncData = storageC.getTncData();
+
+    if (tncData == null) {
+      Logger().info('TnC Data already loaded');
+      isLoadedTnC.value = true;
+      isRedirectToTnCPage.value = true;
+
+      return;
+    }
+
+    if (dotenv.env['FE_URL'] == null) {
+      isRedirectToTnCPage.value = false;
+      isLoadedTnC.value = true;
+    }
+
+    final url = Uri.parse('${dotenv.env['FE_URL']}/data/docs/tnc');
+
+    try {
+      final response = await http.get(url);
+
+      if (response.statusCode == 200) {
+        final jsonData = jsonDecode(response.body);
+        print('Version: ${jsonData['version']}');
+        print('Updated At: ${jsonData['updatedAt']}');
+
+        isRedirectToTnCPage.value = jsonData['version'] != tncData.version;
+        isLoadedTnC.value = true;
+      } else {
+        throw ('Failed to load TnC data: ${response.statusCode}');
+      }
+    } catch (e, i) {
+      isRedirectToTnCPage.value = true;
+      isLoadedTnC.value = true;
+
+      await Sentry.captureException(
+        {
+          'errors': e,
+        },
+        stackTrace: i,
+      );
+    }
   }
 }

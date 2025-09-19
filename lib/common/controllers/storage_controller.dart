@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:trustmedis_careezy/common/constants/storage_keys.dart';
+import 'package:trustmedis_careezy/common/models/persistents/tnc.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/device_info_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/fcm_helpers.dart';
@@ -82,5 +85,30 @@ class StorageController {
 
   void removeBranch() {
     storage.removeData(StorageKeys.branchCode);
+  }
+
+  void setTncData(
+    String version,
+  ) {
+    storage.setData(
+        StorageKeys.tncData,
+        json.encode({
+          'version': version,
+          'date': dateToIsoString(date: DateTime.now()),
+        }));
+  }
+
+  TnCModel? getTncData() {
+    dynamic refs = storage.getData(
+      StorageKeys.tncData,
+    );
+
+    return refs is String && refs.isNotEmpty
+        ? TnCModel.fromJson(json.decode(refs))
+        : null;
+  }
+
+  void removeTncData() {
+    storage.removeData(StorageKeys.tncData);
   }
 }

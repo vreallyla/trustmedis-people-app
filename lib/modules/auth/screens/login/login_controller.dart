@@ -8,7 +8,7 @@ import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 import 'package:trustmedis_careezy/common/constants/validate_keys.dart';
 import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
 import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
-import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
+
 import 'package:trustmedis_careezy/common/controllers/validate_controller.dart';
 import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
 import 'package:trustmedis_careezy/common/queries/auth_query.dart';
@@ -27,7 +27,9 @@ class LoginController extends GetxController {
   final credential = Get.find<AuthCredentialController>();
   final authC = Get.find<AuthController>();
   final dialog = Get.find<DialogMessageConttroler>();
-  final loading = Get.find<LoadingController>();
+
+  final loading = false.obs;
+
 
   // form keys
   static String vUsername = 'email';
@@ -72,6 +74,8 @@ class LoginController extends GetxController {
     // exc: invalid validate handdle
     if (!formHelpers.isValidateValid()) return;
 
+    loading.value = true;
+
     try {
       // graphql vars
       final vars = {
@@ -91,7 +95,6 @@ class LoginController extends GetxController {
         gql.run(
           AuthQuery.reqOtp,
           validateKey: formHelpers.getParentValidateKey(),
-          loadingKey: LoadingKeys.submit,
           isMutate: true,
           variables: vars,
           useBranch: false,
@@ -223,6 +226,8 @@ class LoginController extends GetxController {
           },
         ),
       );
+    }finally {
+      loading.value = false;
     }
   }
 
