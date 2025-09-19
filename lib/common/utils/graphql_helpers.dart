@@ -18,6 +18,19 @@ import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/device_info_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/internet_checker.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:http/http.dart' as http;
+
+class TimeoutHttpClient extends http.BaseClient {
+  final http.Client _inner;
+  final Duration timeout;
+
+  TimeoutHttpClient(this._inner, this.timeout);
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) {
+    return _inner.send(request).timeout(timeout);
+  }
+}
 
 class GraphQLHelper {
   // Controllers for managing authentication, loading, dialog messages, and validation
@@ -29,6 +42,10 @@ class GraphQLHelper {
   // HTTP link for GraphQL client
   final HttpLink httpLink = HttpLink(
     dotenv.env['GRAPHQL_URL'] ?? '',
+    httpClient: TimeoutHttpClient(
+      http.Client(),
+      const Duration(seconds: 30),
+    ),
   );
 
   // Method to get GraphQL client with optional token and branch headers
