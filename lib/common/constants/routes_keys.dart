@@ -81,4 +81,7 @@ class RouteKeys {
   final String authLogin = '/auth/login';
   final String authOtp = '/auth/otp';
   final String authForgotPassword = '/auth/forgot-password';
+
+  final String authTnC = '/auth/tnc';
+
 }

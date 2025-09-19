@@ -25,6 +25,7 @@ All notable changes to this project will be documented in this file.
 -  Update Versi Flutter & Android SDK [18351](https://redmine.trustmedis.net/issues/18351)
 -  Gesture Navigation pada Android 15 [18614](https://redmine.trustmedis.net/issues/18614)
 
+- Syarat dan Ketentuan Aplikasi Cirql. [19839](https://redmine.trustmedis.net/issues/19839)
 
 ### Changed
 

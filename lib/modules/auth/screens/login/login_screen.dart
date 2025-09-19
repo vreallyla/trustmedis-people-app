@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/constants/assets.dart';
-import 'package:trustmedis_careezy/common/constants/loading_keys.dart';
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
-import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
+
 import 'package:trustmedis_careezy/common/widgets/buttons/button_primary.dart';
 import 'package:trustmedis_careezy/common/widgets/buttons/button_text.dart';
 import 'package:trustmedis_careezy/common/widgets/forms/input_text.dart';
@@ -19,7 +18,6 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(LoginController());
-    final loadingC = Get.find<LoadingController>();
 
     return AuthLayout(
       title: 'Masuk',
@@ -99,7 +97,7 @@ class LoginScreen extends StatelessWidget {
             () => ButtonPrimary(
               width: double.infinity,
               textLoading: 'Mengirim Data...',
-              isLoading: loadingC.getVars(LoadingKeys.submit),
+              isLoading: controller.loading.value,
               textButton: 'Masuk',
               onPressed: controller.send,
             ),

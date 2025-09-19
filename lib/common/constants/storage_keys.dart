@@ -7,4 +7,7 @@ abstract class StorageKeys {
   static String branchCode = 'branch-code'; // String
   static String lastFetched = 'last-fetched'; // DateTime
   static String lastReqJwt = 'last-req-jwt'; // DateTime
+
+  static String tncData = 'tnc_data'; // tnc
+
 }
