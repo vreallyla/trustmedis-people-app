@@ -53,14 +53,14 @@ class InputCheckboxBool extends StatelessWidget {
                 color: isChecked
                     ? disabled
                         ? MColors.grey.l4
-                        : MColors.blueIHC.l6
+                        : MColors.primary.l6
                     : Colors.transparent, // Warna background
                 borderRadius: BorderRadius.circular(4), // Sudut membulat
                 border: Border.all(
                   color: isChecked
                       ? disabled
                           ? MColors.grey.l4
-                          : MColors.blueIHC.l6
+                          : MColors.primary.l6
                       : Colors.grey, // Warna border
                   width: 2, // Ketebalan border
                 ),
