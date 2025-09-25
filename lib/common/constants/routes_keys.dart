@@ -84,4 +84,7 @@ class RouteKeys {
 
   final String authTnC = '/auth/tnc';
 
+  // ACTIVITY LOG
+  final String activityLog = '/activity-log';
+
 }

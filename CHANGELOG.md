@@ -26,6 +26,7 @@ All notable changes to this project will be documented in this file.
 -  Gesture Navigation pada Android 15 [18614](https://redmine.trustmedis.net/issues/18614)
 
 - Syarat dan Ketentuan Aplikasi Cirql. [19839](https://redmine.trustmedis.net/issues/19839)
+- Menu Rekap Kehadiran. [19920](https://redmine.trustmedis.net/issues/19920)
 
 ### Changed
 

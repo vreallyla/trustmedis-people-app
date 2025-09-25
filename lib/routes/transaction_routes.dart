@@ -10,6 +10,7 @@ import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/r
 // import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_screens/leave_approval/leave_approval_detail_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_screens/permission_confirm/permission_confirm_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_screens/shift_switch_approval/shift_switch_approval_detail_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/activity_log/activity_log_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/approval_details/dispensation_approval_detail_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/data/dispensation_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/edit/dispensation_edit_screen.dart';
@@ -165,5 +166,12 @@ class TransactionRoutes {
         //   name: keys.tLeaveApproval,
         //   page: () => const LeaveApprovalDetailScreen(),
         // ),
+
+        // START: ACTIVITY LOG
+        GetPage(
+          name: keys.activityLog,
+          page: () => const ActivityLogScreen(),
+        ),
+        // END: ACTIVITY LOG
       ];
 }

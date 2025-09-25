@@ -182,6 +182,10 @@ class GraphQLHelper {
         }, title: 'query vars');
       }
 
+      if (loadingKey != null) {
+        loadingC.setTrue(loadingKey);
+      }
+
       if (!(await InternetChecker().hasInternet())) {
         if (loadingKey != null) {
           await Future.delayed(const Duration(milliseconds: 250));

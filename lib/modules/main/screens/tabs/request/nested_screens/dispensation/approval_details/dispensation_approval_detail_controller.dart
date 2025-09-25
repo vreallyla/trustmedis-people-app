@@ -6,7 +6,6 @@ import 'package:trustmedis_careezy/common/constants/loading_keys.dart';
 
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
-import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
 import 'package:trustmedis_careezy/common/queries/transactions/requests/r_dispensation_query.dart';
 import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
@@ -39,7 +38,6 @@ class DispensationApprovalDetailController extends GetxController {
   // Dialog message controller instance
   final dialogC = Get.find<DialogMessageConttroler>();
 
-  final loadingC = Get.find<LoadingController>();
 
   final details = <String, dynamic>{}.obs;
   // ignore: non_constant_identifier_names
