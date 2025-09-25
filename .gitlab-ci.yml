@@ -5,33 +5,83 @@ stages:
 
 .android_docker_image:
   image: ghcr.io/cirruslabs/flutter:3.32.0
-  tags:
-    - flutter-builder
+  tags: [flutter-builder]
+  variables:
+    ANDROID_SDK_ROOT: "/opt/android-sdk-linux"
 
 .build_android_template:
   extends: .android_docker_image
   before_script:
-    # - echo "$PLAYSTORE_KEYSTORE" | base64 --decode > android/app/google-play-key.json # decode google play key from env
-    - echo "$ANDROID_KEYSTORE" | base64 -d > android/app/careezy-keystore.jks # decode android keystore from env
-    - echo "$KEY_PROPERTIES" | base64 -d > android/key.properties # decode key properties from env
-    - echo "$FIREBASE_DEV_OPTS" | base64 -d > lib/firebase_options_dev.dart # decode firebase options from env (dev)
-    - echo "$FIREBASE_PROD_OPTS" | base64 -d > lib/firebase_options_prod.dart # decode firebase options from env (prod)
-    - echo "$FIREBASE_STAGING_OPTS" | base64 -d > lib/firebase_options_staging.dart # decode firebase options from env (prod)
-    - echo "$GOOGLE_DEV_SERVICES" | base64 -d > android/app/src/development/google-services.json # decode google services from env (dev)
-    - echo "$GOOGLE_PROD_SERVICES" | base64 -d > android/app/src/production/google-services.json # decode google services from env (prod)
-    - echo "$GOOGLE_STAGGING_SERVICES" | base64 -d > android/app/src/staging/google-services.json # decode google services from env (prod)
+    # ==== Decode secrets & envs ====
+    - echo "$ANDROID_KEYSTORE" | base64 -d > android/app/careezy-keystore.jks
+    - echo "$KEY_PROPERTIES" | base64 -d > android/key.properties
+    - echo "$FIREBASE_DEV_OPTS" | base64 -d > lib/firebase_options_dev.dart
+    - echo "$FIREBASE_PROD_OPTS" | base64 -d > lib/firebase_options_prod.dart
+    - echo "$FIREBASE_STAGING_OPTS" | base64 -d > lib/firebase_options_staging.dart
+    - mkdir -p android/app/src/development android/app/src/staging android/app/src/production
+    - echo "$GOOGLE_DEV_SERVICES" | base64 -d > android/app/src/development/google-services.json
+    - echo "$GOOGLE_STAGGING_SERVICES" | base64 -d > android/app/src/staging/google-services.json
+    - echo "$GOOGLE_PROD_SERVICES" | base64 -d > android/app/src/production/google-services.json
     - echo "$ENV_DEV" | tr -d '\r' > .env.dev
     - echo "$ENV_PRODUCTION" | tr -d '\r' > .env.production
-    - echo "$ENV_STAGGING" | tr -d '\r' > .env.staging # decode env from env
-    - flutter clean # clean the build file, in case any caching file.
-    - flutter pub get # to get dependencies installed
+    - echo "$ENV_STAGGING" | tr -d '\r' > .env.staging
+
+    # ==== Install deps ====
+    - flutter clean
+    - flutter pub get
+
+    # ==== Patch toolchain: Kotlin/AGP/Gradle/JDK/SDK ====
+    # 0) JDK 17 (image sudah include)
+    - export JAVA_HOME=${JAVA_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}
+    - java -version || true
+
+    # 1) android/build.gradle (legacy layout): Kotlin 2.0.21 + AGP 8.6.1
+    - |
+      if grep -q "ext.kotlin_version" android/build.gradle; then
+        sed -i "s/ext.kotlin_version\s*=\s*'[^']*'/ext.kotlin_version = '2.0.21'/" android/build.gradle
+      else
+        awk '1; /buildscript\s*{/{print "    ext.kotlin_version = '\''2.0.21'\''"}' android/build.gradle > /tmp/root.gradle || true
+        [ -f /tmp/root.gradle ] && mv /tmp/root.gradle android/build.gradle || true
+      fi
+    - sed -i "s/com.android.tools.build:gradle:[^']*/com.android.tools.build:gradle:8.6.1/" android/build.gradle
+
+    # 2) Gradle wrapper 8.7
+    - sed -i 's|distributionUrl=.*|distributionUrl=https\://services.gradle.org/distributions/gradle-8.7-bin.zip|' android/gradle/wrapper/gradle-wrapper.properties
+
+    # 3) compileSdk/target/min SDK (module app)
+    - perl -0777 -pe 's/compileSdk\s*=\s*\d+/compileSdk = 36/s' -i android/app/build.gradle || true
+    - |
+      if grep -q "targetSdkVersion" android/app/build.gradle; then
+        sed -i 's/targetSdkVersion\s\+[0-9]\+/targetSdkVersion 36/' android/app/build.gradle
+      else
+        awk '1; /defaultConfig\s*{/{print "        targetSdkVersion 36"}' android/app/build.gradle > /tmp/app.gradle && mv /tmp/app.gradle android/app/build.gradle
+      fi
+      if ! grep -q "minSdkVersion" android/app/build.gradle; then
+        awk '1; /defaultConfig\s*{/{print "        minSdkVersion 21"}' android/app/build.gradle > /tmp/app.gradle && mv /tmp/app.gradle android/app/build.gradle
+      fi
+
+    # 4) toolchain Java/Kotlin 17 (module app)
+    - |
+      if ! grep -q "compileOptions" android/app/build.gradle; then
+        awk '1; /android\s*{/{print "    compileOptions {\n        sourceCompatibility JavaVersion.VERSION_17\n        targetCompatibility JavaVersion.VERSION_17\n    }\n    kotlinOptions {\n        jvmTarget = '\''17'\''\n    }"}' android/app/build.gradle > /tmp/app.gradle && mv /tmp/app.gradle android/app/build.gradle
+      else
+        sed -i 's/JavaVersion\.VERSION_[0-9]\+/JavaVersion.VERSION_17/g' android/app/build.gradle
+        if grep -q "kotlinOptions" android/app/build.gradle; then
+          sed -i "s/jvmTarget\s*=\s*'[^']*'/jvmTarget = '17'/" android/app/build.gradle
+          sed -i 's/jvmTarget\s*=\s*"[^"]*"/jvmTarget = "17"/' android/app/build.gradle
+        else
+          awk '1; /android\s*{/{print "    kotlinOptions {\n        jvmTarget = '\''17'\''\n    }"}' android/app/build.gradle > /tmp/app2.gradle && mv /tmp/app2.gradle android/app/build.gradle
+        fi
+      fi
+
+    # (Opsional) kalau tetap error metadata Kotlin dari plugin tertentu:
+    # - dart pub add in_app_update:^4.2.6
 
 .upload_gdrive_template:
   image: alpine:latest
-  tags:
-    - flutter-builder
+  tags: [flutter-builder]
   before_script:
-    - echo "$GDRIVE_API_KEYSTORE" | base64 -d > gdrive_key.json # decode gdrive keystore
+    - echo "$GDRIVE_API_KEYSTORE" | base64 -d > gdrive_key.json
     - apk add --no-cache rclone bash
 
 build_dev_apk:
@@ -39,9 +89,9 @@ build_dev_apk:
   extends: .build_android_template
   script:
     - flutter build apk --release --flavor development -t lib/main_development.dart
-    - flutter build apk --debug --flavor development -t lib/main_development.dart
+    - flutter build apk --debug   --flavor development -t lib/main_development.dart
     - mv build/app/outputs/flutter-apk/app-development-release.apk ./app-development-release.apk
-    - mv build/app/outputs/flutter-apk/app-development-debug.apk ./app-development-debug.apk
+    - mv build/app/outputs/flutter-apk/app-development-debug.apk   ./app-development-debug.apk
   artifacts:
     name: "app-debug"
     paths:
@@ -50,8 +100,7 @@ build_dev_apk:
     when: on_success
     access: all
     expire_in: 2 hrs
-  only:
-    - main
+  only: [main]
 
 upload_dev_apk:
   stage: upload
@@ -64,17 +113,16 @@ upload_dev_apk:
     - chmod +x upload_apk.sh
     - echo "Using App Name $APP_NAME"
     - bash ./upload_apk.sh "$APP_NAME" "$BUILD_DIR_DEV" "$BUILD_DIR_PROD"
-  only:
-    - main
+  only: [main]
 
 build_smoketest_apk:
   stage: build
   extends: .build_android_template
   script:
     - flutter build apk --release --flavor staging -t lib/main_staging.dart
-    - flutter build apk --debug --flavor staging -t lib/main_staging.dart
+    - flutter build apk --debug   --flavor staging -t lib/main_staging.dart
     - mv build/app/outputs/flutter-apk/app-staging-release.apk ./app-staging-release.apk
-    - mv build/app/outputs/flutter-apk/app-staging-debug.apk ./app-staging-debug.apk
+    - mv build/app/outputs/flutter-apk/app-staging-debug.apk   ./app-staging-debug.apk
   artifacts:
     name: "app-release.apk"
     paths:
@@ -83,8 +131,7 @@ build_smoketest_apk:
     when: on_success
     access: all
     expire_in: 1 week
-  only:
-    - smoketest
+  only: [smoketest]
 
 upload_smoketest_apk:
   stage: upload
@@ -97,28 +144,24 @@ upload_smoketest_apk:
     - chmod +x upload_apk.sh
     - echo "Using App Name $APP_NAME"
     - bash ./upload_apk.sh "$APP_NAME" "$BUILD_DIR_DEV" "$BUILD_DIR_PROD"
-  only:
-    - smoketest
+  only: [smoketest]
 
 build_release:
   stage: build
   extends: .build_android_template
   script:
-    - flutter build appbundle --release --flavor production -t lib/main_production.dart # build app bundle
+    - flutter build appbundle --release --flavor production -t lib/main_production.dart
     - TAG_NAME=$(echo "$CI_COMMIT_REF_NAME" | sed 's/\./_/g')
     - mv build/app/outputs/bundle/release/app-release.aab "app-release-${TAG_NAME}.aab"
   artifacts:
-    paths:
-      - app-release-*.aab
+    paths: [app-release-*.aab]
     when: on_success
     access: all
     expire_in: never
-  only:
-    - tags
-# TODO: Implement fastlane to automate publish in google playstore
+  only: [tags]
+
 # deploy_playstore:
 #   stage: deploy
-#   dependencies:
-#     - build_release
+#   dependencies: [build_release]
 #   script:
 #     - cd android && bundle exec fastlane playstore_internal_release
