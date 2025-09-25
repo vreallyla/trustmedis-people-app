@@ -61,14 +61,14 @@ final List<HomeMenuButtonModel> homeMenuOpts = [
     ],
     onTap: () => Get.toNamed(RouteKeys().leave),
   ),
-  // LAINNYA
+  // ATTEND LOG
   HomeMenuButtonModel(
-    title: 'Lainnya',
-    iconPath: Assets.menuLainnya,
+    title: 'Kehadiran',
+    iconPath: Assets.menuActivityLog,
     colorGradients: [
       MColors.grey.l1,
       MColors.grey.l1,
     ],
-    onTap: () => Get.toNamed(RouteKeys().errorComingSoon),
+    onTap: () => Get.toNamed(RouteKeys().activityLog),
   ),
 ];

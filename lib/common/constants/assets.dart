@@ -93,6 +93,7 @@ abstract class Assets {
   static String menuCuti = "assets/icons/menu_cuti.svg";
   static String menuLupaAbsen = "assets/icons/menu_lupa_absensi.svg";
   static String menuLainnya = "assets/icons/menu_lainnya.svg";
+  static String menuActivityLog = "assets/icons/menu_activity_log.svg";
 
   // menu shortcut
   static String menuApproval = 'assets/icons/menu_approval.svg';

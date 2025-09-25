@@ -234,3 +234,100 @@ String getTimezoneLabel() {
 
   return 'UTC$sign$hourStr${minutes > 0 ? ':$minuteStr' : ''}';
 }
+
+
+List<Map<DateTime, bool>> generateCalendarMonth(int year, int month) {
+  final firstDayOfMonth = DateTime(year, month, 1);
+  final nextMonth =
+      (month == 12) ? DateTime(year + 1, 1, 1) : DateTime(year, month + 1, 1);
+  final lastDayOfMonth = nextMonth.subtract(const Duration(days: 1));
+
+  List<Map<DateTime, bool>> result = [];
+
+  // Padding awal (hari sebelum tanggal 1)
+  final firstWeekday = firstDayOfMonth.weekday % 7; // Minggu = 0
+  for (var i = 0; i < firstWeekday; i++) {
+    final d = firstDayOfMonth.subtract(Duration(days: firstWeekday - i));
+    result.add({d: false});
+  }
+
+  // Hari dalam bulan
+  for (var i = 1; i <= lastDayOfMonth.day; i++) {
+    result.add({DateTime(year, month, i): true});
+  }
+
+  // Padding akhir (hari setelah akhir bulan)
+  final lastWeekday = lastDayOfMonth.weekday % 7;
+  for (var i = 0; i < (6 - lastWeekday); i++) {
+    final d = lastDayOfMonth.add(Duration(days: i + 1));
+    result.add({d: false});
+  }
+
+  return result;
+}
+
+/// Build a month grid including previous/next month days
+/// to fill complete weeks (7 days per row).
+///
+/// [year], [month] = target month
+/// [firstWeekday] = start of the week (DateTime.sunday = 7, DateTime.monday = 1, etc.)
+///
+/// Returns a list of DateTime covering the grid.
+List<DateTime> buildMonthGrid({
+  required int year,
+  required int month,
+  int firstWeekday = DateTime.sunday, // default: week starts on Sunday
+}) {
+  assert(month >= 1 && month <= 12, 'month must be 1..12');
+
+  final firstOfMonth = DateTime(year, month, 1);
+  final daysInMonth = DateTime(year, month + 1, 0).day;
+
+  // Normalize weekday (Sunday -> 0, Monday -> 1, ... Saturday -> 6)
+  int normalizeWeekday(int w) => w == DateTime.sunday ? 0 : w;
+
+  // Calculate how many leading days are needed from previous month
+  final lead = (normalizeWeekday(firstOfMonth.weekday) -
+          normalizeWeekday(firstWeekday) +
+          7) %
+      7;
+
+  // Grid starts from this date
+  final gridStart = firstOfMonth.subtract(Duration(days: lead));
+
+  // Total cells required = multiple of 7
+  final cellsNeeded = lead + daysInMonth;
+  final gridCells = ((cellsNeeded + 6) ~/ 7) * 7;
+
+  // (Optional) force 6 weeks (42 days) for consistent height:
+  // final gridCells = 42;
+
+  return List.generate(gridCells, (i) => gridStart.add(Duration(days: i)));
+}
+
+/// Returns the first and last date covered by [buildMonthGrid] using [reference].
+///
+/// Useful when you need to know the query range that backs the calendar grid.
+/// The response map contains `startDate` and `endDate` keys with [DateTime]
+/// values representing the earliest and latest cells in the grid.
+Map<String, DateTime> getMonthGridRange({
+  required DateTime reference,
+  int firstWeekday = DateTime.sunday,
+}) {
+  final grid = buildMonthGrid(
+    year: reference.year,
+    month: reference.month,
+    firstWeekday: firstWeekday,
+  );
+
+  return {
+    'startDate': grid.first,
+    'endDate': grid.last,
+  };
+}
+
+String getMonthYear({DateTime? date}) {
+  final now = date ?? DateTime.now();
+  final formatter = DateFormat('MMMM yyyy', 'id_ID');
+  return formatter.format(now);
+}
