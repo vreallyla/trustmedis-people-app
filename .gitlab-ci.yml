@@ -31,9 +31,11 @@ stages:
     - flutter pub get
 
     # ==== Patch toolchain: Kotlin/AGP/Gradle/JDK/SDK ====
-    # 0) JDK 17 (image sudah include)
-    - export JAVA_HOME=${JAVA_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}
-    - java -version || true
+    # Pakai JDK bawaan image (21), deteksi otomatis JAVA_HOME
+    - JAVA_BIN="$(readlink -f "$(command -v java)")"
+    - export JAVA_HOME="$(dirname "$(dirname "$JAVA_BIN")")"
+    - echo "Using JAVA_HOME=$JAVA_HOME"
+    - java -version
 
     # 1) android/build.gradle (legacy layout): Kotlin 2.0.21 + AGP 8.6.1
     - |
