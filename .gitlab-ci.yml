@@ -42,19 +42,15 @@ stages:
 
     # ==== Install deps ====
     - flutter clean
-    - cd android && ./gradlew --stop && ./gradlew clean && cd ..
-    - cd android && ./gradlew -version && cd ..  # ADDED: show Gradle & JVM runtime
-    - cd android && ./gradlew -q :app:printCompileInfo && cd ..  # ADDED: show Kotlin/Java compile settings
-    - rm -rf android/.cxx ~/.gradle/caches/modules-2/files-2.1
+    - pwd
+    - ls
     - flutter pub get
 
     # ==== Patch toolchain: Kotlin/AGP/Gradle/JDK/SDK ====
-    # Using JDK bundled with the image (Java 21). Detect JAVA_HOME automatically.
-    - JAVA_BIN="$(readlink -f "$(command -v java)")"
-    - export JAVA_HOME="$(dirname "$(dirname "$JAVA_BIN")")"
-    - echo "Using JAVA_HOME=$JAVA_HOME"
+    - apt-get update && apt-get install -y openjdk-17-jdk
+    - export PATH="/usr/lib/jvm/java-17-openjdk-amd64/bin:$PATH"
+    - export JAVA_HOME="/usr/lib/jvm/java-17-openjdk-amd64"
     - java -version
-
 
 .upload_gdrive_template:
   image: alpine:latest
