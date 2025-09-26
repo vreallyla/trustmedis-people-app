@@ -43,7 +43,11 @@ class ActivityLogAttendanceDetailBottomSheet extends StatelessWidget {
         if (legend != null)
           _StatusBanner(
             foregroundColor: legend.indicatorColor,
-            label: legend.message,
+            label: legend.message.contains('Libur') &&
+                    day?.leave != null &&
+                    day?.holiday == null
+                ? legend.message.replaceFirst('Libur', 'Cuti')
+                : legend.message,
             icon: legend.icon,
           ),
         if (legend != null) const SizedBox(height: 16),
