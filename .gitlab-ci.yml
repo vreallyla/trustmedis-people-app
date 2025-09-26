@@ -45,6 +45,7 @@ stages:
     - pwd
     - ls
     - flutter pub get
+    - flutter doctor -v
 
     # ==== Patch toolchain: Kotlin/AGP/Gradle/JDK/SDK ====
     - apt-get update && apt-get install -y openjdk-17-jdk
