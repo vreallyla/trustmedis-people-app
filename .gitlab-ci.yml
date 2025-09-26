@@ -42,11 +42,10 @@ stages:
 
     # ==== Install deps ====
     - flutter clean
-    - cd android
-    - ./gradlew --stop && ./gradlew clean
-    - ./gradlew -version   # ADDED: show Gradle & JVM runtime
-    - ./gradlew -q :app:printCompileInfo   # ADDED: show Kotlin/Java compile settings
-    - cd ..
+    - 
+    - cd android && ./gradlew --stop && ./gradlew clean && cd ..
+    - cd android && ./gradlew -version && cd ..  # ADDED: show Gradle & JVM runtime
+    - cd android && ./gradlew -q :app:printCompileInfo && cd ..  # ADDED: show Kotlin/Java compile settings
     - rm -rf android/.cxx ~/.gradle/caches/modules-2/files-2.1
     - flutter pub get
 
