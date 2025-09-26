@@ -51,7 +51,7 @@ All notable changes to this project will be documented in this file.
 
 ### Deprecated
 
--
+-  Update SDK Simfonia HCIS Ver.36. [20015](https://redmine.trustmedis.net/issues/20015)
 
 ### Removed
 
