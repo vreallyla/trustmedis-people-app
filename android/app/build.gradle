@@ -34,7 +34,7 @@ if (keystorePropertiesFile.exists()) {
 android {
     namespace "com.trusmedis.careezy"
     compileSdkVersion rootProject.ext.has("compileSdkVersion") ? rootProject.ext.compileSdkVersion : 36
-    ndkVersion flutter.ndkVersion
+    ndkVersion (project.findProperty("android.ndkVersion") ?: "27.0.12077973")
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
