@@ -38,10 +38,16 @@ stages:
     - flutter --version
     - dart --version
     - yes | sdkmanager --licenses || true
-    - sdkmanager "platform-tools" "build-tools;35.0.0" "platforms;android-35" "ndk;27.0.12077973" "cmake;3.22.1"
+    - sdkmanager "platform-tools" "build-tools;36.0.0" "platforms;android-36" "ndk;27.0.12077973" "cmake;3.22.1"
 
     # ==== Install deps ====
     - flutter clean
+    - cd android
+    - ./gradlew --stop && ./gradlew clean
+    - ./gradlew -version   # ADDED: show Gradle & JVM runtime
+    - ./gradlew -q :app:printCompileInfo   # ADDED: show Kotlin/Java compile settings
+    - cd ..
+    - rm -rf android/.cxx ~/.gradle/caches/modules-2/files-2.1
     - flutter pub get
 
     # ==== Patch toolchain: Kotlin/AGP/Gradle/JDK/SDK ====
