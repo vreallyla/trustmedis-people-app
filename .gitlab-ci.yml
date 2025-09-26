@@ -7,10 +7,20 @@ stages:
   image: ghcr.io/cirruslabs/flutter:3.32.0
   tags: [flutter-builder]
   variables:
-    ANDROID_SDK_ROOT: "/opt/android-sdk-linux"
-
-.build_android_template:
-  extends: .android_docker_image
+    ANDROID_SDK_ROOT: "/opt/android-sdk-linux"   # cirruslabs path
+    ANDROID_HOME: "/opt/android-sdk-linux"       # ADDED: explicit ANDROID_HOME, sometimes tools look for this
+    GRADLE_OPTS: "-Dorg.gradle.daemon=false -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvm.options=-Xmx2g" # ADDED: prevent Gradle daemon and set JVM memory for stability in CI
+    JAVA_TOOL_OPTIONS: "-Xms256m -Xmx3g"         # ADDED: extra JVM memory tuning for Java tools
+    CI: "true"                                   # ADDED: force non-interactive mode
+  cache:                                         # ADDED: cache Gradle and pub to speed up builds
+    key: "${CI_COMMIT_REF_SLUG}"
+    paths:
+      - .gradle/
+      - android/.gradle/
+      - android/.cxx/
+      - build/
+      - .pub-cache/
+      - $PUB_CACHE/
   before_script:
     # ==== Decode secrets & envs ====
     - echo "$ANDROID_KEYSTORE" | base64 -d > android/app/careezy-keystore.jks
@@ -25,59 +35,22 @@ stages:
     - echo "$ENV_DEV" | tr -d '\r' > .env.dev
     - echo "$ENV_PRODUCTION" | tr -d '\r' > .env.production
     - echo "$ENV_STAGGING" | tr -d '\r' > .env.staging
+    - flutter --version
+    - dart --version
+    - yes | sdkmanager --licenses || true
+    - sdkmanager "platform-tools" "build-tools;35.0.0" "platforms;android-35" "ndk;27.0.12077973" "cmake;3.22.1"
 
     # ==== Install deps ====
     - flutter clean
     - flutter pub get
 
     # ==== Patch toolchain: Kotlin/AGP/Gradle/JDK/SDK ====
-    # Pakai JDK bawaan image (21), deteksi otomatis JAVA_HOME
+    # Using JDK bundled with the image (Java 21). Detect JAVA_HOME automatically.
     - JAVA_BIN="$(readlink -f "$(command -v java)")"
     - export JAVA_HOME="$(dirname "$(dirname "$JAVA_BIN")")"
     - echo "Using JAVA_HOME=$JAVA_HOME"
     - java -version
 
-    # 1) android/build.gradle (legacy layout): Kotlin 2.0.21 + AGP 8.6.1
-    - |
-      if grep -q "ext.kotlin_version" android/build.gradle; then
-        sed -i "s/ext.kotlin_version\s*=\s*'[^']*'/ext.kotlin_version = '2.0.21'/" android/build.gradle
-      else
-        awk '1; /buildscript\s*{/{print "    ext.kotlin_version = '\''2.0.21'\''"}' android/build.gradle > /tmp/root.gradle || true
-        [ -f /tmp/root.gradle ] && mv /tmp/root.gradle android/build.gradle || true
-      fi
-    - sed -i "s/com.android.tools.build:gradle:[^']*/com.android.tools.build:gradle:8.6.1/" android/build.gradle
-
-    # 2) Gradle wrapper 8.7
-    - sed -i 's|distributionUrl=.*|distributionUrl=https\://services.gradle.org/distributions/gradle-8.7-bin.zip|' android/gradle/wrapper/gradle-wrapper.properties
-
-    # 3) compileSdk/target/min SDK (module app)
-    - perl -0777 -pe 's/compileSdk\s*=\s*\d+/compileSdk = 36/s' -i android/app/build.gradle || true
-    - |
-      if grep -q "targetSdkVersion" android/app/build.gradle; then
-        sed -i 's/targetSdkVersion\s\+[0-9]\+/targetSdkVersion 36/' android/app/build.gradle
-      else
-        awk '1; /defaultConfig\s*{/{print "        targetSdkVersion 36"}' android/app/build.gradle > /tmp/app.gradle && mv /tmp/app.gradle android/app/build.gradle
-      fi
-      if ! grep -q "minSdkVersion" android/app/build.gradle; then
-        awk '1; /defaultConfig\s*{/{print "        minSdkVersion 21"}' android/app/build.gradle > /tmp/app.gradle && mv /tmp/app.gradle android/app/build.gradle
-      fi
-
-    # 4) toolchain Java/Kotlin 17 (module app)
-    - |
-      if ! grep -q "compileOptions" android/app/build.gradle; then
-        awk '1; /android\s*{/{print "    compileOptions {\n        sourceCompatibility JavaVersion.VERSION_17\n        targetCompatibility JavaVersion.VERSION_17\n    }\n    kotlinOptions {\n        jvmTarget = '\''17'\''\n    }"}' android/app/build.gradle > /tmp/app.gradle && mv /tmp/app.gradle android/app/build.gradle
-      else
-        sed -i 's/JavaVersion\.VERSION_[0-9]\+/JavaVersion.VERSION_17/g' android/app/build.gradle
-        if grep -q "kotlinOptions" android/app/build.gradle; then
-          sed -i "s/jvmTarget\s*=\s*'[^']*'/jvmTarget = '17'/" android/app/build.gradle
-          sed -i 's/jvmTarget\s*=\s*"[^"]*"/jvmTarget = "17"/' android/app/build.gradle
-        else
-          awk '1; /android\s*{/{print "    kotlinOptions {\n        jvmTarget = '\''17'\''\n    }"}' android/app/build.gradle > /tmp/app2.gradle && mv /tmp/app2.gradle android/app/build.gradle
-        fi
-      fi
-
-    # (Opsional) kalau tetap error metadata Kotlin dari plugin tertentu:
-    # - dart pub add in_app_update:^4.2.6
 
 .upload_gdrive_template:
   image: alpine:latest
@@ -88,14 +61,14 @@ stages:
 
 build_dev_apk:
   stage: build
-  extends: .build_android_template
+  extends: .android_docker_image
   script:
     - flutter build apk --release --flavor development -t lib/main_development.dart
     - flutter build apk --debug   --flavor development -t lib/main_development.dart
     - mv build/app/outputs/flutter-apk/app-development-release.apk ./app-development-release.apk
     - mv build/app/outputs/flutter-apk/app-development-debug.apk   ./app-development-debug.apk
   artifacts:
-    name: "app-debug"
+    name: "app-debug-${CI_COMMIT_SHORT_SHA}"
     paths:
       - app-development-release.apk
       - app-development-debug.apk
@@ -119,14 +92,14 @@ upload_dev_apk:
 
 build_smoketest_apk:
   stage: build
-  extends: .build_android_template
+  extends: .android_docker_image
   script:
     - flutter build apk --release --flavor staging -t lib/main_staging.dart
     - flutter build apk --debug   --flavor staging -t lib/main_staging.dart
     - mv build/app/outputs/flutter-apk/app-staging-release.apk ./app-staging-release.apk
     - mv build/app/outputs/flutter-apk/app-staging-debug.apk   ./app-staging-debug.apk
   artifacts:
-    name: "app-release.apk"
+    name: "app-staging-${CI_COMMIT_SHORT_SHA}"  
     paths:
       - app-staging-release.apk
       - app-staging-debug.apk
@@ -150,7 +123,7 @@ upload_smoketest_apk:
 
 build_release:
   stage: build
-  extends: .build_android_template
+  extends: .android_docker_image
   script:
     - flutter build appbundle --release --flavor production -t lib/main_production.dart
     - TAG_NAME=$(echo "$CI_COMMIT_REF_NAME" | sed 's/\./_/g')
