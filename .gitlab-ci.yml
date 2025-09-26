@@ -42,7 +42,6 @@ stages:
 
     # ==== Install deps ====
     - flutter clean
-    - 
     - cd android && ./gradlew --stop && ./gradlew clean && cd ..
     - cd android && ./gradlew -version && cd ..  # ADDED: show Gradle & JVM runtime
     - cd android && ./gradlew -q :app:printCompileInfo && cd ..  # ADDED: show Kotlin/Java compile settings
