@@ -15,12 +15,11 @@ stages:
   cache:                                         # ADDED: cache Gradle and pub to speed up builds
     key: "${CI_COMMIT_REF_SLUG}"
     paths:
-      - .gradle/
       - android/.gradle/
       - android/.cxx/
-      - build/
-      - .pub-cache/
-      - $PUB_CACHE/
+      - /root/.pub-cache/
+      - /root/.gradle/
+      - /root/.android/
   before_script:
     # ==== Decode secrets & envs ====
     - echo "$ANDROID_KEYSTORE" | base64 -d > android/app/careezy-keystore.jks
