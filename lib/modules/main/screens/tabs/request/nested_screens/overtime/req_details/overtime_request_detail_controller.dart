@@ -23,7 +23,6 @@ import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_scre
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/overtime_vars.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/req_details/widgets/overtime_cancel_form_bottom_sheet.dart';
 
-
 class OvertimeReqDetailController extends GetxController {
   final loading = true.obs;
 
@@ -32,10 +31,9 @@ class OvertimeReqDetailController extends GetxController {
 
   final dataC = Get.find<OvertimeDataController>();
 
-    final formHelpers = FormHelpers(formData: {
+  final formHelpers = FormHelpers(formData: {
     OvertimeVars.cancellationReason: TextEditingController().obs,
   });
-
 
   final gql = GraphQLHelper();
 
@@ -58,8 +56,8 @@ class OvertimeReqDetailController extends GetxController {
   Timer? dateInterval;
 
   @override
-  void onInit() {
-    super.onInit();
+  void onReady() {
+    super.onReady();
 
     getDetails();
     runInterval();

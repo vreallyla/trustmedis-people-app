@@ -33,11 +33,16 @@ class OvertimeDataController extends GetxController {
   void onInit() {
     super.onInit();
 
-    checkRole();
-
     _everTabActive = ever(actAs, (callback) {
       listCategory.value = DataListWithDateAndCategoryFilterVars.statusRowAll;
     });
+  }
+
+  @override
+  void onReady() {
+    checkRole();
+
+    super.onReady();
   }
 
   @override
