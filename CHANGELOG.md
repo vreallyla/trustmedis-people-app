@@ -6,6 +6,30 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+-
+
+### Changed
+
+-
+
+### Fixed
+
+-
+
+### Deprecated
+
+-
+
+### Removed
+
+-
+
+Sprint Version: [31.0.0] - 2025-10-06
+
+App Version: [2.8.1]
+
+### Added
+
 - Initial release from update HRIS IHC release [v1.21.13](https://gitlab.trustmedis.com/trustmedis/engineering/cloud-hospital/hris-mobile/-/releases/1.21.13)
 - Overwrite Package Name, Name App, dan Generate Keystore [16294](https://redmine.trustmedis.net/issues/16294)
 - Implementasi env Management & Init Firebase Credential [16296](https://redmine.trustmedis.net/issues/16296)
@@ -22,8 +46,8 @@ All notable changes to this project will be documented in this file.
 - Update Pipeline & GitLab CI/CD Variables untuk FCM [16835](https://redmine.trustmedis.net/issues/16835)
 - Map View Check-In dan Check-Out [16866](https://redmine.trustmedis.net/issues/16866)
 - Penyesuain Flag Waktu Login [16874](https://redmine.trustmedis.net/issues/16874)
--  Update Versi Flutter & Android SDK [18351](https://redmine.trustmedis.net/issues/18351)
--  Gesture Navigation pada Android 15 [18614](https://redmine.trustmedis.net/issues/18614)
+- Update Versi Flutter & Android SDK [18351](https://redmine.trustmedis.net/issues/18351)
+- Gesture Navigation pada Android 15 [18614](https://redmine.trustmedis.net/issues/18614)
 
 - Syarat dan Ketentuan Aplikasi Cirql. [19839](https://redmine.trustmedis.net/issues/19839)
 - Menu Rekap Kehadiran. [19920](https://redmine.trustmedis.net/issues/19920)
@@ -39,19 +63,17 @@ All notable changes to this project will be documented in this file.
 - Redesign UI Cirql [19712](https://redmine.trustmedis.net/issues/19712)
 - Notifikasi Update Aplikasi [19710](https://redmine.trustmedis.net/issues/19710)
 
-
-### Fixed 
+### Fixed
 
 - Mengatasi Greyscreen pada Aplikasi Careezy. [16485](https://redmine.trustmedis.net/issues/16485)
 - Perbaikan Label Tombol Presensi. [16514](https://redmine.trustmedis.net/issues/16514)
 - [Edit Profil] Tempat Lahir Field Empty Opts
-
 - Update 16kb policy. [19746](https://redmine.trustmedis.net/issues/19746)
 - Sanitize Error Sentry Cirql. [19843](https://redmine.trustmedis.net/issues/19843)
 
 ### Deprecated
 
--  Update SDK Simfonia HCIS Ver.36. [20015](https://redmine.trustmedis.net/issues/20015)
+- Update SDK Simfonia HCIS Ver.36. [20015](https://redmine.trustmedis.net/issues/20015)
 
 ### Removed
 
