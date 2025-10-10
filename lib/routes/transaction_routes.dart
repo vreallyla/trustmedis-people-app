@@ -9,7 +9,6 @@ import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/n
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/req_details/forgot_overtime_req_detail_screen.dart';
 // import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_screens/leave_approval/leave_approval_detail_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_screens/permission_confirm/permission_confirm_screen.dart';
-import 'package:trustmedis_careezy/modules/main/screens/tabs/approval/nested_screens/shift_switch_approval/shift_switch_approval_detail_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/activity_log/activity_log_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/approval_details/dispensation_approval_detail_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/data/dispensation_screen.dart';
@@ -31,8 +30,11 @@ import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_scre
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/edit/overtime_edit_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/req_details/overtime_request_detail_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/new/overtime_new_screen.dart';
-import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_accept_detail_screen.dart';
-import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_req_detail_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/shift_switch/approval_details/shift_switch_approval_detail_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/shift_switch/data/shift_switch_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/shift_switch/edit/shift_switch_edit_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/shift_switch/new/shift_switch_new_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/shift_switch/req_details/shift_switch_req_detail_screen.dart';
 
 class TransactionRoutes {
   final RouteKeys keys = RouteKeys();
@@ -142,18 +144,7 @@ class TransactionRoutes {
           name: keys.leaveApprovalDetails,
           page: () => const LeaveApprovalDetailScreen(),
         ),
-        GetPage(
-          name: keys.tShiftSwitchAccept,
-          page: () => const ShiftSwitchAcceptDetailScreen(),
-        ),
-        GetPage(
-          name: keys.tShiftSwitchReqDetail,
-          page: () => const ShiftSwitchReqDetailScreen(),
-        ),
-        GetPage(
-          name: keys.tShiftSwitchApproval,
-          page: () => const ShiftSwitchApprovalDetailScreen(),
-        ),
+
         GetPage(
           name: keys.tPermissionAssignConfirm,
           page: () => const PermissionConfirmScreen(),
@@ -173,5 +164,28 @@ class TransactionRoutes {
           page: () => const ActivityLogScreen(),
         ),
         // END: ACTIVITY LOG
+
+        // START: SHIFT SWITCH
+        GetPage(
+          name: keys.shiftSwitch,
+          page: () => const ShiftSwitchScreen(),
+        ),
+        GetPage(
+          name: keys.shiftSwitchEdit,
+          page: () => const ShiftSwitchEditScreen(),
+        ),
+        GetPage(
+          name: keys.shiftSwitchNew,
+          page: () => const ShiftSwitchNewScreen(),
+        ),
+        GetPage(
+          name: keys.shiftSwitchDetails,
+          page: () => const ShiftSwitchReqDetailScreen(),
+        ),
+        GetPage(
+          name: keys.shiftSwitchApprovalDetails,
+          page: () => const ShiftSwitchApprovalDetailScreen(),
+        ),
+        // END: SHIFT SWITCH
       ];
 }

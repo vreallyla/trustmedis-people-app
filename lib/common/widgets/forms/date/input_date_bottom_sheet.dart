@@ -30,7 +30,17 @@ class _InputDateBottomSheetState extends State<InputDateBottomSheet> {
   void initState() {
     super.initState();
     setState(() {
-      date = widget.initValue ?? DateTime.now();
+      date = widget.initValue ??
+          ((widget.minDate != null && DateTime.now().isBefore(widget.minDate!))
+              ? widget.minDate
+              : DateTime(
+                  DateTime.now().year,
+                  DateTime.now().month,
+                  DateTime.now().day,
+                  0,
+                  0,
+                  0,
+                ));
     });
   }
 

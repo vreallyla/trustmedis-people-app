@@ -28,7 +28,7 @@ final List<HomeMenuButtonModel> homeMenuOpts = [
       MColors.grey.l1,
       MColors.grey.l1,
     ],
-    onTap: () => Get.toNamed(RouteKeys().errorComingSoon),
+    onTap: () => Get.toNamed(RouteKeys().shiftSwitch),
   ),
   // LEMBUR
   HomeMenuButtonModel(

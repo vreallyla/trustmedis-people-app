@@ -135,14 +135,25 @@ class _InputDateState extends State<InputDate> {
 
     void onOpenDate() async {
       DateTime? datePick = await showDatePicker(
-        initialDate: widget.value.value ?? DateTime.now(),
+        initialDate: widget.value.value ??
+            ((widget.firstDate != null &&
+                    DateTime.now().isBefore(widget.firstDate!))
+                ? widget.firstDate
+                : DateTime(
+                    DateTime.now().year,
+                    DateTime.now().month,
+                    DateTime.now().day,
+                    0,
+                    0,
+                    0,
+                  )),
         context: context,
         firstDate: widget.firstDate ?? DateTime(1945),
         builder: (context, child) {
           return Theme(
             data: Theme.of(context).copyWith(
               colorScheme: ColorScheme.light(
-                primary: MColors.secondary.l6, // header background color
+                primary: MColors.greenIHC.l6, // header background color
                 onPrimary: MColors.dark.l6, // header text color
                 onSurface: MColors.dark.l6, // body text color
               ),
@@ -161,7 +172,7 @@ class _InputDateState extends State<InputDate> {
                 ),
 
                 todayForegroundColor:
-                    WidgetStatePropertyAll(MColors.secondary.l6),
+                    WidgetStatePropertyAll(MColors.greenIHC.l6),
                 rangePickerBackgroundColor: Colors.amber,
                 rangeSelectionBackgroundColor: Colors.black,
                 weekdayStyle: TextStyle(color: MColors.dark.l2),
@@ -169,7 +180,7 @@ class _InputDateState extends State<InputDate> {
               ),
               textButtonTheme: TextButtonThemeData(
                 style: TextButton.styleFrom(
-                  foregroundColor: MColors.secondary.l6, // button text color
+                  foregroundColor: MColors.greenIHC.l6, // button text color
                 ),
               ),
             ),

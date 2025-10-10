@@ -7,7 +7,7 @@ class RouteKeys {
   final String notifications =
       '/notifications'; // q = search -> string; range_date_type -> day|week|month
 
-  final String pdfPreview='/pdf-preview';
+  final String pdfPreview = '/pdf-preview';
 
   final String overtime = '/overtime';
   final String overtimeNew = '/overtime/new';
@@ -34,6 +34,12 @@ class RouteKeys {
   final String dispensationNew = '/dispensation/new';
   final String dispensationDetails = '/dispensation/:id';
   final String dispensationApprovalDetails = '/dispensation/:id/approval';
+
+  final String shiftSwitch = '/shift-switch';
+  final String shiftSwitchEdit = '/shift-switch/:id/edit';
+  final String shiftSwitchNew = '/shift-switch/new';
+  final String shiftSwitchDetails = '/shift-switch/:id';
+  final String shiftSwitchApprovalDetails = '/shift-switch/:id/approval';
 
   final String leave = '/leave';
   final String leaveNew = '/leave/new';
@@ -86,5 +92,4 @@ class RouteKeys {
 
   // ACTIVITY LOG
   final String activityLog = '/activity-log';
-
 }

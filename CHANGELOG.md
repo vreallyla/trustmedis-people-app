@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
--
+- Pengajuan Tukar Shift [20161](https://redmine.trustmedis.net/issues/20161)
 
 ### Changed
 
