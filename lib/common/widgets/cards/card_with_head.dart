@@ -9,7 +9,7 @@ import 'package:skeletonizer/skeletonizer.dart';
 
 final List<Color> headVariantGreen = [MColors.secondary.l6, MColors.secondary.l6];
 final List<Color> headVariantBlue = [MColors.primary.l6, MColors.primary.l6];
-final List<Color> headVariantGrey = [MColors.grey.l6, MColors.grey.l6];
+final List<Color> headVariantGrey = [MColors.grey.l6, MColors.grey.l4];
 final List<Color> headVariantTosca = [
   const Color(0xFF15AABF),
   const Color(0xFF38D9A9),

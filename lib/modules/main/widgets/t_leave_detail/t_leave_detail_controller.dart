@@ -11,7 +11,6 @@ import 'package:trustmedis_careezy/common/queries/transactions/requests/r_leave_
 import 'package:trustmedis_careezy/common/utils/dialog_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/toast_helpers.dart';
-import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/shift/shift_switch_accept/models/shift_switch_accept_tab_model.dart';
 import 'package:trustmedis_careezy/modules/main/widgets/t_approval_common/t_approval_common_model.dart';
 
 import 'package:trustmedis_careezy/modules/main/widgets/t_leave_detail/t_leave_detail_vars.dart';
@@ -119,9 +118,6 @@ class TLeaveDetailController extends GetxController {
     //END: check status
 
     vars.value.updateData({
-      TLeaveDetailVars.kStatus: ShiftSwitchAcceptTabtModel.tabs
-          .firstWhere((element) => element.value == reqStatus)
-          .label,
       TLeaveDetailVars.kEmployeNumb: userData['pegawaiNomor'] ?? '-',
       TLeaveDetailVars.kName: userData['pegawaiNama'] ?? 'Anonim',
       TLeaveDetailVars.kLeaveType: leaveType['name'] ?? '-',
@@ -135,12 +131,6 @@ class TLeaveDetailController extends GetxController {
           ? "${response['jumlahHari']} Day${int.parse(response['jumlahHari'].toString()) > 1 ? 's' : ''}"
           : '-',
       TLeaveDetailVars.kReason: response['alasan'] ?? '-',
-    });
-
-    vars.value.updateColor({
-      TLeaveDetailVars.kStatus: ShiftSwitchAcceptTabtModel.statusColors
-          .firstWhere((element) => element.value == reqStatus)
-          .color,
     });
   }
 

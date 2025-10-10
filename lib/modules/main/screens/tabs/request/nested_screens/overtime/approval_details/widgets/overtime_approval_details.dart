@@ -85,7 +85,7 @@ class OvertimeApprovalDetails extends StatelessWidget {
           children: [
             // DATA DETAILS
             CardWithHead(
-              titleBgGradients: headVariantTosca,
+              titleBgGradients: headVariantBlue,
               title: "Jam Masuk: $timeStart - $timeEnd",
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

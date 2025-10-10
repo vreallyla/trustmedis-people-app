@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/constants/assets.dart';
 import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
 import 'package:trustmedis_careezy/common/widgets/forms/combobox/models/combobox_model.dart';
 import 'package:trustmedis_careezy/common/widgets/forms/combobox/input_combobox_dialog.dart';
 import 'package:trustmedis_careezy/common/widgets/forms/widgets/input_canvas.dart';
@@ -24,6 +25,7 @@ class InputComboBox extends StatefulWidget {
   const InputComboBox({
     super.key,
     this.isSmall = false,
+    this.enabled = true,
     this.hideSearchInput = false,
     this.isMulti = false,
     this.hideLabel = false,
@@ -50,6 +52,7 @@ class InputComboBox extends StatefulWidget {
   final String? descText;
   final String? captText;
   final bool withoutEnterSpace;
+  final bool enabled;
   final bool hideSearchInput;
   final bool isSmall;
   final bool isMulti;
@@ -99,6 +102,8 @@ class _InputComboBoxState extends State<InputComboBox> {
   }
 
   void onOpenComboBox() {
+    closeKeyboard();
+    if (!widget.enabled) return;
     Get.dialog(InputComboBoxDialog(
       name: widget.name,
       label: widget.label,
@@ -208,6 +213,7 @@ class _InputComboBoxState extends State<InputComboBox> {
   OutlinedButton inputBondary(Widget Function() textInput) {
     return OutlinedButton(
         style: OutlinedButton.styleFrom(
+          backgroundColor: !widget.enabled ? MColors.grey.l2 : Colors.white,
           padding: EdgeInsets.only(
             left: widget.prefixIcon != null ? 16 : 20,
             right: 16,
@@ -225,7 +231,7 @@ class _InputComboBoxState extends State<InputComboBox> {
             ),
           ),
         ),
-        onPressed: onOpenComboBox,
+        onPressed: !widget.enabled ? null : onOpenComboBox,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
