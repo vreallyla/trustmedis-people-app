@@ -12,8 +12,8 @@ import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/bottom_sheets/bottom_sheet_form_textarea.dart';
 import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
-import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/approval_details/widgets/forgot_overtime_approval_form_bottom_sheet.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/data/forgot_overtime_data_controller.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/forgot_overtime_vars.dart';
 import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
@@ -23,6 +23,7 @@ enum ForgotOvertimeApprovalStatus { approved, rejected }
 class ForgotOvertimeApprovalDetailController extends GetxController {
   final loading = true.obs;
   final isConfirmed = false.obs;
+  final isApproveable = false.obs;
 
   final dataC = Get.find<ForgotOvertimeDataController>();
 
@@ -55,7 +56,7 @@ class ForgotOvertimeApprovalDetailController extends GetxController {
     super.onInit();
 
     getDetails();
-    runInterval();
+    // runInterval();
   }
 
   @override
@@ -91,11 +92,18 @@ class ForgotOvertimeApprovalDetailController extends GetxController {
       Get.offNamed(RouteKeys().errorNotFound);
       return;
     }
-
-    approvalDetails.value = (fetch['approvals'] ?? []).toList();
-    details.value = fetch;
     forgotOvertimeDetails.value =
         fetch['forgotAttendanceOvertimeRequest'] ?? {};
+
+    approvalDetails.value = forgotOvertimeDetails['approvals'] ?? [];
+    final aprroveIndex =
+        approvalDetails.indexWhere((e) => e['id']?.toString() == id);
+
+    isApproveable.value = approvalDetails.length == 1 ||
+        approvalDetails[aprroveIndex - 1]['status'] == 'APPROVED';
+
+    details.value = fetch;
+
     employeeDetails.value =
         (fetch['forgotAttendanceOvertimeRequest'] ?? {})['employee'] ?? {};
 
@@ -111,7 +119,15 @@ class ForgotOvertimeApprovalDetailController extends GetxController {
   void onOpenForm(ForgotOvertimeApprovalStatus status) {
     formHelpers.reset();
     Get.bottomSheet(
-      ForgotOvertimeApprovalDetailFormBottomSheet(status: status),
+      BottomSheetFormTextArea(
+        labelReason: status == ForgotOvertimeApprovalStatus.approved
+            ? 'Disetujui'
+            : 'Ditolak',
+        onSubmit: () => onSubmit(status),
+        controller:
+            formHelpers.getTextController(ForgotOvertimeVars.description),
+        formHelpers: formHelpers,
+      ),
       isScrollControlled: true,
     );
   }

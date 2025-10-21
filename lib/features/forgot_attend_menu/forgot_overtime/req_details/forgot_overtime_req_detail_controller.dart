@@ -13,11 +13,10 @@ import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/bottom_sheets/bottom_sheet_form_textarea.dart';
 import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/data/forgot_overtime_data_controller.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/forgot_overtime_vars.dart';
-import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/req_details/widgets/forgot_overtime_cancel_form_bottom_sheet.dart';
-
 
 class ForgotOvertimeReqDetailController extends GetxController {
   final loading = true.obs;
@@ -54,7 +53,7 @@ class ForgotOvertimeReqDetailController extends GetxController {
     super.onInit();
 
     getDetails();
-    runInterval();
+    // runInterval();
   }
 
   @override
@@ -119,14 +118,19 @@ class ForgotOvertimeReqDetailController extends GetxController {
     if (dateInterval != null) dateInterval!.cancel();
     await Get.toNamed(
         RouteKeys().forgotOvertimeEdit.replaceAll(':id', id ?? ''));
-    runInterval();
+    // runInterval();
   }
 
   void onOpenCancelFormBottomSheet() {
     formHelpers.formData[ForgotOvertimeVars.cancellationReason].value.text = '';
 
     Get.bottomSheet(
-      const ForgotOvertimeCancelFormBottomSheet(),
+      BottomSheetFormTextArea(
+        labelReason: 'Pembatalan',
+        onSubmit: onCancel,
+        controller: formHelpers.getTextController(ForgotOvertimeVars.description),
+        formHelpers: formHelpers,
+      ),
       isScrollControlled: true,
     );
   }
