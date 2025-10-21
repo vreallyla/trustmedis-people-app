@@ -180,6 +180,8 @@ class LeaveEditController extends GetxController {
 
     if (fetch['__typename'] != 'MasterLeave') return;
 
+    await Future.delayed(const Duration(milliseconds: 250));
+
     if (fetch['balance'] == 0) {
       leaveBalance.value = -1;
     } else if (fetch['employeeBalances'] is List &&
@@ -206,12 +208,14 @@ class LeaveEditController extends GetxController {
         secondDate != null &&
         firstDate.isAfter(secondDate));
 
-    if (!resp && startDate != null && endDate != null) {
-      setCountReqDays();
-    } else {
-      formHelpers.formData[LeaveVars.countDate].value =
-          TextEditingController(text: '0 Hari');
-    }
+    Future.delayed(const Duration(milliseconds: 250), () {
+      if (!resp && startDate != null && endDate != null) {
+        setCountReqDays();
+      } else {
+        formHelpers.formData[LeaveVars.countDate].value =
+            TextEditingController(text: '0 Hari');
+      }
+    });
 
     return resp;
   }

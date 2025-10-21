@@ -72,28 +72,35 @@ class ForgotOvertimeNewController extends GetxController {
     _everStartTime =
         ever(formHelpers.formData[ForgotOvertimeVars.checkinTime], (_) {
       if (checkTimeInputInvalid()) {
-        formHelpers.formData[ForgotOvertimeVars.checkoutTime].value = null;
+        Future.delayed(const Duration(milliseconds: 250), () {
+          formHelpers.formData[ForgotOvertimeVars.checkoutTime].value = null;
+        });
       }
     });
 
     _everEndTime =
         ever(formHelpers.formData[ForgotOvertimeVars.checkoutTime], (_) {
       if (checkTimeInputInvalid()) {
-        formHelpers.formData[ForgotOvertimeVars.checkinTime].value = null;
+        Future.delayed(const Duration(milliseconds: 250), () {
+          formHelpers.formData[ForgotOvertimeVars.checkinTime].value = null;
+        });
       }
     });
 
     _everStartDate =
         ever(formHelpers.formData[ForgotOvertimeVars.entryDate], (_) {
       if (checkDateInputInvalid()) {
-        formHelpers.formData[ForgotOvertimeVars.exitDate].value = null;
+        Future.delayed(const Duration(milliseconds: 250), () {
+          formHelpers.formData[ForgotOvertimeVars.exitDate].value = null;
+        });
       }
     });
 
-    _everEndDate =
-        ever(formHelpers.formData[ForgotOvertimeVars.exitDate], (_) {
+    _everEndDate = ever(formHelpers.formData[ForgotOvertimeVars.exitDate], (_) {
       if (checkDateInputInvalid()) {
-        formHelpers.formData[ForgotOvertimeVars.entryDate].value = null;
+        Future.delayed(const Duration(milliseconds: 250), () {
+          formHelpers.formData[ForgotOvertimeVars.entryDate].value = null;
+        });
       }
     });
   }
@@ -131,11 +138,12 @@ class ForgotOvertimeNewController extends GetxController {
         starMinutes != null && endMinutes != null && starMinutes >= endMinutes;
     final bool isNextDay =
         start != null && end != null && isDateLower(start, end);
-
-    if (isBackTime && !isNextDay) {
-      formHelpers.formData[ForgotOvertimeVars.checkoutTime].value = null;
-      formHelpers.formData[ForgotOvertimeVars.checkinTime].value = null;
-    }
+    Future.delayed(const Duration(milliseconds: 250), () {
+      if (isBackTime && !isNextDay) {
+        formHelpers.formData[ForgotOvertimeVars.checkoutTime].value = null;
+        formHelpers.formData[ForgotOvertimeVars.checkinTime].value = null;
+      }
+    });
 
     return start != null && end != null && isDateGreater(start, end);
   }

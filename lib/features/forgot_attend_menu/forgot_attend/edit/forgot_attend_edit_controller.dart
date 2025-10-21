@@ -74,27 +74,35 @@ class ForgotAttendEditController extends GetxController {
     _everStartTime =
         ever(formHelpers.formData[ForgotAttendVars.checkinTime], (_) {
       if (checkTimeInputInvalid()) {
-        formHelpers.formData[ForgotAttendVars.checkoutTime].value = null;
+        Future.delayed(const Duration(milliseconds: 250), () {
+          formHelpers.formData[ForgotAttendVars.checkoutTime].value = null;
+        });
       }
     });
 
     _everEndTime =
         ever(formHelpers.formData[ForgotAttendVars.checkoutTime], (_) {
       if (checkTimeInputInvalid()) {
-        formHelpers.formData[ForgotAttendVars.checkinTime].value = null;
+        Future.delayed(const Duration(milliseconds: 250), () {
+          formHelpers.formData[ForgotAttendVars.checkinTime].value = null;
+        });
       }
     });
 
     _everStartDate =
         ever(formHelpers.formData[ForgotAttendVars.entryDate], (_) {
       if (checkDateInputInvalid()) {
-        formHelpers.formData[ForgotAttendVars.exitDate].value = null;
+        Future.delayed(const Duration(milliseconds: 250), () {
+          formHelpers.formData[ForgotAttendVars.exitDate].value = null;
+        });
       }
     });
 
     _everEndDate = ever(formHelpers.formData[ForgotAttendVars.exitDate], (_) {
       if (checkDateInputInvalid()) {
-        formHelpers.formData[ForgotAttendVars.entryDate].value = null;
+        Future.delayed(const Duration(milliseconds: 250), () {
+          formHelpers.formData[ForgotAttendVars.entryDate].value = null;
+        });
       }
     });
 
@@ -177,10 +185,12 @@ class ForgotAttendEditController extends GetxController {
     final bool isNextDay =
         start != null && end != null && isDateLower(start, end);
 
-    if (isBackTime && !isNextDay) {
-      formHelpers.formData[ForgotAttendVars.checkoutTime].value = null;
-      formHelpers.formData[ForgotAttendVars.checkinTime].value = null;
-    }
+    Future.delayed(const Duration(milliseconds: 250), () {
+      if (isBackTime && !isNextDay) {
+        formHelpers.formData[ForgotAttendVars.checkoutTime].value = null;
+        formHelpers.formData[ForgotAttendVars.checkinTime].value = null;
+      }
+    });
 
     return start != null && end != null && isDateGreater(start, end);
   }
