@@ -109,19 +109,20 @@ abstract class RForgotOvertimeQuery {
     query RequestForgotAttendanceOvertimeOne($id: ID!) {
       requestForgotAttendanceOvertimeOne(id: $id) {
         approvals(filter: { isActive: { is: true } }, sorting: []) {
-          comment
-          createdAt
-          createdBy
-          dateApproval
-          employee {
-            pegawaiNama
-          }
           id
-          isActive
+          comment
           level
           status
-          updatedAt
-          updatedBy
+          employee {
+            id
+            pegawaiNama
+            filePhoto {
+              pathUrl
+            }
+            jabatan {
+              jabatan_nama
+            }
+          }
         }
         cancellationReason
         checkinTime
@@ -171,6 +172,22 @@ abstract class RForgotOvertimeQuery {
         dateApproval
         employeeId
         forgotAttendanceOvertimeRequest {
+          approvals(filter: { isActive: { is: true } }, sorting: [{ field: level, direction: ASC }]) {
+            id
+            comment
+            level
+            status
+            employee {
+              id
+              pegawaiNama
+              filePhoto {
+                pathUrl
+              }
+              jabatan {
+                jabatan_nama
+              }
+            }
+          }
           cancellationReason
           checkinTime
           checkoutTime

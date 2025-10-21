@@ -117,9 +117,9 @@ class ForgotOvertimeDataController extends GetxController {
 
     if (status != null) {
       vars = {
-        'forgotAttendanceOvertimeRequest': {
-          'status': {'eq': status}
-        },
+        // 'forgotAttendanceOvertimeRequest': {
+        'status': {'eq': status}
+        // },
       };
     }
 

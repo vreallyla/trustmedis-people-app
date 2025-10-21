@@ -2,13 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
 import 'package:trustmedis_careezy/common/widgets/badge/badge_round_with_opts.dart';
+import 'package:trustmedis_careezy/common/widgets/bottom_sheets/bottom_sheet_comment_approver.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/card_approver_statuses.dart';
 import 'package:trustmedis_careezy/common/widgets/cards/card_row_detail_with_multiple_cols.dart';
 import 'package:trustmedis_careezy/common/widgets/cards/card_row_details.dart';
 import 'package:trustmedis_careezy/common/widgets/cards/card_with_head.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/models/card_approver_model.dart';
 import 'package:trustmedis_careezy/common/widgets/cards/models/card_row_detail_with_multiple_cols_model.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
 import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/forgot_overtime_vars.dart';
-import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/widgets/forgot_overtime_comment_bottom_sheet.dart';
 import 'package:trustmedis_careezy/styles/m_colors.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -28,6 +32,7 @@ class ForgotOvertimeDetails extends StatelessWidget {
     this.comment,
     this.division,
     this.subDivision,
+    this.approvers = const [],
   });
 
   final bool isLoading;
@@ -43,6 +48,7 @@ class ForgotOvertimeDetails extends StatelessWidget {
   final String? comment;
   final String? division;
   final String? subDivision;
+  final List<CardApproverModel> approvers;
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +63,15 @@ class ForgotOvertimeDetails extends StatelessWidget {
       enabled: isLoading,
       child: Column(
         children: [
+          if (isLoading || approvers.length > 1) ...[
+            CardApproverStatuses(
+              approvers: approvers,
+              isLoading: isLoading,
+            ),
+            MSpacingGap(
+              level: SpacingLevel.l2,
+            ),
+          ],
           // DATA DETAILS
           CardWithHead(
             titleBgGradients: headVariantBlue,
@@ -74,11 +89,18 @@ class ForgotOvertimeDetails extends StatelessWidget {
                                   DataListWithDateAndCategoryFilterVars
                                       .statusRowPending) ==
                               status;
+                      final bool isCanceled =
+                          DataListWithDateAndCategoryFilterVars.getStatusQuery(
+                                  DataListWithDateAndCategoryFilterVars
+                                      .statusRowCancel) ==
+                              status;
 
-                      if (isPending) return;
+                      if (isPending || (approvers.length > 1 && !isCanceled)) {
+                        return;
+                      }
 
                       Get.bottomSheet(
-                        ForgotOvertimeCommentBottomSheet(
+                        BottomSheetCommentApprover(
                           status:
                               DataListWithDateAndCategoryFilterVars.getLabel(
                             status ?? '',
