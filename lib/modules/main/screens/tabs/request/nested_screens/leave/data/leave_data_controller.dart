@@ -161,7 +161,7 @@ class LeaveDataController extends GetxController {
     final leave = request['leave'] ?? {};
 
     String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
-      request['status'],
+      dt['status'],
     );
     return DataListWithDateAndCategoryFilterRowModel(
       title: employee['pegawaiNama'] ?? 'Pegawai tidak diketahui',

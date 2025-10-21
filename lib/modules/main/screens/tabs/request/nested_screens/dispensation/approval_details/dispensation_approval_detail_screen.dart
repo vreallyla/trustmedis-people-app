@@ -32,8 +32,8 @@ class DispensationApprovalDetailScreen extends StatelessWidget {
                       c.onOpenForm(DispensationApprovalStatus.rejected),
                   textSubmit: 'Disetujui',
                   textBack: 'Ditolak',
-                  isBackDisabled: isCancelled && !c.isApproveable.value,
-                  isSubmitDisabled: isCancelled && !c.isApproveable.value,
+                  isBackDisabled: isCancelled || !c.isApproveable.value,
+                  isSubmitDisabled: isCancelled || !c.isApproveable.value,
                 );
         },
       ),

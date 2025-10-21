@@ -32,8 +32,8 @@ class ForgotOvertimeApprovalDetailScreen extends StatelessWidget {
                       c.onOpenForm(ForgotOvertimeApprovalStatus.rejected),
                   textSubmit: 'Disetujui',
                   textBack: 'Ditolak',
-                  isBackDisabled: isCancelled && !c.isApproveable.value,
-                  isSubmitDisabled: isCancelled && !c.isApproveable.value,
+                  isBackDisabled: isCancelled || !c.isApproveable.value,
+                  isSubmitDisabled: isCancelled || !c.isApproveable.value,
                 );
         },
       ),

@@ -155,7 +155,7 @@ class ForgotOvertimeDataController extends GetxController {
     final request = dt['forgotAttendanceOvertimeRequest'] ?? {};
     final employee = request['employee'] ?? {};
     String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
-      request['status'],
+      dt['status'],
     );
 
     return DataListWithDateAndCategoryFilterRowModel(

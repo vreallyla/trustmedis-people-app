@@ -178,7 +178,7 @@ class DispensationDataController extends GetxController {
     final employee = request['employee'] ?? {};
     final dispensation = request['dispensation'] ?? {};
     String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
-      request['status'],
+      dt['status'],
     );
     String? startDayDate = request['startDate'] == request['endDate'] ||
             request['startDate'] is! String

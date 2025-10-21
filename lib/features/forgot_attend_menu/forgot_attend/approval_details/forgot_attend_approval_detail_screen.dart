@@ -30,8 +30,8 @@ class ForgotAttendApprovalDetailScreen extends StatelessWidget {
                 onBack: () => c.onOpenForm(ForgotAttendApprovalStatus.rejected),
                 textSubmit: 'Disetujui',
                 textBack: 'Ditolak',
-                isBackDisabled: isCanceled && !c.isApproveable.value,
-                isSubmitDisabled: isCanceled && !c.isApproveable.value,
+                isBackDisabled: isCanceled || !c.isApproveable.value,
+                isSubmitDisabled: isCanceled || !c.isApproveable.value,
               );
       }),
       child: Obx(
