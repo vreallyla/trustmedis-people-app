@@ -162,7 +162,8 @@ class LeaveApprovalDetailController extends GetxController {
         "leaveApprovalId": int.parse(id),
         "status":
             DataListWithDateAndCategoryFilterVars.getStatusQuery(setStatus),
-        "comment": formHelpers.formData[LeaveVars.comment].value.text ?? '-',
+        "comment":
+            formHelpers.formData[LeaveVars.description].value.text ?? '-',
         "responsibleEmployeeId": employeIds != null && employeIds.isNotEmpty
             ? int.parse(employeIds.toString())
             : null,

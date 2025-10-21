@@ -75,6 +75,7 @@ class LeaveNewController extends GetxController {
 
   @override
   void onReady() {
+    formHelpers.reset();
     formHelpers.formData[LeaveVars.countDate].value =
         TextEditingController(text: '0 Hari');
     super.onReady();
@@ -138,6 +139,8 @@ class LeaveNewController extends GetxController {
 
     if (fetch['__typename'] != 'MasterLeave') return;
 
+    Future.delayed(const Duration(milliseconds: 250));
+
     if (fetch['balance'] == 0) {
       leaveBalance.value = -1;
     } else if (fetch['employeeBalances'] is List &&
@@ -164,12 +167,14 @@ class LeaveNewController extends GetxController {
         secondDate != null &&
         firstDate.isAfter(secondDate));
 
-    if (!resp && startDate != null && endDate != null) {
-      setCountReqDays();
-    } else {
-      formHelpers.formData[LeaveVars.countDate].value =
-          TextEditingController(text: '0 Hari');
-    }
+    Future.delayed(const Duration(milliseconds: 250), () {
+      if (!resp && startDate != null && endDate != null) {
+        setCountReqDays();
+      } else {
+        formHelpers.formData[LeaveVars.countDate].value =
+            TextEditingController(text: '0 Hari');
+      }
+    });
 
     return resp;
   }
