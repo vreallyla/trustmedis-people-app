@@ -117,9 +117,9 @@ class ForgotAttendDataController extends GetxController {
 
     if (status != null) {
       vars = {
-        'forgotAttendanceRequest': {
+        // 'forgotAttendanceRequest': {
           'status': {'eq': status}
-        }
+        // }
       };
     }
 
