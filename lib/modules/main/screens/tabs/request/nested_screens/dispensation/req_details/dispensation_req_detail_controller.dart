@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/constants/assets.dart';
 import 'package:trustmedis_careezy/common/constants/keys.dart';
+import 'package:trustmedis_careezy/common/constants/loading_keys.dart';
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
 import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
@@ -14,10 +15,10 @@ import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/bottom_sheets/bottom_sheet_form_textarea.dart';
 import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/data/dispensation_data_controller.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/dispensation_vars.dart';
-import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/req_details/widgets/dispensation_cancel_form_bottom_sheet.dart';
 
 class DispensationReqDetailController extends GetxController {
   final loading = true.obs;
@@ -37,7 +38,6 @@ class DispensationReqDetailController extends GetxController {
 
   final dataC = Get.find<DispensationDataController>();
 
-
   final details = <String, dynamic>{}.obs;
   final comment = '-'.obs;
   final employeeDetails = <String, dynamic>{}.obs;
@@ -56,7 +56,7 @@ class DispensationReqDetailController extends GetxController {
     super.onInit();
 
     getDetails();
-    runInterval();
+    // runInterval();
   }
 
   @override
@@ -120,14 +120,19 @@ class DispensationReqDetailController extends GetxController {
     if (details[DispensationVars.status] != 'PENDING') return;
     if (dateInterval != null) dateInterval!.cancel();
     await Get.toNamed(RouteKeys().dispensationEdit.replaceAll(':id', id ?? ''));
-    runInterval();
+    // runInterval();
   }
 
   void onOpenCancelFormBottomSheet() {
     formHelpers.formData[DispensationVars.cancellationReason].value.text = '';
 
     Get.bottomSheet(
-      const DispensationCancelFormBottomSheet(),
+      BottomSheetFormTextArea(
+        labelReason: 'Pembatalan',
+        onSubmit: onCancel,
+        controller: formHelpers.getTextController(DispensationVars.description),
+        formHelpers: formHelpers,
+      ),
       isScrollControlled: true,
     );
   }
@@ -143,6 +148,7 @@ class DispensationReqDetailController extends GetxController {
     try {
       final fetch = await gql.run(
         RDispensationQuery.cancelReq,
+        loadingKey: LoadingKeys.global,
         showError: false,
         isMutate: true,
         variables: {

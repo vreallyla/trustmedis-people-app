@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
 import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_submit_form.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/models/card_approver_model.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/approval_details/dispensation_approval_detail_controller.dart';
 
@@ -31,8 +32,8 @@ class DispensationApprovalDetailScreen extends StatelessWidget {
                       c.onOpenForm(DispensationApprovalStatus.rejected),
                   textSubmit: 'Disetujui',
                   textBack: 'Ditolak',
-                  isBackDisabled: isCancelled,
-                  isSubmitDisabled: isCancelled,
+                  isBackDisabled: isCancelled && !c.isApproveable.value,
+                  isSubmitDisabled: isCancelled && !c.isApproveable.value,
                 );
         },
       ),
@@ -82,7 +83,19 @@ class DispensationApprovalDetailScreen extends StatelessWidget {
               endDate: kEndDate,
               startHour: c.DispensationDetails[DispensationVars.startHour],
               endHour: c.DispensationDetails[DispensationVars.endHour],
-              type: kType);
+              type: kType,
+              approvers: (c.DispensationDetails['approvals'] ?? [])
+                  .map<CardApproverModel>((e) {
+                final emp = e['employee'] ?? {};
+                final pos = emp?['jabatan']?['jabatan_nama'];
+                return CardApproverModel(
+                  name: emp['pegawaiNama'] ?? 'Nama Kosong',
+                  position: pos ?? 'Posisi Kosong',
+                  status: CardApproverModel.setStatus(e['status'] ?? ''),
+                  description: e[DispensationVars.comment] ?? '',
+                  imageUrl: emp?['filePhoto']?['pathUrl'],
+                );
+              }).toList());
         },
       ),
     );

@@ -3,10 +3,9 @@ import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/widgets/buttons/button_primary.dart';
 import 'package:trustmedis_careezy/common/widgets/forms/input_textarea.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/bottom_sheet_canvas.dart';
-import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/dispensation_vars.dart';
 
-class DispensationCommentBottomSheet extends StatelessWidget {
-  const DispensationCommentBottomSheet(
+class BottomSheetCommentApprover extends StatelessWidget {
+  const BottomSheetCommentApprover(
       {super.key, this.comment, required this.status});
 
   final String? comment;
@@ -16,10 +15,10 @@ class DispensationCommentBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = TextEditingController(text: comment);
 
-    final kDesc = DispensationVars.description;
+    final kDesc = 'Deskripsi';
 
     return ButtomSheetCavas(
-        title: status,
+        title: 'Alasan $status',
         height: 192,
         child: Column(
           children: [
@@ -29,7 +28,7 @@ class DispensationCommentBottomSheet extends StatelessWidget {
               height: 126,
               child: InputTextArea(
                 controller: c,
-                label: DispensationLabel.description,
+                label: 'Deskripsi',
                 isSmall: true,
                 name: kDesc,
                 placeholder: 'Isi deskripsi sebagai catatan',

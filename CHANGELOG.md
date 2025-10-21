@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 
 - Pengajuan Tukar Shift [20161](https://redmine.trustmedis.net/issues/20161)
 - Persetujuan Tukar Shift [20163](https://redmine.trustmedis.net/issues/20163)
+- [Dispensasi] - Fitur Dinamis Multilayer Approval – Query, Mutation, dan UI Handler (Requester & Approver) [20429](https://redmine.trustmedis.net/issues/20429)
 
 ### Changed
 
