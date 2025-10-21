@@ -13,8 +13,8 @@ import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/widgets/bottom_sheets/bottom_sheet_form_textarea.dart';
 import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
-import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/approval_details/widgets/forgot_attend_approval_form_bottom_sheet.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/data/forgot_attend_data_controller.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/forgot_attend_vars.dart';
 import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
@@ -24,6 +24,7 @@ enum ForgotAttendApprovalStatus { approved, rejected }
 class ForgotAttendApprovalDetailController extends GetxController {
   final loading = true.obs;
   final isConfirmed = false.obs;
+  final isApproveable = false.obs;
 
   final dataC = Get.find<ForgotAttendDataController>();
 
@@ -56,7 +57,7 @@ class ForgotAttendApprovalDetailController extends GetxController {
     super.onInit();
 
     getDetails();
-    runInterval();
+    // runInterval();
   }
 
   @override
@@ -94,10 +95,16 @@ class ForgotAttendApprovalDetailController extends GetxController {
     }
 
     Logger().info(fetch);
-
-    approvalDetails.value = (fetch['approvals'] ?? []).toList();
-    details.value = fetch;
     forgotAttendDetails.value = fetch['forgotAttendanceRequest'] ?? {};
+
+    approvalDetails.value = forgotAttendDetails['approvals'] ?? [];
+    final aprroveIndex =
+        approvalDetails.indexWhere((e) => e['id']?.toString() == id);
+
+    isApproveable.value = approvalDetails.length == 1 ||
+        approvalDetails[aprroveIndex - 1]['status'] == 'APPROVED';
+
+    details.value = fetch;
     employeeDetails.value =
         (fetch['forgotAttendanceRequest'] ?? {})['employee'] ?? {};
 
@@ -113,7 +120,14 @@ class ForgotAttendApprovalDetailController extends GetxController {
   void onOpenForm(ForgotAttendApprovalStatus status) {
     formHelpers.reset();
     Get.bottomSheet(
-      ForgotAttendApprovalDetailFormBottomSheet(status: status),
+      BottomSheetFormTextArea(
+        labelReason: status == ForgotAttendApprovalStatus.approved
+            ? 'Disetujui'
+            : 'Ditolak',
+        onSubmit: () => onSubmit(status),
+        controller: formHelpers.getTextController(ForgotAttendVars.description),
+        formHelpers: formHelpers,
+      ),
       isScrollControlled: true,
     );
   }

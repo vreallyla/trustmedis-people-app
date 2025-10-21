@@ -13,11 +13,10 @@ import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/bottom_sheets/bottom_sheet_form_textarea.dart';
 import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/data/forgot_attend_data_controller.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/forgot_attend_vars.dart';
-import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_attend/req_details/widgets/forgot_attend_cancel_form_bottom_sheet.dart';
-
 
 class ForgotAttendReqDetailController extends GetxController {
   final loading = true.obs;
@@ -53,7 +52,7 @@ class ForgotAttendReqDetailController extends GetxController {
     super.onInit();
 
     getDetails();
-    runInterval();
+    // runInterval();
   }
 
   @override
@@ -116,14 +115,19 @@ class ForgotAttendReqDetailController extends GetxController {
 
     if (dateInterval != null) dateInterval!.cancel();
     await Get.toNamed(RouteKeys().forgotAttendEdit.replaceAll(':id', id ?? ''));
-    runInterval();
+    // runInterval();
   }
 
   void onOpenCancelFormBottomSheet() async {
     formHelpers.formData[ForgotAttendVars.cancellationReason].value.text = '';
 
     Get.bottomSheet(
-      const ForgotAttendCancelFormBottomSheet(),
+      BottomSheetFormTextArea(
+        labelReason: 'Pembatalan',
+        onSubmit: onCancel,
+        controller: formHelpers.getTextController(ForgotAttendVars.description),
+        formHelpers: formHelpers,
+      ),
       isScrollControlled: true,
     );
   }

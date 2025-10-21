@@ -116,13 +116,21 @@ abstract class RForgotAttendQuery {
           filter: { isActive: { is: true } }
           sorting: [{ field: level, direction: ASC }]
         ) {
-          id
+            id
+          comment
+          level
+          status
           employee {
+            id
             pegawaiNama
             pegawaiNomor
+            filePhoto {
+              pathUrl
+            }
+            jabatan {
+              jabatan_nama
+            }
           }
-          comment
-          status
         }
         cancellationReason
         checkinTime
@@ -161,6 +169,22 @@ abstract class RForgotAttendQuery {
         createdBy
         dateApproval
         forgotAttendanceRequest {
+          approvals(filter: { isActive: { is: true } }, sorting: [{ field: level, direction: ASC }]) {
+            id
+            comment
+            level
+            status
+            employee {
+              id
+              pegawaiNama
+              filePhoto {
+                pathUrl
+              }
+              jabatan {
+                jabatan_nama
+              }
+            }
+          }
           cancellationReason
           checkinTime
           checkoutTime
