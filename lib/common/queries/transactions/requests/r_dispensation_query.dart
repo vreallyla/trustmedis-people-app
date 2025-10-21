@@ -105,8 +105,21 @@ abstract class RDispensationQuery {
   static String reqOne = r"""
     query RequestDispensationOne($id: ID!) {
       requestDispensationOne(id: $id) {
-        approvals(filter: { isActive: { is: true } }, sorting: []) {
+        approvals(filter: { isActive: { is: true } }, sorting: [{ field: level, direction: ASC }]) {
+          id
           comment
+          level
+          status
+          employee {
+            id
+            pegawaiNama
+            filePhoto {
+              pathUrl
+            }
+            jabatan {
+              jabatan_nama
+            }
+          }
         }
         cancellationReason
         createdAt
@@ -137,7 +150,6 @@ abstract class RDispensationQuery {
     }
   """;
 
-
   static String approvalOne = r"""
     query ApprovalDispensationOne($id: ID!) {
       approvalDispensationOne(id: $id) {
@@ -165,7 +177,22 @@ abstract class RDispensationQuery {
               name
             }
           }
-
+          approvals(filter: { isActive: { is: true } }, sorting: [{ field: level, direction: ASC }]) {
+            id
+            comment
+            level
+            status
+            employee {
+              id
+              pegawaiNama
+              filePhoto {
+                pathUrl
+              }
+              jabatan {
+                jabatan_nama
+              }
+            }
+          }
           endHour
           id
           isActive

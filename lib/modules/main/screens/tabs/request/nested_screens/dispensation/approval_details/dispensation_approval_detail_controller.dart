@@ -12,8 +12,8 @@ import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/widgets/bottom_sheets/bottom_sheet_form_textarea.dart';
 import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
-import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/approval_details/widgets/dispensation_approval_form_bottom_sheet.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/data/dispensation_data_controller.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/dispensation_vars.dart';
 import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
@@ -23,6 +23,7 @@ enum DispensationApprovalStatus { approved, rejected }
 class DispensationApprovalDetailController extends GetxController {
   final loading = true.obs;
   final isConfirmed = false.obs;
+  final isApproveable = false.obs;
 
   final dataC = Get.find<DispensationDataController>();
 
@@ -37,7 +38,6 @@ class DispensationApprovalDetailController extends GetxController {
 
   // Dialog message controller instance
   final dialogC = Get.find<DialogMessageConttroler>();
-
 
   final details = <String, dynamic>{}.obs;
   // ignore: non_constant_identifier_names
@@ -55,7 +55,7 @@ class DispensationApprovalDetailController extends GetxController {
     super.onInit();
 
     getDetails();
-    runInterval();
+    // runInterval();
   }
 
   @override
@@ -82,8 +82,11 @@ class DispensationApprovalDetailController extends GetxController {
       return;
     }
 
-    final fetch =
-        await gql.run(RDispensationQuery.approvalOne, variables: {'id': id});
+    final fetch = await gql.run(
+      RDispensationQuery.approvalOne,
+      variables: {'id': id},
+      showQuery: true,
+    );
 
     if (fetch is! Map || fetch == null || fetch.keys.isEmpty) return;
 
@@ -94,9 +97,15 @@ class DispensationApprovalDetailController extends GetxController {
 
     Logger().info(fetch);
 
-    approvalDetails.value = [];
-    details.value = fetch;
     DispensationDetails.value = fetch['dispensationRequest'] ?? {};
+
+    approvalDetails.value = DispensationDetails['approvals'] ?? [];
+    final aprroveIndex =
+        approvalDetails.indexWhere((e) => e['id']?.toString() == id);
+
+    isApproveable.value = approvalDetails.length == 1 ||
+        approvalDetails[aprroveIndex - 1]['status'] == 'APPROVED';
+    details.value = fetch;
     employeeDetails.value =
         (fetch['dispensationRequest'] ?? {})['employee'] ?? {};
 
@@ -107,14 +116,6 @@ class DispensationApprovalDetailController extends GetxController {
     }
 
     if (withLoading) loading.value = false;
-  }
-
-  void onOpenForm(DispensationApprovalStatus status) {
-    formHelpers.reset();
-    Get.bottomSheet(
-      DispensationApprovalDetailFormBottomSheet(status: status),
-      isScrollControlled: true,
-    );
   }
 
   void onSubmit(DispensationApprovalStatus status) async {
@@ -166,5 +167,21 @@ class DispensationApprovalDetailController extends GetxController {
       message: 'Pengajuan dispensasi karyawan berhasil dikonfirmasi.',
       typeMsg: DialogMessageType.success,
     ));
+  }
+
+  void onOpenForm(DispensationApprovalStatus status) {
+    formHelpers.reset();
+
+    Get.bottomSheet(
+      BottomSheetFormTextArea(
+        labelReason: status == DispensationApprovalStatus.approved
+            ? 'Disetujui'
+            : 'Ditolak',
+        onSubmit: () => onSubmit(status),
+        controller: formHelpers.getTextController(DispensationVars.description),
+        formHelpers: formHelpers,
+      ),
+      isScrollControlled: true,
+    );
   }
 }

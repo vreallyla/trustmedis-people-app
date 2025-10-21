@@ -2,11 +2,11 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
 import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_submit_form.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/models/card_approver_model.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/req_details/dispensation_req_detail_controller.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/dispensation_vars.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/widgets/dispensation_details.dart';
-
 
 class DispensationReqDetailScreen extends StatelessWidget {
   const DispensationReqDetailScreen({super.key});
@@ -81,7 +81,19 @@ class DispensationReqDetailScreen extends StatelessWidget {
               endHour: c.details[DispensationVars.endHour],
               startDate: kStartDate,
               endDate: kEndDate,
-              type: kType);
+              type: kType,
+              approvers:
+                  (c.details['approvals'] ?? []).map<CardApproverModel>((e) {
+                final emp = e['employee'] ?? {};
+                final pos = emp['jabatan']?['jabatan_nama'];
+                return CardApproverModel(
+                  name: emp[DispensationVars.employeeName] ?? 'Nama Kosong',
+                  position: pos ?? 'Posisi Kosong',
+                  status: CardApproverModel.setStatus(e['status'] ?? ''),
+                  description: e[DispensationVars.comment] ?? '',
+                  imageUrl: emp?['filePhoto']?['pathUrl'],
+                );
+              }).toList());
         }));
   }
 }

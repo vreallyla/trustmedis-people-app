@@ -152,6 +152,8 @@ abstract class Assets {
 
   static String noData = 'assets/no-data.png';
   static String noImage = 'assets/no-image.jpg';
+  static String userPlaceHolder = 'assets/user-placeholder.jpg';
+
 
   // screen info
   static String infoNoData = 'assets/icons/screen-info-no-data.svg';

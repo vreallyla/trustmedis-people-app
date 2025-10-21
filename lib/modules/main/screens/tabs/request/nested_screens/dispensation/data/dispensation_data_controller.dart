@@ -135,9 +135,9 @@ class DispensationDataController extends GetxController {
 
     if (status != null) {
       vars = {
-        'dispensationRequest': {
+        // 'dispensationRequest': {
           'status': {'eq': status}
-        },
+        // },
       };
     }
 
