@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
 import 'package:trustmedis_careezy/common/widgets/badge/badge_round_with_opts.dart';
+import 'package:trustmedis_careezy/common/widgets/bottom_sheets/bottom_sheet_comment_approver.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/card_approver_statuses.dart';
 import 'package:trustmedis_careezy/common/widgets/cards/card_row_details.dart';
 import 'package:trustmedis_careezy/common/widgets/cards/card_with_head.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/models/card_approver_model.dart';
 import 'package:trustmedis_careezy/common/widgets/dialogs/m_dialog_image_zoom.dart';
 import 'package:trustmedis_careezy/common/widgets/forms/files/input_files_model.dart';
 import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
@@ -12,7 +15,6 @@ import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
 import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
 import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
-import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/widgets/leave_comment_bottom_sheet.dart';
 import 'package:trustmedis_careezy/styles/m_colors.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -32,6 +34,7 @@ class LeaveDetails extends StatelessWidget {
     this.subDivisionName,
     this.fileImage,
     this.cardOthers = const [],
+    this.approvers = const [],
   });
 
   final bool isLoading;
@@ -47,6 +50,7 @@ class LeaveDetails extends StatelessWidget {
   final String? subDivisionName;
   final InputFilesModel? fileImage;
   final List<Widget>? cardOthers;
+  final List<CardApproverModel> approvers;
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +58,15 @@ class LeaveDetails extends StatelessWidget {
       enabled: isLoading,
       child: Column(
         children: [
+          if (isLoading || approvers.length > 1) ...[
+            CardApproverStatuses(
+              approvers: approvers,
+              isLoading: isLoading,
+            ),
+            MSpacingGap(
+              level: SpacingLevel.l2,
+            ),
+          ],
           // DATA DETAILS
           CardWithHead(
             titleBgGradients: headVariantBlue,
@@ -72,10 +85,18 @@ class LeaveDetails extends StatelessWidget {
                                       .statusRowPending) ==
                               status;
 
-                      if (isPending) return;
+                       final bool isCanceled =
+                          DataListWithDateAndCategoryFilterVars.getStatusQuery(
+                                  DataListWithDateAndCategoryFilterVars
+                                      .statusRowCancel) ==
+                              status;
+
+                      if (isPending || (approvers.length > 1 && !isCanceled)) {
+                        return;
+                      }
 
                       Get.bottomSheet(
-                        LeaveCommentBottomSheet(
+                        BottomSheetCommentApprover(
                           status:
                               DataListWithDateAndCategoryFilterVars.getLabel(
                             status ?? '',

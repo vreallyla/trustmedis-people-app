@@ -14,9 +14,9 @@ import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/widgets/bottom_sheets/bottom_sheet_form_textarea.dart';
 import 'package:trustmedis_careezy/common/widgets/forms/combobox/models/combobox_model.dart';
 import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
-import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/approval_details/widgets/leave_approval_form_bottom_sheet.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/data/leave_data_controller.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
 import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
@@ -26,6 +26,7 @@ enum LeaveApprovalStatus { approved, rejected }
 class LeaveApprovalDetailController extends GetxController {
   final loading = true.obs;
   final isConfirmed = false.obs;
+  final isApproveable = false.obs;
 
   final dataC = Get.find<LeaveDataController>();
 
@@ -62,7 +63,7 @@ class LeaveApprovalDetailController extends GetxController {
     super.onInit();
 
     getDetails();
-    runInterval();
+    // runInterval();
   }
 
   @override
@@ -100,10 +101,15 @@ class LeaveApprovalDetailController extends GetxController {
     }
 
     Logger().info(fetch);
-
-    approvalDetails.value = [];
-    details.value = fetch;
     LeaveDetails.value = fetch['leaveRequest'] ?? {};
+
+    approvalDetails.value = LeaveDetails['approvals'] ?? [];
+    final aprroveIndex =
+        approvalDetails.indexWhere((e) => e['id']?.toString() == id);
+
+    isApproveable.value = approvalDetails.length == 1 ||
+        approvalDetails[aprroveIndex - 1]['status'] == 'APPROVED';
+    details.value = fetch;
     employeeDetails.value = (fetch['leaveRequest'] ?? {})['employee'] ?? {};
 
     if (fetch['status'] is String) {
@@ -119,7 +125,13 @@ class LeaveApprovalDetailController extends GetxController {
     formHelpers.formData[LeaveVars.comment].value.text = '';
 
     Get.bottomSheet(
-      LeaveApprovalDetailFormBottomSheet(status: status),
+      BottomSheetFormTextArea(
+        labelReason:
+            status == LeaveApprovalStatus.approved ? 'Disetujui' : 'Ditolak',
+        onSubmit: () => onSubmit(status),
+        controller: formHelpers.getTextController(LeaveVars.description),
+        formHelpers: formHelpers,
+      ),
       isScrollControlled: true,
     );
   }
