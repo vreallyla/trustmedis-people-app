@@ -156,7 +156,7 @@ class ForgotAttendDataController extends GetxController {
     final employee = request['employee'] ?? {};
 
     String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
-      request['status'],
+      dt['status'],
     );
 
     return DataListWithDateAndCategoryFilterRowModel(

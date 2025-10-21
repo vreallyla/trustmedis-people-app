@@ -108,6 +108,7 @@ class LeaveApprovalDetailController extends GetxController {
         approvalDetails.indexWhere((e) => e['id']?.toString() == id);
 
     isApproveable.value = approvalDetails.length == 1 ||
+        aprroveIndex == 0 ||
         approvalDetails[aprroveIndex - 1]['status'] == 'APPROVED';
     details.value = fetch;
     employeeDetails.value = (fetch['leaveRequest'] ?? {})['employee'] ?? {};
