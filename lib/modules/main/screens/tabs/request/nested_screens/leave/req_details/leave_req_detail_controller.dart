@@ -15,10 +15,10 @@ import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/widgets/bottom_sheets/bottom_sheet_form_textarea.dart';
 import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/data/leave_data_controller.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
-import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/req_details/widgets/leave_cancel_form_bottom_sheet.dart';
 
 
 class LeaveReqDetailController extends GetxController {
@@ -57,7 +57,7 @@ class LeaveReqDetailController extends GetxController {
     super.onInit();
 
     getDetails();
-    runInterval();
+    // runInterval();
   }
 
   @override
@@ -126,14 +126,19 @@ class LeaveReqDetailController extends GetxController {
   void onEdit() async {
     if (dateInterval != null) dateInterval!.cancel();
     await Get.toNamed(RouteKeys().leaveEdit.replaceAll(':id', id ?? ''));
-    runInterval();
+    // runInterval();
   }
 
   void onOpenCancelFormBottomSheet() {
     formHelpers.formData[LeaveVars.cancellationReason].value.text = '';
 
     Get.bottomSheet(
-      const LeaveCancelFormBottomSheet(),
+       BottomSheetFormTextArea(
+        labelReason: 'Pembatalan',
+        onSubmit: onCancel,
+        controller: formHelpers.getTextController(LeaveVars.description),
+        formHelpers: formHelpers,
+      ),
       isScrollControlled: true,
     );
   }

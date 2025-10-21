@@ -121,9 +121,9 @@ class LeaveDataController extends GetxController {
 
     if (status != null) {
       vars = {
-        'leaveRequest': {
-          'status': {'eq': status}
-        },
+        // 'leaveRequest': {
+        'status': {'eq': status}
+        // },
       };
     }
 

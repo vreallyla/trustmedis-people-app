@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_submit_form.dart';
 import 'package:trustmedis_careezy/common/widgets/cards/card_row_details.dart';
 import 'package:trustmedis_careezy/common/widgets/cards/card_with_head.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/models/card_approver_model.dart';
 import 'package:trustmedis_careezy/common/widgets/forms/combobox/input_combobox.dart';
 import 'package:trustmedis_careezy/common/widgets/forms/combobox/models/combobox_model.dart';
 import 'package:trustmedis_careezy/common/widgets/forms/files/input_files_model.dart';
@@ -37,8 +38,8 @@ class LeaveApprovalDetailScreen extends StatelessWidget {
                 onBack: () => c.onOpenForm(LeaveApprovalStatus.rejected),
                 textSubmit: 'Disetujui',
                 textBack: 'Ditolak',
-                isBackDisabled: isCancelled,
-                isSubmitDisabled: isCancelled,
+                isBackDisabled: isCancelled && !c.isApproveable.value,
+                isSubmitDisabled: isCancelled && !c.isApproveable.value,
               );
       }),
       child: Obx(
@@ -68,7 +69,20 @@ class LeaveApprovalDetailScreen extends StatelessWidget {
                     label:
                         "${c.LeaveDetails['file']['originalName']}.${c.LeaveDetails['file']['extension']}",
                     url: c.LeaveDetails['file']['pathUrl'],
-                    value: c.LeaveDetails['file']['id']),
+                    value: c.LeaveDetails['file']['id'],
+                  ),
+            approvers:
+                (c.LeaveDetails['approvals'] ?? []).map<CardApproverModel>((e) {
+              final emp = e['employee'] ?? {};
+              final pos = emp?['jabatan']?['jabatan_nama'];
+              return CardApproverModel(
+                name: emp['pegawaiNama'] ?? 'Nama Kosong',
+                position: pos ?? 'Posisi Kosong',
+                status: CardApproverModel.setStatus(e['status'] ?? ''),
+                description: e[LeaveVars.comment] ?? '',
+                imageUrl: emp?['filePhoto']?['pathUrl'],
+              );
+            }).toList(),
             cardOthers: [
               if (!isCancelled)
                 CardWithHead(

@@ -118,9 +118,20 @@ abstract class RLeaveQuery {
         cancellationReason
         actualTotalDays
         approvals(filter: { isActive: { is: true } }, sorting: []) {
-          comment
-          dateApproval
           id
+          comment
+          level
+          status
+          employee {
+            id
+            pegawaiNama
+            filePhoto {
+              pathUrl
+            }
+            jabatan {
+              jabatan_nama
+            }
+          }
         }
         createdAt
         createdBy
@@ -181,6 +192,22 @@ abstract class RLeaveQuery {
         id
         isActive
         leaveRequest {
+          approvals(filter: { isActive: { is: true } }, sorting: [{ field: level, direction: ASC }]) {
+            id
+            comment
+            level
+            status
+            employee {
+              id
+              pegawaiNama
+              filePhoto {
+                pathUrl
+              }
+              jabatan {
+                jabatan_nama
+              }
+            }
+          }
           actualTotalDays
           cancellationReason
           createdAt
