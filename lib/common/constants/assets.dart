@@ -14,7 +14,6 @@ abstract class Assets {
   static String iconPin = 'assets/icons/pin.svg';
   static String iconPinRed = 'assets/icons/pin-red.svg';
   static String iconPinWhite = 'assets/icons/pin-white.svg';
-  static String iconPlus = 'assets/icons/plus.svg';
   static String iconPlusBlack = 'assets/icons/plus-black.svg';
   static String iconprofileBlue = 'assets/icons/profile-blue.svg';
   static String iconSearch = 'assets/icons/search.svg';
@@ -25,11 +24,9 @@ abstract class Assets {
   static String iconPassword = 'assets/icons/icon-password.svg';
   static String iconPasswordError = 'assets/icons/icon-password-error.svg';
   static String iconUser = 'assets/icons/icon-user.svg';
-  static String iconUserStaff = 'assets/icons/icon-user-staff.svg';
   static String iconUserError = 'assets/icons/icon-user-error.svg';
   static String iconBranch = 'assets/icons/icon-branch.svg';
   static String iconBranchError = 'assets/icons/icon-branch-error.svg';
-  static String iconPhone = 'assets/icons/icon-phone.svg';
   static String iconTimesMini = 'assets/icons/icon-times.svg';
   static String iconCheckMini = 'assets/icons/icon-check.svg';
   static String iconCheckWhiteMini = 'assets/icons/icon-check-white.svg';
@@ -56,7 +53,6 @@ abstract class Assets {
   static String logo1 = 'assets/logo-1.png';
   static String splashColors = 'assets/splash-colors.png';
   static String splashColors2 = 'assets/splash-colors-2.png';
-  static String logoColorfull = 'assets/logo-colorfull.svg';
 
   // card
   static String cardFileCheck = 'assets/icons/card-file-check.svg';
@@ -66,9 +62,6 @@ abstract class Assets {
   static String inputDateSuffix = 'assets/icons/input-date.svg';
   static String inputTimeSuffix = 'assets/icons/input-time.svg';
 
-// badges
-  static String badgeSuccess = 'assets/badge-success.svg';
-  static String badgeDanger = 'assets/badge-danger.svg';
 
 // status
   static String iconStatusCheck = 'assets/icons/status-check.svg';
@@ -89,10 +82,8 @@ abstract class Assets {
   static String menuDispensasi = "assets/icons/menu_dispensasi.svg";
   static String menuGantiShift = "assets/icons/menu_ganti_shift.svg";
   static String menuLembur = "assets/icons/menu_lembur.svg";
-  static String menuDinasLuar = "assets/icons/menu_dinas_luar.svg";
   static String menuCuti = "assets/icons/menu_cuti.svg";
   static String menuLupaAbsen = "assets/icons/menu_lupa_absensi.svg";
-  static String menuLainnya = "assets/icons/menu_lainnya.svg";
   static String menuActivityLog = "assets/icons/menu_activity_log.svg";
 
   // menu shortcut
@@ -110,13 +101,11 @@ abstract class Assets {
 
   // profile menu
   static String profileMenuProfile = 'assets/icons/profile-profile.svg';
-  static String profileMenuMedical = 'assets/icons/profile-medical.svg';
   static String profileMenuHelp = 'assets/icons/profile-help.svg';
   static String profileMenuLogout = 'assets/icons/profile-logout.svg';
   static String profileMenuSetting = 'assets/icons/profile-gear.svg';
 
   // approval menu
-  static String approvalAcceptShift = 'assets/icons/approval-accept-shift.svg';
   static String approvalMenuPermission = 'assets/icons/approval-permission.svg';
   static String approvalMenuLeave = 'assets/icons/approval-leave.svg';
   static String approvalOvertime = 'assets/icons/approval-overtime.svg';
@@ -133,22 +122,16 @@ abstract class Assets {
   static String dialogOtpResend = 'assets/icons/dialog-otp-resend.svg';
 
 // toast icon
-  static String toastInfo = 'assets/icons/toast-info.svg';
   static String toastInfo2 = 'assets/icons/toast-info-2.svg';
   static String toastInfo3 = 'assets/icons/toast-info-3.svg';
-  static String toastPrimary = 'assets/icons/toast-primary.svg';
   static String toastPrimary2 = 'assets/icons/toast-primary-2.svg';
-  static String toastSuccess = 'assets/icons/toast-success.svg';
   static String toastSuccess2 = 'assets/icons/toast-success-2.svg';
-  static String toastError = 'assets/icons/toast-time.svg';
   static String toastError2 = 'assets/icons/toast-time-2.svg';
-  static String toastWarning = 'assets/icons/toast-warning.svg';
   static String toastWarning2 = 'assets/icons/toast-warning-2.svg';
   static String cirqlWhite = 'assets/icons/cirql-white.svg';
 
   // ava mockup
   static String mockupAva = 'assets/mockups/ava.jpeg';
-  static String mockupPP = 'assets/mockups/pp.png';
 
   static String noData = 'assets/no-data.png';
   static String noImage = 'assets/no-image.jpg';
@@ -164,12 +147,10 @@ abstract class Assets {
   static String infoNoDataLeave = 'assets/icons/screen-info-no-data-leave.svg';
 
   // transaction icon
-  static String transDispensation = 'assets/icons/trans-dispensation.svg';
   static String transLeave = 'assets/icons/trans-leave.svg';
   static String infoNoDataForgotPassword =
       'assets/icons/screen-info-no-data-forgot-attend.svg';
 
-  static String splashLine = 'assets/splash-line.svg';
   static String splashLine1 = 'assets/splash-line-1.svg';
 
   static String passwordHide = 'assets/icons/password-hide.svg';
@@ -178,7 +159,6 @@ abstract class Assets {
   // onboarding
   static String onboarding1 = 'assets/onboarding/onboarding-1.svg';
   static String onboarding2 = 'assets/onboarding/onboarding-2.svg';
-  static String onboarding3 = 'assets/onboarding/onboarding-3.svg';
 
   // onboarding
   static String overlaySplash = 'assets/overlays/overlay-splash.png';
@@ -197,6 +177,4 @@ abstract class Assets {
       'assets/icons/error_server_no_reached.png';
   static String errorNotFound = 'assets/icons/error_not_found.png';
 
-  // notification
-  static String notifOvertimeAcc = 'assets/icons/icon-notif-colorful.svg';
 }

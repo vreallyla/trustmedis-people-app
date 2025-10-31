@@ -161,7 +161,7 @@ class _InputTextState extends State<InputText> {
     if (widget.min != null) {
       rules = {
         ...rules,
-        ValidateRuleType.min: widget.rules.contains(widget.maxDecimal != null)
+        ValidateRuleType.min: widget.maxDecimal != null
             ? widget.min!.toDouble()
             : widget.min!.toInt(),
       };
@@ -170,7 +170,7 @@ class _InputTextState extends State<InputText> {
     if (widget.max != null) {
       rules = {
         ...rules,
-        ValidateRuleType.max: widget.rules.contains(widget.maxDecimal != null)
+        ValidateRuleType.max: widget.maxDecimal != null
             ? widget.max!.toDouble()
             : widget.max!.toInt(),
       };

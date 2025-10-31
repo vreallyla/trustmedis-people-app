@@ -68,7 +68,6 @@ class _InputTimeState extends State<InputTime> {
       initValidate();
     }
 
-    // TODO: implement didUpdateWidget
     super.didUpdateWidget(oldWidget);
   }
 

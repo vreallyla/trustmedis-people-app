@@ -20,7 +20,7 @@ class CardApproverModel {
     this.description,
   });
 
-  static setStatus(String status) {
+  static CardApproverStatus setStatus(String status) {
     switch (status.toLowerCase()) {
       case 'approved':
         return CardApproverStatus.approved;

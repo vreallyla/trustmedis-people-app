@@ -59,12 +59,6 @@ class ShiftSwitchDetails extends StatelessWidget {
                   label: ShiftSwitchLabel.status,
                   child: InkWell(
                     onTap: () {
-                      print([
-                        DataListWithDateAndCategoryFilterVars.getStatusQuery(
-                            DataListWithDateAndCategoryFilterVars
-                                .statusRowPending),
-                        status
-                      ]);
                       final bool isPending =
                           DataListWithDateAndCategoryFilterVars.getStatusQuery(
                                   DataListWithDateAndCategoryFilterVars

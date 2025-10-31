@@ -119,13 +119,11 @@ class MainController extends GetxController {
         .toList();
   }
 
-  // TODO:: OPEN ACCESS ALL TRANSACTION
   List<ButtonMenuIcon> generateShortcutList(
       List<ButtonMenuIconModel> data, bool needBack) {
     return [];
   }
 
-  // TODO:: OPEN TRANSACTION TAB WHEN READY
   Widget widgetContent() {
     Logger().info(menuKey.value);
 

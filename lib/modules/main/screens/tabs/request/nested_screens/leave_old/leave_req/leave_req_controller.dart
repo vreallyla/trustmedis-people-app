@@ -101,7 +101,6 @@ class LeaveReqController extends GetxController {
     paginate.offsideCorrection(
         totalCount: fetch['totalCount'] is int ? fetch['totalCount'] : 0);
 
-    // TODO:: add employee receiver pp
     for (final dt in fetch['nodes'] is List<Object?> ? fetch['nodes'] : []) {
       final leaveType = dt['jenisCuti'] ?? {};
       final List approvalProgress =
@@ -110,7 +109,6 @@ class LeaveReqController extends GetxController {
       //START: check status
       String reqStatus = RLeaveQuery.statusPending;
 
-      // TODO:: ADD COND -> WHEN OUT OF DATE BY TODAY
       if (approvalProgress.isEmpty ||
           approvalProgress.any(
               (element) => element['status'] == RLeaveQuery.statusRejected)) {

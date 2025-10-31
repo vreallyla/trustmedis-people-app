@@ -20,8 +20,8 @@ class ActivityLogCalendarLegendStyle {
       'label': label,
       'message': message,
       'icon': icon,
-      'indicatorColor': indicatorColor.value,
-      'backgroundColor': backgroundColor.value,
+      'indicatorColor': indicatorColor,
+      'backgroundColor': backgroundColor,
     };
   }
 }

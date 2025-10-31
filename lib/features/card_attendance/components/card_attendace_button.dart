@@ -58,47 +58,6 @@ class CardAttendanceButton extends StatelessWidget {
       ),
     );
 
-    // TODO: Make sure this old code not needed in the future by design, Then can be deleted after it.
-    //   return InkWell(
-    //     onTap: c.openConfirmAtteds,
-    //     child: Container(
-    //       width: diameter,
-    //       height: diameter,
-    //       decoration: BoxDecoration(
-    //         border: Border.all(
-    //           color: borderColor,
-    //           width: 6,
-    //         ),
-    //         borderRadius: BorderRadius.circular(diameter),
-    //         gradient: LinearGradient(
-    //           begin: Alignment.centerLeft,
-    //           end: Alignment.centerRight,
-    //           colors: bgGradients,
-    //         ),
-    //       ),
-    //       child: Column(
-    //         mainAxisAlignment: MainAxisAlignment.center,
-    //         crossAxisAlignment: CrossAxisAlignment.center,
-    //         children: [
-    //           IconifyIcon(
-    //             icon: 'tabler:fingerprint',
-    //             size: 32,
-    //             color: textColor,
-    //           ),
-
-    //           // GAP
-    //           const SizedBox(
-    //             height: 2,
-    //           ),
-    //           MText(
-    //             text: text,
-    //             isBold: true,
-    //             level: MTextLevel.xs,
-    //             color: textColor,
-    //           )
-    //         ],
-    //       ),
-    //     ),
-    //   );
+   
   }
 }

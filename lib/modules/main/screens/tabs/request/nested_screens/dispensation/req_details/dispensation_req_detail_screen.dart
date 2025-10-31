@@ -28,10 +28,9 @@ class DispensationReqDetailScreen extends StatelessWidget {
                       .contains(c.details[DispensationVars.status]),
                   onSubmit: c.onEdit,
                   onBack: c.onOpenCancelFormBottomSheet,
-
                   textSubmit: 'Ubah',
                   textBack: 'Batalkan',
-                  isBackLoading: false, // TODO:: add state loading
+                  isBackLoading: false,
                 ),
         ),
         child: Obx(() {

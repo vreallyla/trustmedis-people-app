@@ -124,7 +124,6 @@ class SplashScreenController extends GetxController {
             .toList(),
       );
 
-      // TODO: HANDLE REDIRECT FROM FCM
 
       if (notifPayload.value == null) {
         Get.offAllNamed(RouteKeys().main);

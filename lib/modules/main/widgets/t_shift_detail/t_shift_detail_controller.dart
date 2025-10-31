@@ -97,7 +97,7 @@ class TShiftDetailController extends GetxController {
 
     String reqStatus = RShiftQuery.statusPending;
 
-    // TODO:: ADD COND -> WHEN OUT OF DATE BY TODAY
+
     if (approvalProgress.isEmpty ||
         approvalProgress.any(
             (element) => element['status'] == RShiftQuery.statusRejected)) {

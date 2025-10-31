@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 - [Cuti] - Fitur Dinamis Multilayer Approval – Query, Mutation, dan UI Handler (Requester & Approver) [20456](https://redmine.trustmedis.net/issues/20456)
 - [Lupa Lembur] - Fitur Dinamis Multilayer Approval – Query, Mutation, dan UI Handler (Requester & Approver) [20461](https://redmine.trustmedis.net/issues/20461)
 - [Lupa Presensi] - Fitur Dinamis Multilayer Approval – Query, Mutation, dan UI Handler (Requester & Approver) [20459](https://redmine.trustmedis.net/issues/20459)
+- [Enhance] - Cleaning Unused Assets & Components at Cirql Mobile [20676](https://redmine.trustmedis.net/issues/20676)
 
 ### Changed
 

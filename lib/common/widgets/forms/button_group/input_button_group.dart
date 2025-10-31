@@ -79,7 +79,6 @@ class _InputButtonGroupState extends State<InputButtonGroup> {
       initValidate();
     }
 
-    // TODO: implement didUpdateWidget
     super.didUpdateWidget(oldWidget);
   }
 

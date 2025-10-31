@@ -45,7 +45,7 @@ class LeaveApprovalRow extends StatelessWidget {
       child: ButtonCard(
         onPressed: onDetails,
         imageUrl:
-            Assets.iconprofileBlue, // TODO:: REPLACE WITH DATA EMPLOYE PHOTO
+            Assets.iconprofileBlue,
         imageBg: MColors.blue.l0,
         title: data.typeName,
         subtitle:
