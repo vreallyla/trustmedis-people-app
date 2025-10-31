@@ -233,7 +233,6 @@ class OvertimeDataController extends GetxController {
     final fetch =
         await gql.run(AuthQuery.check, loadingKey: LoadingKeys.global);
 
-    // TODO: HANDLE NO ACCESS TO OVERTIME
     if (fetch == null || fetch['__typename'] != 'User') {
       Get.offNamed(RouteKeys().errorNotFound);
       return;

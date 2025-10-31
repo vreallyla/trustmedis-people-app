@@ -474,7 +474,6 @@ class ProfileEditController extends GetxController {
             : trainingRefs)
         .firstWhereOrNull((e) => e.licenseID == int.parse(queryParams['id']!));
 
-// TODO: SHOW MESSAGE DATA NOT FOUND
     if (data == null) {
       return;
     }
@@ -521,7 +520,6 @@ class ProfileEditController extends GetxController {
     final data = refs.firstWhereOrNull(
         (e) => e.employeeFamilyID == int.parse(queryParams['id']!));
 
-// TODO: SHOW MESSAGE DATA NOT FOUND
     if (data == null) {
       return;
     }

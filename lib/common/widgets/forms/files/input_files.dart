@@ -35,7 +35,7 @@ import "package:http/http.dart" as HttpMultipartFile;
 import "package:http_parser/http_parser.dart" show MediaType;
 import 'package:url_launcher/url_launcher.dart';
 
-// TODO:: HANDLE DOC, XLS, PPT
+
 enum InputFileType { required, image, pdf, doc, xls, ppt }
 
 class InputFiles extends StatefulWidget {

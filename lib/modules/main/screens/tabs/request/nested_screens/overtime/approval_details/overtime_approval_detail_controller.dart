@@ -51,11 +51,6 @@ class OvertimeApprovalDetailController extends GetxController {
   Timer? dateInterval;
 
   @override
-  void onInit() {
-    super.onInit();
-  }
-
-  @override
   void onReady() {
     getDetails();
     runInterval();

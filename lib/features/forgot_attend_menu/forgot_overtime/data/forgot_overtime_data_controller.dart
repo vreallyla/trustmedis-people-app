@@ -24,7 +24,6 @@ class ForgotOvertimeDataController extends GetxController {
 
   @override
   void onInit() {
-    // TODO: implement onInit
     super.onInit();
 
     _everTabActive = ever(tabActive, (callback) {

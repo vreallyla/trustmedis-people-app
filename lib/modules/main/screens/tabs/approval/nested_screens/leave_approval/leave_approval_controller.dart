@@ -38,7 +38,6 @@ class LeaveApprovalController extends GetxController {
     tabActive.value = tab;
   }
 
-  // TODO:: ADD COND -> WHEN OUT OF DATE BY TODAY
   Future<void> getList({
     bool withoutLoading = false,
     bool isNext = false,
@@ -71,7 +70,6 @@ class LeaveApprovalController extends GetxController {
     paginate.offsideCorrection(
         totalCount: fetch['totalCount'] is int ? fetch['totalCount'] : 0);
 
-    // TODO:: add employee receiver pp
     for (final dt in fetch['nodes'] is List<Object?> ? fetch['nodes'] : []) {
       final Map employeeReceiver = dt['pegawai'] ?? {};
       final Map employeeAssign = dt['transaksiCuti'] ?? {};

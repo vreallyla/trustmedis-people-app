@@ -72,7 +72,6 @@ class NotificationHelpers extends ChangeNotifier {
       splashC.notifPayload.value = null;
     }
 
-// TODO: implement notification redirect
     switch (payload['key']) {
       // case 'REMINDER_CHECKIN_CHECKOUT':
       //   String key = MainVars.tHome;

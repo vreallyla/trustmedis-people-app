@@ -344,8 +344,8 @@ class AuthController extends GetxController {
 
       if (response.statusCode == 200) {
         final jsonData = jsonDecode(response.body);
-        print('Version: ${jsonData['version']}');
-        print('Updated At: ${jsonData['updatedAt']}');
+        Logger().error('Version: ${jsonData['version']}');
+        Logger().error('Updated At: ${jsonData['updatedAt']}');
 
         isRedirectToTnCPage.value = jsonData['version'] != tncData.version;
         isLoadedTnC.value = true;

@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 import 'package:trustmedis_careezy/common/controllers/storage_controller.dart';
 import 'package:trustmedis_careezy/common/models/persistents/tnc.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class TncController extends GetxController {
@@ -42,7 +43,7 @@ class TncController extends GetxController {
       Get.offNamed(RouteKeys().authLogin);
     } catch (e) {
       // Handle any errors that occur during submission
-      print('Error submitting TnC: $e');
+      Logger().error('Error submitting TnC: $e');
     }
   }
 
@@ -55,7 +56,7 @@ class TncController extends GetxController {
       Get.offNamed(RouteKeys().authLogin);
     } catch (e) {
       // Handle any errors that occur during submission
-      print('Error submitting TnC: $e');
+      Logger().error('Error submitting TnC: $e');
     }
   }
 

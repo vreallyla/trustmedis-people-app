@@ -51,7 +51,6 @@ class FcmHelpers {
       RemoteNotification? notification = message.notification;
       AndroidNotification? android = message.notification?.android;
 
-      // TODO:: IMPLEMENT IMAGE ON FLUTTER NOTIFICATION
       // String? imageUrl = message.notification?.android?.imageUrl;
 
       if (notification != null && android != null) {

@@ -242,7 +242,6 @@ class ShiftSwitchNewController extends GetxController {
     }
   }
 
-// TODO: ENDPOINT USER OPTIONS
   Future<List> fetchShiftSwitchTypes(String q) async {
     // final fetch = await gql.run(
     //   RShiftSwitchQuery.typeOpts,

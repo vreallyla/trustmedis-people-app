@@ -86,20 +86,6 @@ class TLeaveDetailController extends GetxController {
       );
     }).toList();
 
-    String reqStatus = RLeaveQuery.statusPending;
-
-    // TODO:: ADD COND -> WHEN OUT OF DATE BY TODAY
-    if (approvalProgress.isEmpty ||
-        approvalProgress.any(
-            (element) => element['status'] == RLeaveQuery.statusRejected)) {
-      reqStatus = RLeaveQuery.statusRejected;
-    } else if (approvalProgress
-            .where((element) => element['status'] == RLeaveQuery.statusApproved)
-            .length ==
-        approvalProgress.length) {
-      reqStatus = RLeaveQuery.statusApproved;
-    }
-
     final int approvalIndex = approvalProgress.indexWhere(
         (element) => element['id'] == vars.value.approvalId.toString());
 
