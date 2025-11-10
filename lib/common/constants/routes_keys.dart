@@ -7,6 +7,8 @@ class RouteKeys {
   final String notifications =
       '/notifications'; // q = search -> string; range_date_type -> day|week|month
 
+  final String announceDetails = '/announcement/:id';
+
   final String pdfPreview = '/pdf-preview';
 
   final String overtime = '/overtime';

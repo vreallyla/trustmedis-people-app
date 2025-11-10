@@ -96,6 +96,7 @@ class ProfileDetailScreen extends StatelessWidget {
     }
 
     return Scaffold(
+      backgroundColor: Colors.white,
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: c.onLoad,
@@ -135,7 +136,7 @@ class ProfileDetailScreen extends StatelessWidget {
                             ),
                           );
                         }
-        
+
                         return const SizedBox();
                       }),
                     ],

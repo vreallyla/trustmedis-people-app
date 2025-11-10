@@ -277,10 +277,10 @@ class ShiftSwitchNewController extends GetxController {
 
     final Map<String, dynamic> vars = {
       "input": {
-        kPegawaiId: int.parse(values[kPegawaiId]),
-        kPegawaiIdKepada: int.parse(values[kPegawaiIdKepada]),
-        kShiftIdAkhir: int.parse(values[kShiftIdAkhir]),
-        kShiftIdAwal: int.parse(values[kShiftIdAwal]),
+        kPegawaiId: int.parse((values[kPegawaiId] ?? 0).toString()),
+        kPegawaiIdKepada: int.parse((values[kPegawaiIdKepada] ?? 0).toString()),
+        kShiftIdAkhir: int.parse((values[kShiftIdAkhir] ?? 0).toString()),
+        kShiftIdAwal: int.parse((values[kShiftIdAwal] ?? 0).toString()),
         kAlasanTukar: values[kAlasanTukar],
         kTanggalTukar: values[kTanggalTukar],
       }
@@ -316,8 +316,7 @@ class ShiftSwitchNewController extends GetxController {
 
       dialogC.add(const DialogMessageModel(
         title: 'Tukar Shift Berhasil',
-        message:
-            'Tukar shift Anda berhasil. Anda dapat melihat status.',
+        message: 'Tukar shift Anda berhasil. Anda dapat melihat status.',
         typeMsg: DialogMessageType.success,
       ));
     } catch (err) {

@@ -69,6 +69,11 @@ String getCurrentDate({DateTime? date}) {
   final formatter = DateFormat('EEEE, d MMMM yyyy', 'id_ID');
   return formatter.format(now);
 }
+String getCurrentDateWithTime({DateTime? date}) {
+  final now = date ?? DateTime.now();
+  final formatter = DateFormat('EEEE, d MMMM yyyy | HH:mm', 'id_ID');
+  return formatter.format(now);
+}
 
 // Function to get current date in Indonesian format
 String getCurrentDateWithoutDayWeek({DateTime? date}) {

@@ -20,6 +20,7 @@ class NotificationList extends StatelessWidget {
     List<NotificationModel> dummyData = List.generate(
         6,
         (index) => NotificationModel(
+            id: 'none',
             title: 'dummy',
             subtitle: 'dummy',
             type: NotificationEnum.attendance));

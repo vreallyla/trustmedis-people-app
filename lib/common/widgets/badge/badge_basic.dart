@@ -10,13 +10,13 @@ class BadgeBasic extends StatelessWidget {
   const BadgeBasic(
       {super.key,
       required this.text,
-      required this.imgUrl,
+      this.imgUrl,
       this.textColor,
       this.bgColor,
       this.width = 120});
 
   final String text;
-  final String imgUrl;
+  final String? imgUrl;
   final Color? textColor;
   final Color? bgColor;
   final double width;
@@ -42,10 +42,11 @@ class BadgeBasic extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SvgPicture.asset(imgUrl),
-              const SizedBox(
-                width: 8,
-              ),
+              if (imgUrl != null) SvgPicture.asset(imgUrl!),
+              if (imgUrl != null)
+                const SizedBox(
+                  width: 8,
+                ),
               MText(
                 text: text,
                 level: MTextLevel.xs,

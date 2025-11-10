@@ -110,6 +110,22 @@ class NotificationHelpers extends ChangeNotifier {
             arguments: json.decode(payload['arguments']) ?? {});
 
         break;
+      case 'ANNOUNCEMENT':
+        String key = MainVars.tHome;
+        mainC.updateMenuKey(key);
+
+        // if the app is not terminated, we can redirect to the main screen
+        Get.offAllNamed(RouteKeys().main);
+        const Duration(milliseconds: 500);
+
+        Get.toNamed(
+          RouteKeys().announceDetails.replaceFirst(
+                ':id',
+                (payload['id'] ?? '').toString(),
+              ),
+        );
+
+        break;
       // break;
       default:
         break;

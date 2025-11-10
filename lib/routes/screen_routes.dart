@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
+import 'package:trustmedis_careezy/modules/announce_details/announce_detail_screen.dart';
 import 'package:trustmedis_careezy/modules/auth/auth_screen.dart';
 import 'package:trustmedis_careezy/modules/fcm_redirect/fcm_redirect_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/main_screen.dart';
@@ -40,6 +41,10 @@ class ScreenRoutes {
         GetPage(
           name: keys.notifications,
           page: () => const NotificationScreen(),
+        ),
+        GetPage(
+          name: keys.announceDetails,
+          page: () => const AnnounceDetailScreen(),
         ),
         GetPage(
           name: keys.profilePreview,

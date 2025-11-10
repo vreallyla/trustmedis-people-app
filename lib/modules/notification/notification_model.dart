@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
-enum NotificationEnum { attendance, others }
+enum NotificationEnum { attendance, announcement, others }
 
 class NotificationModel {
+  final String id;
   final String title;
   final String? subtitle;
   final String? icon;
@@ -11,6 +12,7 @@ class NotificationModel {
   final NotificationEnum type;
 
   NotificationModel({
+    required this.id,
     required this.title,
     this.subtitle,
     this.icon,

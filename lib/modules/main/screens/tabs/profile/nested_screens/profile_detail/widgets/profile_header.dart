@@ -54,20 +54,23 @@ class ProfileHeader extends StatelessWidget {
             children: [
               Column(
                 children: [
-                  ClipRect(
-                    child: BackdropFilter(
-                      filter: ImageFilter.blur(
-                        sigmaX: 5.0,
-                        sigmaY: 5.0,
-                      ),
-                      child: Container(
-                        alignment: Alignment.center,
-                        color: MColors.grey.l5.withAlpha((0.4 * 255).toInt()),
-                        width: double.infinity,
-                        height: Get.statusBarHeight / 3,
-                      ),
-                    ),
-                  ),
+                  // ClipRect(
+                  //   child: BackdropFilter(
+                  //     filter: ImageFilter.blur(
+                  //       sigmaX: 5.0,
+                  //       sigmaY: 5.0,
+                  //     ),
+                  //     child: Container(
+                  //       alignment: Alignment.center,
+                  //       width: double.infinity,
+                  //       height: Get.statusBarHeight / 3,
+                  //       decoration: BoxDecoration(
+                  //         color: MColors.grey.l6.withAlpha((0.4 * 255).toInt()),
+                  //         borderRadius: BorderRadius.circular(100),
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
                   MSpacingSide(
                     topLevel: SpacingLevel.l1,
                     rightLevel: SpacingLevel.l2,

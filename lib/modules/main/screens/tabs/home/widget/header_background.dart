@@ -14,16 +14,17 @@ class HeaderBackground extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      height: Get.height * .35,
+      height: Get.height * .3,
       child: Stack(
         children: [
           Positioned.fill(
             child: Image.asset(Assets.headerImage, fit: BoxFit.cover),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 16.0,
-              vertical: 52.0,
+            padding:  EdgeInsets.only(
+              left: 16.0,
+              right: 16.0,
+              top: 32,
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

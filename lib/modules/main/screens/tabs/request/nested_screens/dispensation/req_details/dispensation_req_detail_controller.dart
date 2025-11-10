@@ -130,7 +130,7 @@ class DispensationReqDetailController extends GetxController {
       BottomSheetFormTextArea(
         labelReason: 'Pembatalan',
         onSubmit: onCancel,
-        controller: formHelpers.getTextController(DispensationVars.description),
+        controller: formHelpers.getTextController(DispensationVars.cancellationReason),
         formHelpers: formHelpers,
       ),
       isScrollControlled: true,

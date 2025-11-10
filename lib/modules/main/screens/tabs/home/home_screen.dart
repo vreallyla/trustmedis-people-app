@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -33,20 +34,44 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _scrollToFocusNode() {
-    // Find the position of the widget with the focus node
-    final RenderBox renderBox =
-        focusNode.context!.findRenderObject() as RenderBox;
-    final position = renderBox.localToGlobal(Offset.zero);
+    // Check if scroll controller is attached before animating
+    if (!_scrollController.hasClients) {
+      // If not attached, try again after a short delay
+      Future.delayed(const Duration(milliseconds: 100), () {
+        _scrollToFocusNode();
+      });
+      return;
+    }
 
-    // Scroll to the position of the widget
-    _scrollController.animateTo(
-      position.dy,
-      duration: const Duration(milliseconds: 500),
-      curve: Curves.easeInOut,
-    );
+    // Check if focusNode has context before proceeding
+    if (focusNode.context == null) {
+      return;
+    }
 
-    // Request focus for the widget
-    focusNode.requestFocus();
+    try {
+      // Find the position of the widget with the focus node
+      final RenderBox? renderBox =
+          focusNode.context!.findRenderObject() as RenderBox?;
+
+      if (renderBox == null) return;
+
+      final position = renderBox.localToGlobal(Offset.zero);
+
+      // Scroll to the position of the widget
+      _scrollController.animateTo(
+        position.dy - 100, // Add offset to ensure visibility
+        duration: const Duration(milliseconds: 500),
+        curve: Curves.easeInOut,
+      );
+
+      // Request focus for the widget
+      focusNode.requestFocus();
+    } catch (e) {
+      // Handle any potential errors silently
+      if (kDebugMode) {
+        print('Error scrolling to focus node: $e');
+      }
+    }
   }
 
   @override
@@ -79,7 +104,7 @@ class _HomeScreenState extends State<HomeScreen> {
           },
           child: ListView.builder(
             itemCount: 1,
-            // controller: _scrollController,
+            controller: _scrollController,
             itemBuilder: (__, ___) => Stack(
               children: [
                 const HeaderBackground(),
