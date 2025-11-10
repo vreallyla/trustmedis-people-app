@@ -7,13 +7,29 @@ abstract class NotificationQuery {
   ) {
     notificationMany(filter: $filter, paging: $paging, sorting: $sorting) {
       nodes {
+        authorEmployee {
+          pegawaiNama
+          filePhoto {
+            pathUrl
+          }
+        }
         content
         createdAt
         createdBy
         date
+        effectiveDate
         employeeID
+        title
+        message
+        files {
+          pathUrl
+          extension
+          originalName
+          id
+        }
         id
         isActive
+        priority
         readAt
         status
         type
@@ -25,6 +41,41 @@ abstract class NotificationQuery {
         hasPreviousPage
       }
       totalCount
+    }
+  }
+  """;
+
+  static String details=r"""
+  query NotificationOne($id: ID!) {
+    notificationOne(id: $id) {
+      authorEmployee {
+        pegawaiNama
+        filePhoto {
+          pathUrl
+        }
+      }
+      content
+      createdAt
+      createdBy
+      date
+      effectiveDate
+      employeeID
+      title
+      message
+      files {
+        pathUrl
+        extension
+        originalName
+        id
+      }
+      id
+      isActive
+      priority
+      readAt
+      status
+      type
+      updatedAt
+      updatedBy
     }
   }
   """;

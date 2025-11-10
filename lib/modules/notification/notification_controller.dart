@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh_plus/pull_to_refresh_plus.dart';
+import 'package:trustmedis_careezy/common/constants/assets.dart';
 import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
 import 'package:trustmedis_careezy/common/queries/transactions/notification_query.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
@@ -129,12 +130,12 @@ class NotificationController extends GetxController {
     final dateStart = formHelpers.getDateValues(NotificationVars.dateStart);
     final dateEnd = formHelpers.getDateValues(NotificationVars.dateEnd);
 
-    Logger().info([dateStart.runtimeType, dateEnd], title: ';');
     final Map<String, dynamic> vars = {
       'paging': {
         'limit': rowLimit,
         'offset': paginate.rowOffside.value,
       },
+      //
       "filter": {
         "employeeID": {
           "eq": int.parse(employeeID.toString()),
@@ -174,19 +175,19 @@ class NotificationController extends GetxController {
     data.value = [
       ...(isNext ? data : []),
       ...(fetch['nodes'] ?? []).map<NotificationModel>((e) {
+        String id = e['id'];
         String title = 'Tidak diketahui';
         String subtitle =
-            getCurrentDate(date: DateTime.parse(e['date']).toLocal());
+            getCurrentDateWithTime(date: DateTime.parse(e['date']).toLocal());
         NotificationEnum type = NotificationEnum.others;
         String icon = 'tabler:brand-unity';
         Color iconColor = MColors.grey.l6;
         Color iconBgColor = MColors.grey.l2;
 
-        final ref = e['content'];
+        final ref = e['content'] ?? {};
 
-        if (ref is Map &&
-            ref['type'] is String &&
-            ['CHECK_IN', 'CHECK_OUT'].contains(ref['type'])) {
+        if (['CHECK_IN', 'CHECK_OUT']
+            .contains((ref['type'] ?? '')?.toUpperCase())) {
           title = ref['title'];
 
           icon = ref['icon'];
@@ -196,7 +197,21 @@ class NotificationController extends GetxController {
           type = NotificationEnum.attendance;
         }
 
+        if ((e['type'] ?? '')?.toUpperCase() == 'ANNOUNCEMENT') {
+          final author = e['authorEmployee'] ?? {};
+
+          title =
+              '${author['pegawaiNama'] ?? 'Nama kosong'} Memposting Pengumuman';
+
+          icon = (author?['filePhoto']?['pathUrl']) != null
+              ? author['filePhoto']['pathUrl']
+              : Assets.userPlaceHolder;
+
+          type = NotificationEnum.announcement;
+        }
+
         return NotificationModel(
+            id: id,
             title: title,
             subtitle: subtitle,
             type: type,

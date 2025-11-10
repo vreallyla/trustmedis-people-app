@@ -20,45 +20,30 @@ class HomeHead extends StatelessWidget {
       child: Stack(
         alignment: Alignment.topCenter,
         children: [
-          // SPLASH COLORS
-          // Image.asset(Assets.splashColors),
-
           // LOGO & ANNOUNCE
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              // GAP
-              const MSpacingGap(
-                level: SpacingLevel.l12,
-              ),
-
-              // LOGO
-              // SvgPicture.asset(Assets.cirqlWhite),
-
-              // GAP
-              if (c.carouselData.isNotEmpty)
+          Obx(
+            () => Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // GAP
                 const MSpacingGap(
-                  level: SpacingLevel.l2,
+                  level: SpacingLevel.l12,
                 ),
 
-              // ANNOUNCE
-              if (c.carouselData.isNotEmpty) const HomeAnnounceCard(),
+                // ANNOUNCE
+                if (c.announcements.isNotEmpty || c.carouselLoading.value)
+                  const HomeAnnounceCard(),
 
-              // // GAP
-              if (c.carouselData.isNotEmpty)
-                const MSpacingGap(
-                  level: SpacingLevel.l2,
-                ),
+                // GAP
+                if (c.announcements.isNotEmpty || c.carouselLoading.value)
+                  const MSpacingGap(
+                    level: SpacingLevel.l2,
+                  ),
 
-              // const HomeNotifBadge(),
-              // GAP
-              const MSpacingGap(
-                level: SpacingLevel.l10,
-              ),
-
-              Focus(focusNode: focusNode, child: const CardAttendance()),
-            ],
+                Focus(focusNode: focusNode, child: const CardAttendance()),
+              ],
+            ),
           )
         ],
       ),

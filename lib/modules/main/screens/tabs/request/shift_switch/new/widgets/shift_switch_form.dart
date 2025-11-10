@@ -398,7 +398,7 @@ class ShiftSwitchForm extends StatelessWidget {
                     formHelpers: c.formHelpers,
                     rules: const [InputTextAreaRules.required],
                     name: kAlasanTukar,
-                    placeholder: 'Isi deskripsi Kehadiran',
+                    placeholder: 'Isi deskripsi Keterangan',
                   ),
                   // END: DESC
                 ],

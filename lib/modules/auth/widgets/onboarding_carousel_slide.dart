@@ -1,4 +1,3 @@
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -20,6 +19,39 @@ class OnboardingCarouselSlide extends StatefulWidget {
 
 class _OnboardingCarouselSlideState extends State<OnboardingCarouselSlide> {
   final controller = Get.find<AuthController>();
+  late PageController pageController;
+
+  @override
+  void initState() {
+    super.initState();
+    pageController = PageController();
+    
+    // Auto-play functionality
+    Future.delayed(const Duration(seconds: 8), () {
+      _autoPlay();
+    });
+  }
+
+  void _autoPlay() {
+    if (mounted) {
+      int nextPage = (controller.onboardingCarouselIndex.value + 1) % AuthVars.onboardingCarousel.length;
+      pageController.animateToPage(
+        nextPage,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+      
+      Future.delayed(const Duration(seconds: 8), () {
+        _autoPlay();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    pageController.dispose();
+    super.dispose();
+  }
 
   List<Widget> dots() {
     return AuthVars.onboardingCarousel
@@ -51,25 +83,18 @@ class _OnboardingCarouselSlideState extends State<OnboardingCarouselSlide> {
 
     return Stack(
       children: [
-        CarouselSlider(
-          options: CarouselOptions(
-            height: height,
-            viewportFraction: 1,
-            autoPlay: true,
-            autoPlayInterval: const Duration(seconds: 8),
-            onPageChanged: (index, _) {
+        SizedBox(
+          height: height,
+          child: PageView.builder(
+            controller: pageController,
+            onPageChanged: (index) {
               controller.onboardingCarouselIndex.value = index;
             },
-          ),
-          items: AuthVars.onboardingCarousel.map(
-            (dt) {
-              return Builder(
-                builder: (BuildContext context) {
-                  return contentCarousel(height, dt);
-                },
-              );
+            itemCount: AuthVars.onboardingCarousel.length,
+            itemBuilder: (context, index) {
+              return contentCarousel(height, AuthVars.onboardingCarousel[index]);
             },
-          ).toList(),
+          ),
         ),
         Positioned(
           bottom: 0,

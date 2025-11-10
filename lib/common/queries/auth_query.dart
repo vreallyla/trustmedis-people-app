@@ -14,6 +14,7 @@ abstract class AuthQuery {
           pathUrl
         }
         pegawai{
+          id
           pegawaiLemburStatus
           pegawaiNama
           pegawaiNomor 

@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:get/get.dart';
 import 'package:graphql/client.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
+import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
+import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
 import 'package:trustmedis_careezy/common/queries/transactions/notification_query.dart';
 import 'package:trustmedis_careezy/common/utils/error_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
@@ -16,8 +19,11 @@ import 'package:trustmedis_careezy/modules/main/main_vars.dart';
 class HomeController extends GetxController {
   final mainC = Get.find<MainController>();
   final attendC = Get.find<CardAttendanceController>();
+  final authC = Get.find<AuthCredentialController>();
 
   final gql = GraphQLHelper();
+  final dialogC = Get.find<DialogMessageConttroler>();
+
   final GraphQLSubHelpers gqlSub = GraphQLSubHelpers();
 
   final carouselLoading = true.obs;
@@ -34,6 +40,8 @@ class HomeController extends GetxController {
 
   /// made this if you need cancel you worker
   late Worker _attendListener;
+
+  final announcements = <Map>[].obs;
 
   @override
   void onInit() {
@@ -52,6 +60,7 @@ class HomeController extends GetxController {
 
     getCountNotification();
     startSubscription();
+    getAnnouncements();
   }
 
   @override
@@ -129,7 +138,66 @@ class HomeController extends GetxController {
     notificationCount.value = int.parse((fetch['totalCount'] ?? 0).toString());
   }
 
+  Future<void> getAnnouncements({
+    bool withoutLoading = false,
+  }) async {
+    carouselLoading.value = !withoutLoading;
+    final employeeID = authC.vars.value.employeeId;
+
+    try {
+      final Map<String, dynamic> vars = {
+        'paging': {
+          'limit': 4,
+        },
+        "filter": {
+          "employeeID": {
+            "eq": int.parse(employeeID.toString()),
+          },
+          'type': {'eq': 'ANNOUNCEMENT'},
+          "status": {"eq": "PUBLISH"},
+          "isActive": {"is": true},
+        },
+      };
+
+      final fetch = await gql.run(
+        NotificationQuery.list,
+        variables: vars,
+        showQuery: true,
+        showError: false,
+      );
+
+      if (fetch is! Map ||
+          fetch == null ||
+          fetch.keys.isEmpty ||
+          fetch['__typename'] != 'NotificationConnection' ||
+          fetch['nodes'] is! List) {
+        throw Exception('Failed to fetch notification details');
+      }
+      carouselIndex.value = 0;
+      announcements.value = [
+        ...fetch['nodes'].map<Map>((e) => e as Map<String, dynamic>).toList(),
+      ];
+    } catch (e) {
+      announcements.value = [];
+
+      Logger().error(
+        'Error fetching announcements: $e',
+        title: 'Announcement Fetch Error',
+      );
+      dialogC.add(DialogMessageModel(
+        message: 'Terjadi kesalahan saat memuat pengumuman',
+        typeMsg: DialogMessageType.error,
+      ));
+    } finally {
+      if (!withoutLoading) carouselLoading.value = false;
+    }
+  }
+
   Future<void> reload() async {
-    await Future.wait([attendC.reload(), getCountNotification()]);
+    await Future.wait([
+      attendC.reload(),
+      getCountNotification(),
+      getAnnouncements(withoutLoading: true)
+    ]);
   }
 }
