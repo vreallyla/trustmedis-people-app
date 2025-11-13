@@ -4,6 +4,7 @@ import 'package:trustmedis_careezy/modules/announce_details/announce_detail_scre
 import 'package:trustmedis_careezy/modules/auth/auth_screen.dart';
 import 'package:trustmedis_careezy/modules/fcm_redirect/fcm_redirect_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/main_screen.dart';
+import 'package:trustmedis_careezy/modules/main/screens/pdf_viewer/webview_pdf_preview_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/medical_report_edit/medical_report_edit.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/medical_report/medical_report_screen.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/nested_screens/profile_edit/profile_edit_screen.dart';
@@ -65,6 +66,10 @@ class ScreenRoutes {
         GetPage(
           name: keys.rFcm,
           page: () => const FcmScreen(),
+        ),
+        GetPage(
+          name: keys.pdfPreview,
+          page: () => const WebviewPdfPreviewScreen(),
         ),
       ];
 }

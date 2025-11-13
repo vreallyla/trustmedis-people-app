@@ -17,6 +17,7 @@ class ScaffoldTransaction extends StatelessWidget {
     this.onEditPressed,
     this.onRefresh,
     this.withoutPaddingVertical = false,
+    this.noPadding = false,
     required this.title,
     required this.child,
     this.head,
@@ -26,6 +27,7 @@ class ScaffoldTransaction extends StatelessWidget {
   });
 
   final String title;
+  final bool noPadding;
   final void Function()? onEditPressed;
   final Color? bgColor;
   final void Function()? onPlusPressed;
@@ -87,8 +89,8 @@ class ScaffoldTransaction extends StatelessWidget {
                   // BACK BUTTON
                   IconButton(
                     onPressed: () => Get.back(),
-                    padding:
-                        EdgeInsets.only(bottom: spacingList[SpacingLevel.l1_5]!),
+                    padding: EdgeInsets.only(
+                        bottom: spacingList[SpacingLevel.l1_5]!),
                     icon: const IconifyIcon(
                       icon: 'tabler:chevron-left',
                       size: 24,
@@ -119,7 +121,7 @@ class ScaffoldTransaction extends StatelessWidget {
                         color: Colors.white,
                       ),
                     ),
-        
+
                   // EDIT BUTTON
                   if (onEditPressed != null)
                     IconButton(
@@ -132,7 +134,7 @@ class ScaffoldTransaction extends StatelessWidget {
                         color: Colors.white,
                       ),
                     ),
-        
+
                   if (onEditPressed == null && onPlusPressed == null)
                     SizedBox(
                       width: spacingList[SpacingLevel.l6]!,
@@ -141,15 +143,16 @@ class ScaffoldTransaction extends StatelessWidget {
               ),
             ),
             // END TITLE SECTION -----------------------------------------------
-        
+
             // HEAD SECTION ----------------------------------------------------
             if (head != null) head!,
-        
+
             // GAP
-            const MSpacingGap(
-              level: SpacingLevel.l1,
-            ),
-        
+            if (!noPadding)
+              const MSpacingGap(
+                level: SpacingLevel.l1,
+              ),
+
             // CHILD SECTION ---------------------------------------------------
             Expanded(
               child: withScroll!
@@ -162,14 +165,17 @@ class ScaffoldTransaction extends StatelessWidget {
                           ),
                         )
                       : bodyContent()
-                  : MSpacing(
-                      level: SpacingLevel.l2,
-                      symmetric:
-                          withoutPaddingVertical ? MSpacingType.horizontal : null,
-                      child: child,
-                    ),
+                  : noPadding
+                      ? child
+                      : MSpacing(
+                          level: SpacingLevel.l2,
+                          symmetric: withoutPaddingVertical
+                              ? MSpacingType.horizontal
+                              : null,
+                          child: child,
+                        ),
             ),
-        
+
             if (foot != null) foot!,
           ],
         ),

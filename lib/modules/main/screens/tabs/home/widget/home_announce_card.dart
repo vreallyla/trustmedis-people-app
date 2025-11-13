@@ -141,6 +141,7 @@ class HomeAnnounceCard extends StatelessWidget {
                           roundLevel: SpacingLevel.l1,
                           borderColor: Colors.white,
                           child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
                                 children: [
