@@ -38,6 +38,7 @@ dependencies:
   cupertino_icons: ^1.0.2
   google_fonts: ^6.1.0
   flutter_svg: ^2.0.9
+  open_file: ^3.5.10
   get: ^4.6.6
   collection: ^1.18.0
   graphql: ^5.1.3

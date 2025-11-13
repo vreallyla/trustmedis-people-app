@@ -13,7 +13,7 @@ import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model
 import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
 import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
 import 'package:trustmedis_careezy/common/widgets/typography/models/typography_model.dart';
-import 'package:trustmedis_careezy/common/widgets/webview.dart';
+import 'package:trustmedis_careezy/common/widgets/webviews/webview.dart';
 import 'package:trustmedis_careezy/features/card_attendance/card_attendance_controller.dart';
 import 'package:trustmedis_careezy/styles/m_colors.dart';
 import 'package:skeletonizer/skeletonizer.dart';

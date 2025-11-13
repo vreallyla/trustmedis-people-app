@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:iconify_design/iconify_design.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/string_helpers.dart';
 import 'package:trustmedis_careezy/common/widgets/badge/badge_small.dart';
@@ -32,6 +33,7 @@ class AnnounceDetailScreen extends StatelessWidget {
       },
       child: Obx(() {
         final author = c.data['authorEmployee'] ?? {};
+        final file = c.data['files'] ?? {};
         return Skeletonizer(
           enabled: c.loading.value,
           child: Column(
@@ -73,7 +75,8 @@ class AnnounceDetailScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           MText(
-                            text: '${author['pegawaiNama'] ?? 'Nama kosong'} Memposting Pengumuman',
+                            text:
+                                '${author['pegawaiNama'] ?? 'Nama kosong'} Memposting Pengumuman',
                             level: MTextLevel.xxs,
                             isBold: true,
                             isElipsis: true,
@@ -185,52 +188,69 @@ class AnnounceDetailScreen extends StatelessWidget {
                     MSpacingGap(
                       level: SpacingLevel.l2,
                     ),
-                    Skeleton.replace(
-                      replace: c.loading.value,
-                      replacement: Bone.button(
-                        width: 172,
-                        height: 40,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Container(
-                          padding: const EdgeInsets.only(
-                            top: 8,
-                            bottom: 8,
-                            left: 8,
-                            right: 16,
-                          ),
-                          decoration: BoxDecoration(
-                            color: MColors.grey.l1,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: MColors.red.l8,
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                                child: IconifyIcon(
-                                  icon: 'cib:adobe-acrobat-reader',
-                                  color: Colors.white,
-                                  size: 12,
-                                ),
+
+                    // START" PDF CONTENT
+                    if (file.keys.isNotEmpty)
+                      Skeleton.replace(
+                        replace: c.loading.value,
+                        replacement: Bone.button(
+                          width: 172,
+                          height: 40,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: GestureDetector(
+                          onTap: () {
+                            Get.toNamed(RouteKeys().pdfPreview, arguments: {
+                              'title': c.data['title'] ?? 'Dokumen Pengumuman',
+                              'previewUrl': file['pathUrl'] ?? '',
+                              'downloadUrl': file['pathUrl'] ?? '',
+                            });
+                          },
+                          child: Container(
+                              padding: const EdgeInsets.only(
+                                top: 8,
+                                bottom: 8,
+                                left: 8,
+                                right: 16,
                               ),
-                              MSpacingGap(
-                                level: SpacingLevel.l1,
-                                symmetric: MSpacingType.horizontal,
+                              decoration: BoxDecoration(
+                                color: MColors.grey.l1,
+                                borderRadius: BorderRadius.circular(4),
                               ),
-                              MText(
-                                text: 'Slip_Gaji_September_2025.pdf',
-                                level: MTextLevel.xxs,
-                                isBold: true,
-                                isElipsis: true,
-                              ),
-                            ],
-                          )),
-                    )
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(8),
+                                    decoration: BoxDecoration(
+                                      color: MColors.red.l8,
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                    child: IconifyIcon(
+                                      icon: 'cib:adobe-acrobat-reader',
+                                      color: Colors.white,
+                                      size: 12,
+                                    ),
+                                  ),
+                                  MSpacingGap(
+                                    level: SpacingLevel.l1,
+                                    symmetric: MSpacingType.horizontal,
+                                  ),
+                                  Expanded(
+                                    child: MText(
+                                      text:
+                                          '${file['originalName'] ?? 'no_name'}${file['originalName'] is String && file['originalName'].toString().toLowerCase().contains('.pdf') ? '' : '.pdf'}',
+                                      level: MTextLevel.xxs,
+                                      isBold: true,
+                                      isElipsis: true,
+                                      maxLines: 1,
+                                    ),
+                                  ),
+                                ],
+                              )),
+                        ),
+                      )
+                    // END: PDF CONTENT
                   ],
                 ),
               ),
