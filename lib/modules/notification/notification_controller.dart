@@ -198,7 +198,8 @@ class NotificationController extends GetxController {
         }
 
         if ((e['type'] ?? '')?.toUpperCase() == 'ANNOUNCEMENT') {
-          final author = e['authorEmployee'] ?? {};
+          final data = e['mNotif'] ?? {};
+          final author = data['authorEmployee'] ?? {};
 
           title =
               '${author['pegawaiNama'] ?? 'Nama kosong'} Memposting Pengumuman';
@@ -208,6 +209,8 @@ class NotificationController extends GetxController {
               : Assets.userPlaceHolder;
 
           type = NotificationEnum.announcement;
+          subtitle = getCurrentDateWithTime(
+              date: DateTime.parse(data['date']).toLocal());
         }
 
         return NotificationModel(

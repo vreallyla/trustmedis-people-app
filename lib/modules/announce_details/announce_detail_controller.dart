@@ -24,12 +24,14 @@ class AnnounceDetailController extends GetxController {
       if (withLoading) loading.value = true;
 
       final fetch = await gql.run(
-        NotificationQuery.details,
+        NotificationQuery.announceDetails,
         showError: false,
+        showQuery: true,
         variables: {
           'id': id,
         },
       );
+
 
       if (fetch == null ||
           fetch['__typename'] != 'Notification' ||
@@ -37,7 +39,7 @@ class AnnounceDetailController extends GetxController {
         throw Exception('Failed to fetch notification details');
       }
 
-      data.value = fetch;
+      data.value = fetch['mNotif'] ?? {};
 
       // Process fetch result if needed
     } catch (e) {

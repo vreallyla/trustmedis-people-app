@@ -3,33 +3,36 @@ abstract class NotificationQuery {
   query NotificationMany(
     $filter: NotificationFilter! = { isActive: { is: true } }
     $paging: OffsetPaging! = { limit: 10 }
-    $sorting: [NotificationSort!]! = [{ field: date, direction: DESC }]
+    $sorting: [NotificationSort!]! = [{ field: id, direction: DESC }]
   ) {
     notificationMany(filter: $filter, paging: $paging, sorting: $sorting) {
       nodes {
-        authorEmployee {
-          pegawaiNama
-          filePhoto {
+        mNotif{
+          id
+          authorEmployee {
+            pegawaiNama
+            filePhoto {
+              pathUrl
+            }
+          }
+          priority
+          title
+          message
+          date
+          files {
             pathUrl
+            extension
+            originalName
+            id
           }
         }
         content
         createdAt
         createdBy
         date
-        effectiveDate
         employeeID
-        title
-        message
-        files {
-          pathUrl
-          extension
-          originalName
-          id
-        }
         id
         isActive
-        priority
         readAt
         status
         type
@@ -45,37 +48,29 @@ abstract class NotificationQuery {
   }
   """;
 
-  static String details=r"""
+  static String announceDetails=r"""
   query NotificationOne($id: ID!) {
     notificationOne(id: $id) {
-      authorEmployee {
-        pegawaiNama
-        filePhoto {
+      type
+      mNotif{
+        id
+        authorEmployee {
+          pegawaiNama
+          filePhoto {
+            pathUrl
+          }
+        }
+        priority
+        title
+        message
+        date
+        files {
           pathUrl
+          extension
+          originalName
+          id
         }
       }
-      content
-      createdAt
-      createdBy
-      date
-      effectiveDate
-      employeeID
-      title
-      message
-      files {
-        pathUrl
-        extension
-        originalName
-        id
-      }
-      id
-      isActive
-      priority
-      readAt
-      status
-      type
-      updatedAt
-      updatedBy
     }
   }
   """;
