@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
 import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
 import 'package:trustmedis_careezy/common/utils/dialog_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
 import 'package:trustmedis_careezy/common/widgets/buttons/button_primary.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
 import 'package:trustmedis_careezy/styles/m_colors.dart';
@@ -46,8 +47,8 @@ class _WebviewPdfPreviewScreenState extends State<WebviewPdfPreviewScreen> {
     // Debug: Print URL yang akan dimuat
     final fullUrl =
         'https://docs.google.com/gview?embedded=true&zoom=fit&url=${Uri.encodeComponent(previewUrl)}';
-    print('Loading WebView with URL: $fullUrl');
-    print('Original PDF URL: $previewUrl');
+    Logger().info('Loading WebView with URL: $fullUrl');
+    Logger().info('Original PDF URL: $previewUrl');
 
     // Defer loading dialog until after the first frame is built
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -60,13 +61,13 @@ class _WebviewPdfPreviewScreenState extends State<WebviewPdfPreviewScreen> {
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(NavigationDelegate(
         onPageStarted: (url) {
-          print('Page started loading: $url');
+          Logger().info('Page started loading: $url');
           setState(() {
             isLoading = true;
           });
         },
         onPageFinished: (url) {
-          print('Page finished loading: $url');
+          Logger().info('Page finished loading: $url');
           _removeGoogleDocsButton();
           setState(() {
             isLoading = false;
@@ -74,11 +75,11 @@ class _WebviewPdfPreviewScreenState extends State<WebviewPdfPreviewScreen> {
           loadingC.globalFalse();
         },
         onNavigationRequest: (NavigationRequest request) {
-          print('Navigation request: ${request.url}');
+          Logger().info('Navigation request: ${request.url}');
           return NavigationDecision.prevent;
         },
         onWebResourceError: (WebResourceError error) {
-          print(
+          Logger().info(
               'WebView error: ${error.description} - Type: ${error.errorType}');
           final exceptions = [
             WebResourceErrorType.connect,

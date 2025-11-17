@@ -51,7 +51,9 @@ class HomeAnnounceCard extends StatelessWidget {
 
     Widget buildCard(int index) {
       return Obx(() {
-        final data = c.carouselLoading.value ? {} : c.announcements[index];
+        final data = c.carouselLoading.value
+            ? {}
+            : c.announcements[index]['mNotif'] ?? {};
         final author = data['authorEmployee'] ?? {};
         return Column(
           children: [
@@ -64,7 +66,7 @@ class HomeAnnounceCard extends StatelessWidget {
                     onTap: () => Get.toNamed(
                       RouteKeys().announceDetails.replaceFirst(
                             ':id',
-                            (data['id'] ?? '').toString(),
+                            (c.announcements[index]['id'] ?? '').toString(),
                           ),
                     ),
                     child: Column(

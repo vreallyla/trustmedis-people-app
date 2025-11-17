@@ -153,8 +153,8 @@ class HomeController extends GetxController {
           "employeeID": {
             "eq": int.parse(employeeID.toString()),
           },
+          'mNotificationId': {'isNot': null, 'gt': 0},
           'type': {'eq': 'ANNOUNCEMENT'},
-          "status": {"eq": "PUBLISH"},
           "isActive": {"is": true},
         },
       };
@@ -175,7 +175,9 @@ class HomeController extends GetxController {
       }
       carouselIndex.value = 0;
       announcements.value = [
-        ...fetch['nodes'].map<Map>((e) => e as Map<String, dynamic>).toList(),
+        ...fetch['nodes']
+            .map<Map>((e) => e as Map<String, dynamic>)
+            .toList(),
       ];
     } catch (e) {
       announcements.value = [];
