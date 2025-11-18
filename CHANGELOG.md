@@ -14,6 +14,7 @@ All notable changes to this project will be documented in this file.
 - [Lupa Presensi] - Fitur Dinamis Multilayer Approval – Query, Mutation, dan UI Handler (Requester & Approver) [20459](https://redmine.trustmedis.net/issues/20459)
 - [Enhance] - Cleaning Unused Assets & Components at Cirql Mobile [20676](https://redmine.trustmedis.net/issues/20676)
 - [Notifikasi] - Pengumuman dengan Push Notifikasi [20807](https://redmine.trustmedis.net/issues/20807)
+- [Helpdesk] - Implementasi Pusat Bantuan Customer Service [19706](https://redmine.trustmedis.net/issues/19706)
 
 ### Changed
 

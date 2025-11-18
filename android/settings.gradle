@@ -14,6 +14,8 @@ pluginManagement {
         google()
         mavenCentral()
         gradlePluginPortal()
+        maven { url 'https://maven.zohodl.com' }                // Zoho
+        maven { url 'https://storage.googleapis.com/download.flutter.io' } // Flutter
     }
 
     plugins {

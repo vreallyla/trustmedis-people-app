@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
+import 'package:salesiq_mobilisten/salesiq_mobilisten.dart';
 import 'package:trustmedis_careezy/common/constants/assets.dart';
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 import 'package:trustmedis_careezy/common/models/dialog_confirm_model.dart';
@@ -74,14 +76,26 @@ class ProfileList extends StatelessWidget {
               ),
             ),
 
-            ButtonCard(
-              title: 'Pusat Bantuan',
-              imageUrl: Assets.profileMenuHelp,
-              imageBg: MColors.indigo.l0,
-              imageType: ButtonCardType.assetSvg,
-              hasHr: true,
-              hasChevron: true,
-              onPressed: ErrorHelpers().toComingSoon,
+            Obx(
+              () => ButtonCard(
+                title: 'Pusat Bantuan',
+                imageUrl: Assets.profileMenuHelp,
+                imageBg: MColors.indigo.l0,
+                imageType: ButtonCardType.assetSvg,
+                hasHr: true,
+                hasChevron: true,
+                onPressed: () {
+                  if (dotenv.env['ZOHO_SALESIQ_APP_KEY'] != null &&
+                      dotenv.env['ZOHO_SALESIQ_ACCESS_KEY'] != null) {
+                    ZohoSalesIQ.setVisitorName(
+                        c.authC.vars.value.employeeName ?? '');
+                    ZohoSalesIQ.setVisitorEmail(c.authC.vars.value.email ?? '');
+                    ZohoSalesIQ.show();
+                  } else {
+                    ErrorHelpers().toComingSoon();
+                  }
+                },
+              ),
             ),
 
             ButtonCard(
