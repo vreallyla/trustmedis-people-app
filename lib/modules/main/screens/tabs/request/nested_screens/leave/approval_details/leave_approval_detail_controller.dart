@@ -130,7 +130,8 @@ class LeaveApprovalDetailController extends GetxController {
         labelReason:
             status == LeaveApprovalStatus.approved ? 'Disetujui' : 'Ditolak',
         onSubmit: () => onSubmit(status),
-        controller: formHelpers.getTextController(LeaveVars.description),
+        controller: formHelpers.getTextController(LeaveVars.comment),
+        name: LeaveVars.comment,
         formHelpers: formHelpers,
       ),
       isScrollControlled: true,

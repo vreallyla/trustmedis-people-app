@@ -180,6 +180,7 @@ class DispensationApprovalDetailController extends GetxController {
             : 'Ditolak',
         onSubmit: () => onSubmit(status),
         controller: formHelpers.getTextController(DispensationVars.description),
+        name: DispensationVars.description,
         formHelpers: formHelpers,
       ),
       isScrollControlled: true,

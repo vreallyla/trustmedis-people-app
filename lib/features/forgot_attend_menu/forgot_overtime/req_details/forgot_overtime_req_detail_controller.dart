@@ -128,7 +128,9 @@ class ForgotOvertimeReqDetailController extends GetxController {
       BottomSheetFormTextArea(
         labelReason: 'Pembatalan',
         onSubmit: onCancel,
-        controller: formHelpers.getTextController(ForgotOvertimeVars.description),
+        controller:
+            formHelpers.getTextController(ForgotOvertimeVars.cancellationReason),
+        name: ForgotOvertimeVars.cancellationReason,
         formHelpers: formHelpers,
       ),
       isScrollControlled: true,

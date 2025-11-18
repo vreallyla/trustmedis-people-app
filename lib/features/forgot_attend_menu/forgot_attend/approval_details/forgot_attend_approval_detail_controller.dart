@@ -127,6 +127,7 @@ class ForgotAttendApprovalDetailController extends GetxController {
             : 'Ditolak',
         onSubmit: () => onSubmit(status),
         controller: formHelpers.getTextController(ForgotAttendVars.description),
+        name: ForgotAttendVars.description,
         formHelpers: formHelpers,
       ),
       isScrollControlled: true,
