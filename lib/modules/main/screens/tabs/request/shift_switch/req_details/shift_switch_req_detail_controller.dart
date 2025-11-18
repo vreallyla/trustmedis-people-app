@@ -14,10 +14,10 @@ import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
+import 'package:trustmedis_careezy/common/widgets/bottom_sheets/bottom_sheet_form_textarea.dart';
 import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/shift_switch/data/shift_switch_data_controller.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/shift_switch/shift_switch_vars.dart';
-import 'package:trustmedis_careezy/modules/main/screens/tabs/request/shift_switch/req_details/widgets/shift_switch_cancel_form_bottom_sheet.dart';
 
 class ShiftSwitchReqDetailController extends GetxController {
   final loading = true.obs;
@@ -71,10 +71,17 @@ class ShiftSwitchReqDetailController extends GetxController {
   }
 
   void onOpenCancelFormBottomSheet() {
-    formHelpers.formData[ShiftSwitchVars.cancellationReason].value.text = '';
+    final kDesc = ShiftSwitchVars.cancellationReason;
+    formHelpers.formData[kDesc].value.text = '';
 
     Get.bottomSheet(
-      const ShiftSwitchCancelFormBottomSheet(),
+      BottomSheetFormTextArea(
+        labelReason: 'Pembatalan',
+        onSubmit: onCancel,
+        controller: formHelpers.getTextController(kDesc),
+        name: kDesc,
+        formHelpers: formHelpers,
+      ),
       isScrollControlled: true,
     );
   }

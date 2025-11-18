@@ -15,6 +15,7 @@ import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
 import 'package:trustmedis_careezy/common/widgets/bottom_sheets/bottom_sheet_form_textarea.dart';
 import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/dispensation/data/dispensation_data_controller.dart';
@@ -124,13 +125,15 @@ class DispensationReqDetailController extends GetxController {
   }
 
   void onOpenCancelFormBottomSheet() {
-    formHelpers.formData[DispensationVars.cancellationReason].value.text = '';
+    final kDesc = DispensationVars.cancellationReason;
+    formHelpers.formData[kDesc].value.text = '';
 
     Get.bottomSheet(
       BottomSheetFormTextArea(
         labelReason: 'Pembatalan',
         onSubmit: onCancel,
-        controller: formHelpers.getTextController(DispensationVars.cancellationReason),
+        controller: formHelpers.getTextController(kDesc),
+        name: kDesc,
         formHelpers: formHelpers,
       ),
       isScrollControlled: true,
@@ -140,7 +143,9 @@ class DispensationReqDetailController extends GetxController {
   void onCancel() async {
     final kDesc = DispensationVars.cancellationReason;
     closeKeyboard();
+    Logger().info('form data: ${formHelpers.formData}');
     if (!formHelpers.isValidateValid()) return;
+    Logger().info('form is valid');
 
     loadingCancel.value = true;
     Get.back();
@@ -167,13 +172,14 @@ class DispensationReqDetailController extends GetxController {
       }
 
       if (dataC.listCategory.value ==
-          DataListWithDateAndCategoryFilterVars.statusRowAll) {
-        dataC.listCategory.value =
-            DataListWithDateAndCategoryFilterVars.statusRowCancel;
-      } else {
+          DataListWithDateAndCategoryFilterVars.statusRowCancel) {
         dataC.listCategory.value =
             DataListWithDateAndCategoryFilterVars.statusRowAll;
       }
+
+      await Future.delayed(const Duration(milliseconds: 150));
+      dataC.listCategory.value =
+          DataListWithDateAndCategoryFilterVars.statusRowCancel;
 
       dialogC.add(const DialogMessageModel(
         title: 'Pembatalan Berhasil',

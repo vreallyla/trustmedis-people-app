@@ -13,8 +13,8 @@ import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
+import 'package:trustmedis_careezy/common/widgets/bottom_sheets/bottom_sheet_form_textarea.dart';
 import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
-import 'package:trustmedis_careezy/modules/main/screens/tabs/request/shift_switch/approval_details/widgets/shift_switch_approval_form_bottom_sheet.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/shift_switch/data/shift_switch_data_controller.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/shift_switch/shift_switch_vars.dart';
 import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
@@ -115,8 +115,18 @@ class ShiftSwitchApprovalDetailController extends GetxController {
 
   void onOpenForm(ShiftSwitchApprovalStatus status) {
     formHelpers.reset();
+    final kDesc = ShiftSwitchVars.comment;
+
     Get.bottomSheet(
-      ShiftSwitchApprovalDetailFormBottomSheet(status: status),
+      BottomSheetFormTextArea(
+        labelReason: status == ShiftSwitchApprovalStatus.approved
+            ? 'Disetujui'
+            : 'Ditolak',
+        onSubmit: () => onSubmit(status),
+        controller: formHelpers.getTextController(kDesc),
+        name: kDesc,
+        formHelpers: formHelpers,
+      ),
       isScrollControlled: true,
     );
   }

@@ -20,7 +20,6 @@ import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filte
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/data/leave_data_controller.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/leave/leave_vars.dart';
 
-
 class LeaveReqDetailController extends GetxController {
   final loading = true.obs;
   final loadingCancel = false.obs;
@@ -32,7 +31,6 @@ class LeaveReqDetailController extends GetxController {
   final loc = LocationHelpers();
 
   final dataC = Get.find<LeaveDataController>();
-
 
   // Dialog message controller instance
   final dialogC = Get.find<DialogMessageConttroler>();
@@ -133,10 +131,11 @@ class LeaveReqDetailController extends GetxController {
     formHelpers.formData[LeaveVars.cancellationReason].value.text = '';
 
     Get.bottomSheet(
-       BottomSheetFormTextArea(
+      BottomSheetFormTextArea(
         labelReason: 'Pembatalan',
         onSubmit: onCancel,
-        controller: formHelpers.getTextController(LeaveVars.description),
+        controller: formHelpers.getTextController(LeaveVars.cancellationReason),
+        name: LeaveVars.cancellationReason,
         formHelpers: formHelpers,
       ),
       isScrollControlled: true,

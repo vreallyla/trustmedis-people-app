@@ -127,6 +127,7 @@ class ForgotOvertimeApprovalDetailController extends GetxController {
         onSubmit: () => onSubmit(status),
         controller:
             formHelpers.getTextController(ForgotOvertimeVars.description),
+        name: ForgotOvertimeVars.description,
         formHelpers: formHelpers,
       ),
       isScrollControlled: true,

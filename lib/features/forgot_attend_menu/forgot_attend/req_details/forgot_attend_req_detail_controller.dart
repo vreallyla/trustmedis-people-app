@@ -126,6 +126,7 @@ class ForgotAttendReqDetailController extends GetxController {
         labelReason: 'Pembatalan',
         onSubmit: onCancel,
         controller: formHelpers.getTextController(ForgotAttendVars.description),
+        name:ForgotAttendVars.description,
         formHelpers: formHelpers,
       ),
       isScrollControlled: true,
