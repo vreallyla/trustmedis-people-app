@@ -18,7 +18,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
--
+- [Leave] - Perhitungan Total Cuti Salah pada Mobile [21048](https://redmine.trustmedis.net/issues/21048)
 
 ### Fixed
 

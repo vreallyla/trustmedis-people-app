@@ -115,7 +115,7 @@ class LeaveNewController extends GetxController {
 
     formHelpers.formData[LeaveVars.countDate].value = TextEditingController(
         text:
-            '${fetch['requestDays'] is! int ? 0 : fetch['requestDays']} Hari');
+            '${fetch['totalDays'] is! int ? 0 : fetch['totalDays']} Hari');
   }
 
   Future<void> setBalances() async {
