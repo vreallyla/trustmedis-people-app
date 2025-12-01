@@ -94,7 +94,10 @@ class ShiftSwitchDataController extends GetxController {
   Map<String, dynamic> onApprovalFilter(
       DataListWithDateAndCategoryFilterModel data) {
     Map vars = {
-      "aktif": {"is": true}
+      "aktif": {"is": true},
+      "shiftChange": {
+        "aktif": {"is": true}
+      }
     };
 
     String? status =
@@ -110,26 +113,23 @@ class ShiftSwitchDataController extends GetxController {
         getDateBeforeAndAfterMonth(data.monthYear ?? DateTime.now());
 
     return {
-      'pegawaiId': authC.vars.value.employeeId,
       'filter': {
         'and': [
           {
-            'approvals': {
-              "pegawaiId": {
-                'eq': authC.vars.value.employeeId,
-              }
+            "pegawaiId": {
+              'eq': authC.vars.value.employeeId,
             }
           },
           ...(vars.keys.isNotEmpty ? [vars] : []),
           {
             'and': [
               {
-                'tanggalTukar': {
+                'created_date': {
                   'lt': end,
                 },
               },
               {
-                'tanggalTukar': {
+                'created_date': {
                   'gt': start,
                 },
               },
@@ -141,9 +141,10 @@ class ShiftSwitchDataController extends GetxController {
   }
 
   DataListWithDateAndCategoryFilterRowModel onApprovalRow(
-      dynamic i, Map<String, dynamic> dt) {
+      dynamic i, Map<String, dynamic> row) {
+    final dt = row['shiftChange'] ?? {};
     String status =
-        DataListWithDateAndCategoryFilterVars.getStatusLabel(dt['status']);
+        DataListWithDateAndCategoryFilterVars.getStatusLabel(row['status']);
 
     return DataListWithDateAndCategoryFilterRowModel(
       title: dt['pegawaiPemohon']?['pegawaiNama'] ?? "Pengaju tidak diketahui",
@@ -155,8 +156,8 @@ class ShiftSwitchDataController extends GetxController {
       iconifyLeft: Assets.transLeave,
       statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
       statusValue: status,
-      onTap: () => Get.toNamed(
-          "${RouteKeys().shiftSwitch}/${dt['approvals'][0]?['id']}/approval"),
+      onTap: () =>
+          Get.toNamed("${RouteKeys().shiftSwitch}/${row['id']}/approval"),
     );
   }
 }

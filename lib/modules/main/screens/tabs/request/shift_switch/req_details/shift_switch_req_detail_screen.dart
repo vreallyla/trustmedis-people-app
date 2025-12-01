@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
 import 'package:trustmedis_careezy/common/widgets/buttons/button_back_or_submit_form.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/models/card_approver_model.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/scafold_transaction.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/shift_switch/req_details/shift_switch_req_detail_controller.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/shift_switch/shift_switch_vars.dart';
@@ -54,21 +55,32 @@ class ShiftSwitchReqDetailScreen extends StatelessWidget {
           final kTanggalTukar = c.details[ShiftSwitchVars.tanggalTukar];
 
           return ShiftSwitchDetails(
-            isLoading: c.loading.value,
-            employeeCode: kEmployeeCode,
-            employeeName: kEmployeeName,
-            divisionName: kDivision,
-            subDivisionName: kSubDivision,
-            status: kStatus,
-            comment: kComment,
-            shiftIdAwal: kShiftIdAwal,
-            shiftIdAkhir: kShiftIdAkhir,
-            pegawaiIdKepada: kPegawaiIdKepada,
-            tanggalTukar: kTanggalTukar is String
-                ? getCurrentDate(date: DateTime.parse(kTanggalTukar))
-                : null,
-            alasanTukar: kAlasanTukar,
-          );
+              isLoading: c.loading.value,
+              employeeCode: kEmployeeCode,
+              employeeName: kEmployeeName,
+              divisionName: kDivision,
+              subDivisionName: kSubDivision,
+              status: kStatus,
+              comment: kComment,
+              shiftIdAwal: kShiftIdAwal,
+              shiftIdAkhir: kShiftIdAkhir,
+              pegawaiIdKepada: kPegawaiIdKepada,
+              tanggalTukar: kTanggalTukar is String
+                  ? getCurrentDate(date: DateTime.parse(kTanggalTukar))
+                  : null,
+              alasanTukar: kAlasanTukar,
+              approvers:
+                  (c.details['approvals'] ?? []).map<CardApproverModel>((e) {
+                final emp = e['pegawai'] ?? {};
+                final pos = emp['jabatan']?['jabatan_nama'];
+                return CardApproverModel(
+                  name: emp['pegawaiNama'] ?? 'Nama Kosong',
+                  position: pos ?? 'Posisi Kosong',
+                  status: CardApproverModel.setStatus(e['status'] ?? ''),
+                  description: e[ShiftSwitchVars.comment] ?? '',
+                  imageUrl: emp?['filePhoto']?['pathUrl'],
+                );
+              }).toList());
         },
       ),
     );

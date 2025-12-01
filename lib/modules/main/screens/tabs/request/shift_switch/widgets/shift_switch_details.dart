@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/widgets/badge/badge_round_with_opts.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/card_approver_statuses.dart';
 import 'package:trustmedis_careezy/common/widgets/cards/card_row_detail_with_multiple_cols.dart';
 import 'package:trustmedis_careezy/common/widgets/cards/card_row_details.dart';
 import 'package:trustmedis_careezy/common/widgets/cards/card_with_head.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/models/card_approver_model.dart';
 import 'package:trustmedis_careezy/common/widgets/cards/models/card_row_detail_with_multiple_cols_model.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
 import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/shift_switch/shift_switch_vars.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/shift_switch/widgets/shift_switch_comment_bottom_sheet.dart';
@@ -25,6 +29,7 @@ class ShiftSwitchDetails extends StatelessWidget {
     this.alasanTukar,
     this.divisionName,
     this.subDivisionName,
+    this.approvers = const [],
   });
 
   final bool isLoading;
@@ -40,6 +45,7 @@ class ShiftSwitchDetails extends StatelessWidget {
   final String? subDivisionName;
   final String? status;
   final String? comment;
+  final List<CardApproverModel> approvers;
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +53,15 @@ class ShiftSwitchDetails extends StatelessWidget {
       enabled: isLoading,
       child: Column(
         children: [
+          if (isLoading || approvers.length > 1) ...[
+            CardApproverStatuses(
+              approvers: approvers,
+              isLoading: isLoading,
+            ),
+            MSpacingGap(
+              level: SpacingLevel.l2,
+            ),
+          ],
           // DATA DETAILS
           CardWithHead(
             titleBgGradients: headVariantBlue,
@@ -65,7 +80,15 @@ class ShiftSwitchDetails extends StatelessWidget {
                                       .statusRowPending) ==
                               status;
 
-                      if (isPending) return;
+                      final bool isCanceled =
+                          DataListWithDateAndCategoryFilterVars.getStatusQuery(
+                                  DataListWithDateAndCategoryFilterVars
+                                      .statusRowCancel) ==
+                              status;
+
+                      if (isPending || (approvers.length > 1 && !isCanceled)) {
+                        return;
+                      }
 
                       Get.bottomSheet(
                         ShiftSwitchCommentBottomSheet(
