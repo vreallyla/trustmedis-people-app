@@ -114,7 +114,7 @@ abstract class RShiftSwitchQuery {
         aktif
         alasanTukar
         cancellationReason
-        approvals(filter: { aktif: { is: true } }, sorting: []) {
+        approvals(filter: { aktif: { is: true } }, sorting: [{ field: level, direction: ASC }]) {
           aktif
           comment
           created_by
@@ -199,7 +199,7 @@ abstract class RShiftSwitchQuery {
         updated_by
         updated_date
         shiftChange {
-          approvals(filter: { aktif: { is: true } }, sorting: []) {
+          approvals(filter: { aktif: { is: true } }, sorting: [{ field: level, direction: ASC }]) {
             aktif
             comment
             created_by
