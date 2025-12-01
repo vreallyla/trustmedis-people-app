@@ -24,6 +24,7 @@ enum ShiftSwitchApprovalStatus { approved, rejected }
 class ShiftSwitchApprovalDetailController extends GetxController {
   final loading = true.obs;
   final isConfirmed = false.obs;
+  final isApproveable = false.obs;
 
   final dataC = Get.find<ShiftSwitchDataController>();
 
@@ -103,6 +104,14 @@ class ShiftSwitchApprovalDetailController extends GetxController {
     shiftSwitchDetails.value = fetch['shiftChange'] ?? {};
     employeeDetails.value =
         (fetch['shiftChange'] ?? {})['pegawaiPemohon'] ?? {};
+
+    approvalDetails.value = shiftSwitchDetails['approvals'] ?? [];
+    final approveIndex =
+        approvalDetails.indexWhere((e) => e['id']?.toString() == id);
+
+    isApproveable.value = approvalDetails.length == 1 ||
+        approveIndex == 0 ||
+        approvalDetails[approveIndex - 1]['status'] == 'APPROVED';
 
     if (fetch['status'] is String) {
       isConfirmed.value = shiftSwitchDetails['status'] !=

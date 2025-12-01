@@ -40,40 +40,39 @@ abstract class RShiftSwitchQuery {
   """;
 
   static String approvalList = r"""
-   query RequestShiftApprovalMany(
-      $filter: ShiftChangeFilter! = { aktif: { is: true } }
-      $pegawaiId: Int!
+   query ShiftChangeApprovals(
+      $filter: ShiftChangeApprovalFilter! = {
+        aktif: { is: true }
+        shiftChange: { aktif: { is: true } }
+      }
       $paging: OffsetPaging! = { limit: 10 }
     ) {
-      requestShiftChangeMany(
+      shiftChangeApprovals(
         filter: $filter
         paging: $paging
-        sorting: [{ direction: DESC, field: tanggalTukar }]
+        sorting: [{ direction: DESC, field: created_date }]
       ) {
         nodes {
-          aktif
-          status
-          alasanTukar
-          approvals(filter: { aktif: { is: true }, pegawaiId: { eq: $pegawaiId } }, sorting: []) {
-            id
-            status
-          }
-          pegawaiPemohon {
-            pegawaiNama
-          }
-          created_by
-          created_date
           id
-          pegawaiId
-          pegawaiIdKepada
-          shiftAkhir {
-            nama
+          status
+          shiftChange {
+            aktif
+            alasanTukar
+            status
+            created_by
+            created_date
+            id
+            pegawaiId
+            pegawaiIdKepada
+            shiftAkhir {
+              nama
+            }
+            shiftIdAkhir
+            shiftIdAwal
+            tanggalTukar
+            updated_by
+            updated_date
           }
-          shiftIdAkhir
-          shiftIdAwal
-          tanggalTukar
-          updated_by
-          updated_date
         }
         pageInfo {
           hasNextPage
@@ -124,6 +123,9 @@ abstract class RShiftSwitchQuery {
           id
           pegawai {
             pegawaiNama
+            jabatan {
+              jabatan_nama
+            }
           }
           pegawaiId
           status
@@ -197,6 +199,25 @@ abstract class RShiftSwitchQuery {
         updated_by
         updated_date
         shiftChange {
+          approvals(filter: { aktif: { is: true } }, sorting: []) {
+            aktif
+            comment
+            created_by
+            created_date
+            dateApproval
+            id
+            pegawai {
+              pegawaiNama
+              jabatan {
+                jabatan_nama
+              }
+            }
+            pegawaiId
+            status
+            tukarShiftId
+            updated_by
+            updated_date
+          }
           cancellationReason
           status
           aktif
