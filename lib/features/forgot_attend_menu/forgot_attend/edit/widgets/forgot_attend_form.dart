@@ -120,9 +120,9 @@ class ForgotAttendForm extends StatelessWidget {
                     values: c.formHelpers.getComboBoxValues(kType),
                     data: [
                       ComboBoxModel(
-                          value: 'Lupa jam masuk', label: 'Lupa jam masuk'),
+                          value: 'Lupa jam masuk', label: 'Lupa Jam Masuk'),
                       ComboBoxModel(
-                          value: 'Lupa jam keluar', label: 'Lupa jam keluar'),
+                          value: 'Lupa jam keluar', label: 'Lupa Jam Keluar'),
                     ],
                   ),
                   // END: OVERTIME TYPE INPUT COMBOBOX

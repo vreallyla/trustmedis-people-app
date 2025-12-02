@@ -23,7 +23,7 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 
 - [Lupa Absensi] - Perhitungan Total Cuti Salah pada Mobile [21230](https://redmine.trustmedis.net/issues/21230)
-
+- [Profile] - Button "Keluar" Menghilang pada Halaman Profil karena Issue State Management [21229](https://redmine.trustmedis.net/issues/21229)
 
 ### Deprecated
 
