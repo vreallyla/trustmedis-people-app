@@ -18,11 +18,12 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- [Leave] - Perhitungan Total Cuti Salah pada Mobile [21048](https://redmine.trustmedis.net/issues/21048)
+- [Leave] - Button Batalkan Tidak Berfungsi pada Halaman Lupa Absensi [21048](https://redmine.trustmedis.net/issues/21048)
 
 ### Fixed
 
--
+- [Lupa Absensi] - Perhitungan Total Cuti Salah pada Mobile [21230](https://redmine.trustmedis.net/issues/21230)
+
 
 ### Deprecated
 

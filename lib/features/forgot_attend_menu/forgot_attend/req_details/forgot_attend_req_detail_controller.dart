@@ -125,8 +125,8 @@ class ForgotAttendReqDetailController extends GetxController {
       BottomSheetFormTextArea(
         labelReason: 'Pembatalan',
         onSubmit: onCancel,
-        controller: formHelpers.getTextController(ForgotAttendVars.description),
-        name:ForgotAttendVars.description,
+        controller: formHelpers.getTextController(ForgotAttendVars.cancellationReason),
+        name:ForgotAttendVars.cancellationReason,
         formHelpers: formHelpers,
       ),
       isScrollControlled: true,
