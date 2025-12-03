@@ -133,11 +133,35 @@ class DispensationDataController extends GetxController {
         DataListWithDateAndCategoryFilterVars.getStatusQuery(data.category);
 
     if (status != null) {
-      vars = {
-        // 'dispensationRequest': {
-          'status': {'eq': status}
-        // },
-      };
+      vars = status == 'CANCELLED'
+          ? {
+              'or': [
+                {
+                  'status': {'eq': status}
+                },
+                {
+                  "dispensationRequest": {
+                    "status": {
+                      "eq": status,
+                    }
+                  }
+                }
+              ]
+            }
+          : {
+              'and': [
+                {
+                  'status': {'eq': status}
+                },
+                {
+                  "dispensationRequest": {
+                    "status": {
+                      "neq": 'CANCELLED',
+                    }
+                  }
+                }
+              ]
+            };
     }
 
     final [start, end] =
@@ -176,13 +200,14 @@ class DispensationDataController extends GetxController {
     final request = dt['dispensationRequest'] ?? {};
     final employee = request['employee'] ?? {};
     final dispensation = request['dispensation'] ?? {};
-    String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
-      dt['status'],
-    );
     String? startDayDate = request['startDate'] == request['endDate'] ||
             request['startDate'] is! String
         ? null
         : (request['startDate'].split('-')[2]);
+
+    String status = request['status'];
+    status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
+        status == 'CANCELLED' ? status : dt['status']);
 
     if (startDayDate != null) {
       startDayDate =

@@ -104,9 +104,35 @@ class ShiftSwitchDataController extends GetxController {
         DataListWithDateAndCategoryFilterVars.getStatusQuery(data.category);
 
     if (status != null) {
-      vars = {
-        'status': {'eq': status}
-      };
+      vars = status == 'CANCELLED'
+          ? {
+              'or': [
+                {
+                  'status': {'eq': status}
+                },
+                {
+                  "shiftChange": {
+                    "status": {
+                      "eq": status,
+                    }
+                  }
+                }
+              ]
+            }
+          : {
+              'and': [
+                {
+                  'status': {'eq': status}
+                },
+                {
+                  "shiftChange": {
+                    "status": {
+                      "neq": 'CANCELLED',
+                    }
+                  }
+                }
+              ]
+            };
     }
 
     final [start, end] =
@@ -143,8 +169,11 @@ class ShiftSwitchDataController extends GetxController {
   DataListWithDateAndCategoryFilterRowModel onApprovalRow(
       dynamic i, Map<String, dynamic> row) {
     final dt = row['shiftChange'] ?? {};
-    String status =
-        DataListWithDateAndCategoryFilterVars.getStatusLabel(row['status']);
+
+    String? status = dt['status'];
+    status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
+        status == 'CANCELLED' ? status : row['status']);
+
 
     return DataListWithDateAndCategoryFilterRowModel(
       title: dt['pegawaiPemohon']?['pegawaiNama'] ?? "Pengaju tidak diketahui",

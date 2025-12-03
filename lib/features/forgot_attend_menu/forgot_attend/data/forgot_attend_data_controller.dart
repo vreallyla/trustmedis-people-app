@@ -24,7 +24,7 @@ class ForgotAttendDataController extends GetxController {
 
   @override
   void onInit() {
-    // 
+    //
     super.onInit();
 
     _everTabActive = ever(tabActive, (callback) {
@@ -116,11 +116,35 @@ class ForgotAttendDataController extends GetxController {
         DataListWithDateAndCategoryFilterVars.getStatusQuery(data.category);
 
     if (status != null) {
-      vars = {
-        // 'forgotAttendanceRequest': {
-          'status': {'eq': status}
-        // }
-      };
+      vars = status == 'CANCELLED'
+          ? {
+              'or': [
+                {
+                  'status': {'eq': status}
+                },
+                {
+                  "forgotAttendanceRequest": {
+                    "status": {
+                      "eq": status,
+                    }
+                  }
+                }
+              ]
+            }
+          : {
+              'and': [
+                {
+                  'status': {'eq': status}
+                },
+                {
+                  "forgotAttendanceRequest": {
+                    "status": {
+                      "neq": 'CANCELLED',
+                    }
+                  }
+                }
+              ]
+            };
     }
 
     final [start, end] =
@@ -155,9 +179,9 @@ class ForgotAttendDataController extends GetxController {
     final request = dt['forgotAttendanceRequest'] ?? {};
     final employee = request['employee'] ?? {};
 
-    String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
-      dt['status'],
-    );
+    String status = request['status'];
+    status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
+        status == 'CANCELLED' ? status : dt['status']);
 
     return DataListWithDateAndCategoryFilterRowModel(
       title: employee['pegawaiNama'] ?? 'Tidak diketahui',

@@ -67,6 +67,9 @@ abstract class RShiftSwitchQuery {
             shiftAkhir {
               nama
             }
+            pegawaiPemohon {
+              pegawaiNama
+            }
             shiftIdAkhir
             shiftIdAwal
             tanggalTukar

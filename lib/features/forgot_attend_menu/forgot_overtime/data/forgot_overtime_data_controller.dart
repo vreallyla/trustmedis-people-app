@@ -115,11 +115,35 @@ class ForgotOvertimeDataController extends GetxController {
         DataListWithDateAndCategoryFilterVars.getStatusQuery(data.category);
 
     if (status != null) {
-      vars = {
-        // 'forgotAttendanceOvertimeRequest': {
-        'status': {'eq': status}
-        // },
-      };
+      vars = status == 'CANCELLED'
+          ? {
+              'or': [
+                {
+                  'status': {'eq': status}
+                },
+                {
+                  "forgotAttendanceOvertimeRequest": {
+                    "status": {
+                      "eq": status,
+                    }
+                  }
+                }
+              ]
+            }
+          : {
+              'and': [
+                {
+                  'status': {'eq': status}
+                },
+                {
+                  "forgotAttendanceOvertimeRequest": {
+                    "status": {
+                      "neq": 'CANCELLED',
+                    }
+                  }
+                }
+              ]
+            };
     }
 
     final [start, end] =
@@ -153,9 +177,10 @@ class ForgotOvertimeDataController extends GetxController {
       int i, Map<String, dynamic> dt) {
     final request = dt['forgotAttendanceOvertimeRequest'] ?? {};
     final employee = request['employee'] ?? {};
-    String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
-      dt['status'],
-    );
+
+    String status = request['status'];
+    status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
+        status == 'CANCELLED' ? status : dt['status']);
 
     return DataListWithDateAndCategoryFilterRowModel(
       title: employee['pegawaiNama'] ?? 'Tidak diketahui',

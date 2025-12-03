@@ -4,21 +4,21 @@ import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/widgets/buttons/button_primary.dart';
 import 'package:trustmedis_careezy/common/widgets/forms/input_textarea.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/bottom_sheet_canvas.dart';
-import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/forgot_attend/approval_details/forgot_attend_approval_detail_controller.dart';
-import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/forgot_attend/forgot_attend_vars.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/shift_switch/approval_details/shift_switch_approval_detail_controller.dart';
+import 'package:trustmedis_careezy/modules/main/screens/tabs/request/shift_switch/shift_switch_vars.dart';
 
-class ForgotAttendApprovalDetailFormBottomSheet extends StatelessWidget {
-  const ForgotAttendApprovalDetailFormBottomSheet(
+class ShiftSwitchApprovalDetailFormBottomSheet extends StatelessWidget {
+  const ShiftSwitchApprovalDetailFormBottomSheet(
       {super.key, required this.status});
 
-  final ForgotAttendApprovalStatus status;
+  final ShiftSwitchApprovalStatus status;
 
   @override
   Widget build(BuildContext context) {
-    final c = Get.find<ForgotAttendApprovalDetailController>();
+    final c = Get.find<ShiftSwitchApprovalDetailController>();
 
-    final isApprove = status == ForgotAttendApprovalStatus.approved;
-    final kDesc = ForgotAttendVars.description;
+    final isApprove = status == ShiftSwitchApprovalStatus.approved;
+    final kDesc = ShiftSwitchVars.comment;
 
     return ButtomSheetCavas(
         title: "Alasan ${isApprove ? 'Disetujui' : 'Ditolak'}",
@@ -31,7 +31,7 @@ class ForgotAttendApprovalDetailFormBottomSheet extends StatelessWidget {
               height: 126,
               child: InputTextArea(
                 controller: c.formHelpers.getTextController(kDesc),
-                label: ForgotAttendLabel.description,
+                label: ShiftSwitchLabel.description,
                 isSmall: true,
                 formHelpers: c.formHelpers,
                 rules: const [InputTextAreaRules.required],
