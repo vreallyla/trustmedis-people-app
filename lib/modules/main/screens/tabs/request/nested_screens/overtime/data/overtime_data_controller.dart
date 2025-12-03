@@ -122,11 +122,35 @@ class OvertimeDataController extends GetxController {
         DataListWithDateAndCategoryFilterVars.getStatusQuery(data.category);
 
     if (status != null) {
-      vars = {
-        'overtimeRequest': {
-          'status': {'eq': status}
-        },
-      };
+      vars = status == 'CANCELLED'
+          ? {
+              'or': [
+                {
+                  'status': {'eq': status}
+                },
+                {
+                  "overtimeRequest": {
+                    "status": {
+                      "eq": status,
+                    }
+                  }
+                }
+              ]
+            }
+          : {
+              'and': [
+                {
+                  'status': {'eq': status}
+                },
+                {
+                  "overtimeRequest": {
+                    "status": {
+                      "neq": 'CANCELLED',
+                    }
+                  }
+                }
+              ]
+            };
     }
 
     final [start, end] =
@@ -162,9 +186,9 @@ class OvertimeDataController extends GetxController {
     final request = dt['overtimeRequest'] ?? {};
     final overtime = (request['overtime'] ?? {});
 
-    String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
-      request['status'],
-    );
+    String status = request['status'];
+    status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
+        status == 'CANCELLED' ? status : dt['status']);
 
     /// Calculates the total hours between the start and end times.
     /// Updates the total hours in the form.

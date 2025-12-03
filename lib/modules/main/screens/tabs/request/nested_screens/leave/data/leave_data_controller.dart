@@ -119,11 +119,35 @@ class LeaveDataController extends GetxController {
         DataListWithDateAndCategoryFilterVars.getStatusQuery(data.category);
 
     if (status != null) {
-      vars = {
-        // 'leaveRequest': {
-        'status': {'eq': status}
-        // },
-      };
+      vars = status == 'CANCELLED'
+          ? {
+              'or': [
+                {
+                  'status': {'eq': status}
+                },
+                {
+                  "leaveRequest": {
+                    "status": {
+                      "eq": status,
+                    }
+                  }
+                }
+              ]
+            }
+          : {
+              'and': [
+                {
+                  'status': {'eq': status}
+                },
+                {
+                  "leaveRequest": {
+                    "status": {
+                      "neq": 'CANCELLED',
+                    }
+                  }
+                }
+              ]
+            };
     }
 
     final [start, end] =
@@ -159,9 +183,10 @@ class LeaveDataController extends GetxController {
     final employee = request['employee'] ?? {};
     final leave = request['leave'] ?? {};
 
-    String status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
-      dt['status'],
-    );
+    String status = request['status'];
+    status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
+        status == 'CANCELLED' ? status : dt['status']);
+
     return DataListWithDateAndCategoryFilterRowModel(
       title: employee['pegawaiNama'] ?? 'Pegawai tidak diketahui',
       subtitle1: dt['createdAt'] != null

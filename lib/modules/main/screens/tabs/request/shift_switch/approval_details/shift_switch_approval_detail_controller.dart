@@ -109,9 +109,10 @@ class ShiftSwitchApprovalDetailController extends GetxController {
     final approveIndex =
         approvalDetails.indexWhere((e) => e['id']?.toString() == id);
 
-    isApproveable.value = approvalDetails.length == 1 ||
-        approveIndex == 0 ||
-        approvalDetails[approveIndex - 1]['status'] == 'APPROVED';
+    isApproveable.value = approvalDetails.length == 1 &&
+        (approveIndex == 0 ||
+            approvalDetails[approveIndex - 1]['status'] == 'APPROVED') &&
+        approvalDetails[approveIndex]['status'] == 'PENDING';
 
     if (fetch['status'] is String) {
       isConfirmed.value = shiftSwitchDetails['status'] !=
