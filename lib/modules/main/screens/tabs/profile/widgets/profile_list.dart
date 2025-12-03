@@ -77,21 +77,19 @@ class ProfileList extends StatelessWidget {
             ),
             if (dotenv.env['ZOHO_SALESIQ_APP_KEY'] != null &&
                 dotenv.env['ZOHO_SALESIQ_ACCESS_KEY'] != null)
-              Obx(
-                () => ButtonCard(
-                  title: 'Pusat Bantuan',
-                  imageUrl: Assets.profileMenuHelp,
-                  imageBg: MColors.indigo.l0,
-                  imageType: ButtonCardType.assetSvg,
-                  hasHr: true,
-                  hasChevron: true,
-                  onPressed: () {
-                    ZohoSalesIQ.setVisitorName(
-                        c.authC.vars.value.employeeName ?? '');
-                    ZohoSalesIQ.setVisitorEmail(c.authC.vars.value.email ?? '');
-                    ZohoSalesIQ.show();
-                  },
-                ),
+              ButtonCard(
+                title: 'Pusat Bantuan',
+                imageUrl: Assets.profileMenuHelp,
+                imageBg: MColors.indigo.l0,
+                imageType: ButtonCardType.assetSvg,
+                hasHr: true,
+                hasChevron: true,
+                onPressed: () {
+                  ZohoSalesIQ.setVisitorName(
+                      c.authC.vars.value.employeeName ?? '');
+                  ZohoSalesIQ.setVisitorEmail(c.authC.vars.value.email ?? '');
+                  ZohoSalesIQ.show();
+                },
               )
             else
               ButtonCard(
