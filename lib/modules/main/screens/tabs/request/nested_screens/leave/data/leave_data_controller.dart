@@ -183,7 +183,7 @@ class LeaveDataController extends GetxController {
     final employee = request['employee'] ?? {};
     final leave = request['leave'] ?? {};
 
-    String status = request['status'];
+    String? status = request['status'];
     status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
         status == 'CANCELLED' ? status : dt['status']);
 
