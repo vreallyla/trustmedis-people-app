@@ -179,7 +179,7 @@ class ForgotAttendDataController extends GetxController {
     final request = dt['forgotAttendanceRequest'] ?? {};
     final employee = request['employee'] ?? {};
 
-    String status = request['status'];
+    String? status = request['status'];
     status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
         status == 'CANCELLED' ? status : dt['status']);
 

@@ -186,7 +186,7 @@ class OvertimeDataController extends GetxController {
     final request = dt['overtimeRequest'] ?? {};
     final overtime = (request['overtime'] ?? {});
 
-    String status = request['status'];
+    String? status = request['status'];
     status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
         status == 'CANCELLED' ? status : dt['status']);
 

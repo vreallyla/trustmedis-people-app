@@ -205,7 +205,7 @@ class DispensationDataController extends GetxController {
         ? null
         : (request['startDate'].split('-')[2]);
 
-    String status = request['status'];
+    String? status = request['status'];
     status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
         status == 'CANCELLED' ? status : dt['status']);
 
@@ -213,6 +213,7 @@ class DispensationDataController extends GetxController {
       startDayDate =
           startDayDate[0] == '0' ? startDayDate.substring(1) : startDayDate;
     }
+    
 
     return DataListWithDateAndCategoryFilterRowModel(
       title: employee['pegawaiNama'] ?? 'Pegawai tidak diketahui',
