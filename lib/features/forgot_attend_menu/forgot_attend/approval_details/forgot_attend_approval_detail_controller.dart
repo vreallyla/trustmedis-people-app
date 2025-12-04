@@ -101,7 +101,7 @@ class ForgotAttendApprovalDetailController extends GetxController {
     final approveIndex =
         approvalDetails.indexWhere((e) => e['id']?.toString() == id);
     
-    isApproveable.value = approvalDetails.length == 1 &&
+    isApproveable.value = approvalDetails.isNotEmpty &&
         (approveIndex == 0 ||
             approvalDetails[approveIndex - 1]['status'] == 'APPROVED') &&
         approvalDetails[approveIndex]['status'] == 'PENDING';

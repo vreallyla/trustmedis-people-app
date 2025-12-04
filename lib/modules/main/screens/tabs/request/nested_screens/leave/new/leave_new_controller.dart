@@ -290,7 +290,7 @@ class LeaveNewController extends GetxController {
       dialogC.add(const DialogMessageModel(
         title: 'Pengajuan Cuti Berhasil',
         message:
-            'Pengajuan dispensasi Anda berhasil. Anda dapat melihat status dispensasi.',
+            'Pengajuan cuti Anda berhasil. Anda dapat melihat status cuti.',
         typeMsg: DialogMessageType.success,
       ));
     } catch (err) {
@@ -298,7 +298,7 @@ class LeaveNewController extends GetxController {
 
       if (GetKeys.checkError(err)) return;
 
-      String defaultMsg = 'Pengajuan dispensasi Anda gagal. Silakan coba lagi.';
+      String defaultMsg = 'Pengajuan cuti Anda gagal. Silakan coba lagi.';
 
       dialogC.add(DialogMessageModel(
         message: err is Map ? err['message'] ?? defaultMsg : defaultMsg,
