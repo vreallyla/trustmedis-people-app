@@ -49,27 +49,25 @@ abstract class NotificationQuery {
   """;
 
   static String announceDetails=r"""
-  query NotificationOne($id: ID!) {
-    notificationOne(id: $id) {
-      type
-      mNotif{
-        id
-        authorEmployee {
-          pegawaiNama
-          filePhoto {
-            pathUrl
-          }
-        }
-        priority
-        title
-        message
-        date
-        files {
+  query MasterNotificationOne($id: ID!) {
+    masterNotificationOne(id: $id) {
+      __typename
+      id
+      authorEmployee {
+        pegawaiNama
+        filePhoto {
           pathUrl
-          extension
-          originalName
-          id
         }
+      }
+      priority
+      title
+      message
+      date
+      files {
+        pathUrl
+        extension
+        originalName
+        id
       }
     }
   }

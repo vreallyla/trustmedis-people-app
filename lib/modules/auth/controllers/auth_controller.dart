@@ -162,6 +162,7 @@ class AuthController extends GetxController {
         variables: vars,
         useBranch: false,
         useToken: false,
+        showQuery: true,
         showError: false,
         headers: {
           'x-client-code': branchCode,
