@@ -32,14 +32,11 @@ class AnnounceDetailController extends GetxController {
         },
       );
 
-
-      if (fetch == null ||
-          fetch['__typename'] != 'Notification' ||
-          (fetch['type'] ?? '').toUpperCase() != 'ANNOUNCEMENT') {
+      if (fetch == null || fetch['__typename'] != 'MasterNotification') {
         throw Exception('Failed to fetch notification details');
       }
 
-      data.value = fetch['mNotif'] ?? {};
+      data.value = fetch ;
 
       // Process fetch result if needed
     } catch (e) {

@@ -209,7 +209,8 @@ class NotificationController extends GetxController {
               : Assets.userPlaceHolder;
 
           type = NotificationEnum.announcement;
-          id = data['mNotif']['id'];
+          
+          id = data['id'];
           subtitle = getCurrentDateWithTime(
               date: DateTime.parse(data['date']).toLocal());
         }
