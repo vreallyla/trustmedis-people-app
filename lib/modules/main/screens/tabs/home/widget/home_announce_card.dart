@@ -60,162 +60,156 @@ class HomeAnnounceCard extends StatelessWidget {
             // START: MESSAGE CARD ---------------------------------------------
             CardPlain(
               bgColor: MColors.grey.l0,
-              child: Column(
-                children: [
-                  InkWell(
-                    onTap: () => Get.toNamed(
-                      RouteKeys().announceDetails.replaceFirst(
-                            ':id',
-                            (c.announcements[index]['id'] ?? '').toString(),
-                          ),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
+              child: InkWell(
+                onTap: () => Get.toNamed(
+                  RouteKeys().announceDetails.replaceFirst(
+                        ':id',
+                        (data['id'] ?? '').toString(),
+                      ),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Row(
                       children: [
-                        Row(
-                          children: [
-                            Skeleton.replace(
-                              replace: c.carouselLoading.value,
-                              replacement: Bone.circle(
-                                size: 32,
-                              ),
-                              child: (author?['filePhoto']?['pathUrl']) != null
-                                  ? ImageNetwork(
-                                      imageUrl: author['filePhoto']['pathUrl'],
-                                      isRounded: true,
-                                    )
-                                  : ClipRRect(
-                                      borderRadius: BorderRadius.circular(64),
-                                      child: Image.asset(
-                                        Assets.userPlaceHolder,
-                                        height: 32,
-                                        width: 32,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                            ),
-                            MSpacingGap(
-                              level: SpacingLevel.l1_5,
-                              symmetric: MSpacingType.horizontal,
-                            ),
-                            Expanded(
-                                child: Skeleton.replace(
-                              replace: c.carouselLoading.value,
-                              replacement: Bone.multiText(
-                                width: 120,
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  MText(
-                                    text:
-                                        '${author['pegawaiNama'] ?? 'Nama kosong'} Memposting Pengumuman',
-                                    level: MTextLevel.xxs,
-                                    isBold: true,
-                                    isElipsis: true,
+                        Skeleton.replace(
+                          replace: c.carouselLoading.value,
+                          replacement: Bone.circle(
+                            size: 32,
+                          ),
+                          child: (author?['filePhoto']?['pathUrl']) != null
+                              ? ImageNetwork(
+                                  imageUrl: author['filePhoto']['pathUrl'],
+                                  isRounded: true,
+                                )
+                              : ClipRRect(
+                                  borderRadius: BorderRadius.circular(64),
+                                  child: Image.asset(
+                                    Assets.userPlaceHolder,
+                                    height: 32,
+                                    width: 32,
+                                    fit: BoxFit.cover,
                                   ),
-                                  MSpacingGap(
-                                    level: SpacingLevel.l0_5,
-                                  ),
-                                  MText(
-                                    text: data['date'] != null
-                                        ? getCurrentDateWithTime(
-                                            date: DateTime.parse(data['date'])
-                                                .toLocal())
-                                        : 'Tanggal tidak tersedia',
-                                    level: MTextLevel.xxs,
-                                    color: MColors.dark.l3,
-                                    isElipsis: true,
-                                  ),
-                                ],
-                              ),
-                            ))
-                          ],
+                                ),
                         ),
-                        // GAP
-                        const MSpacingGap(
-                          level: SpacingLevel.l2,
+                        MSpacingGap(
+                          level: SpacingLevel.l1_5,
+                          symmetric: MSpacingType.horizontal,
                         ),
-
-                        // MESSAGE
-                        CardPlain(
-                          paddingLevel: SpacingLevel.l1_5,
-                          roundLevel: SpacingLevel.l1,
-                          borderColor: Colors.white,
+                        Expanded(
+                            child: Skeleton.replace(
+                          replace: c.carouselLoading.value,
+                          replacement: Bone.multiText(
+                            width: 120,
+                          ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Row(
-                                children: [
-                                  Skeleton.replace(
-                                    replace: c.carouselLoading.value,
-                                    replacement: Bone.button(
-                                      width: 60,
-                                      height: 20,
-                                      borderRadius: BorderRadius.circular(4),
-                                    ),
-                                    child: BadgeSmall(
-                                      text: StringHelpers.toUcwords(
-                                          data['priority'] ?? 'Unknown'),
-                                      bgColor: AnnounceDetailVars.labelBgColors[
-                                              (data['priority'] ?? '')
-                                                  .toUpperCase()] ??
-                                          MColors.grey.l0,
-                                      textColor:
-                                          AnnounceDetailVars.labelTextColors[
-                                                  (data['priority'] ?? '')
-                                                      .toUpperCase()] ??
-                                              MColors.grey.l6,
-                                    ),
-                                  ),
-                                  MSpacingGap(
-                                    level: SpacingLevel.l1,
-                                    symmetric: MSpacingType.horizontal,
-                                  ),
-                                  Expanded(
-                                    child: Skeleton.replace(
-                                      replace: c.carouselLoading.value,
-                                      replacement: Bone.text(
-                                        width: 162,
-                                      ),
-                                      child: MText(
-                                        text:
-                                            data['title'] ?? 'Judul Tidak Ada',
-                                        level: MTextLevel.xs,
-                                        isBold: true,
-                                        isElipsis: true,
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                              MText(
+                                text:
+                                    '${author['pegawaiNama'] ?? 'Nama kosong'} Memposting Pengumuman',
+                                level: MTextLevel.xxs,
+                                isBold: true,
+                                isElipsis: true,
                               ),
                               MSpacingGap(
-                                level: SpacingLevel.l1_5,
+                                level: SpacingLevel.l0_5,
                               ),
+                              MText(
+                                text: data['date'] != null
+                                    ? getCurrentDateWithTime(
+                                        date: DateTime.parse(data['date'])
+                                            .toLocal())
+                                    : 'Tanggal tidak tersedia',
+                                level: MTextLevel.xxs,
+                                color: MColors.dark.l3,
+                                isElipsis: true,
+                              ),
+                            ],
+                          ),
+                        ))
+                      ],
+                    ),
+                    // GAP
+                    const MSpacingGap(
+                      level: SpacingLevel.l2,
+                    ),
+
+                    // MESSAGE
+                    CardPlain(
+                      paddingLevel: SpacingLevel.l1_5,
+                      roundLevel: SpacingLevel.l1,
+                      borderColor: Colors.white,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
                               Skeleton.replace(
                                 replace: c.carouselLoading.value,
-                                replacement: Bone.multiText(
-                                  width: double.infinity,
-                                  lines: 1,
+                                replacement: Bone.button(
+                                  width: 60,
+                                  height: 20,
+                                  borderRadius: BorderRadius.circular(4),
                                 ),
-                                child: MText(
-                                  text: (data['message'] ??
-                                          'Tidak ada pesan tersedia')
-                                      .replaceAll(r'\n\n', '\n')
-                                      .replaceAll(r'\n', '\n'),
-                                  maxLines: 2,
-                                  isElipsis: true,
-                                  level: MTextLevel.xs,
-                                  align: TextAlign.left,
+                                child: BadgeSmall(
+                                  text: StringHelpers.toUcwords(
+                                      data['priority'] ?? 'Unknown'),
+                                  bgColor: AnnounceDetailVars.labelBgColors[
+                                          (data['priority'] ?? '')
+                                              .toUpperCase()] ??
+                                      MColors.grey.l0,
+                                  textColor: AnnounceDetailVars.labelTextColors[
+                                          (data['priority'] ?? '')
+                                              .toUpperCase()] ??
+                                      MColors.grey.l6,
+                                ),
+                              ),
+                              MSpacingGap(
+                                level: SpacingLevel.l1,
+                                symmetric: MSpacingType.horizontal,
+                              ),
+                              Expanded(
+                                child: Skeleton.replace(
+                                  replace: c.carouselLoading.value,
+                                  replacement: Bone.text(
+                                    width: 162,
+                                  ),
+                                  child: MText(
+                                    text: data['title'] ?? 'Judul Tidak Ada',
+                                    level: MTextLevel.xs,
+                                    isBold: true,
+                                    isElipsis: true,
+                                  ),
                                 ),
                               ),
                             ],
                           ),
-                        ),
-                      ],
+                          MSpacingGap(
+                            level: SpacingLevel.l1_5,
+                          ),
+                          Skeleton.replace(
+                            replace: c.carouselLoading.value,
+                            replacement: Bone.multiText(
+                              width: double.infinity,
+                              lines: 1,
+                            ),
+                            child: MText(
+                              text: (data['message'] ??
+                                      'Tidak ada pesan tersedia')
+                                  .replaceAll(r'\n\n', '\n')
+                                  .replaceAll(r'\n', '\n'),
+                              maxLines: 2,
+                              isElipsis: true,
+                              level: MTextLevel.xs,
+                              align: TextAlign.left,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
             // END: MESSAGE CARD ---------------------------------------------
