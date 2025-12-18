@@ -72,6 +72,73 @@ class NotificationHelpers extends ChangeNotifier {
       splashC.notifPayload.value = null;
     }
 
+    // redirect to any transactions
+    if (payload['redirectRoute'] is String &&
+        [int, String].contains(payload['id'].runtimeType) &&
+        [
+          'APPROVAL_LEAVE',
+          'REQUEST_LEAVE',
+          // 'REQUEST_OVERTIME',
+          // 'APPROVAL_OVERTIME',
+          // 'REQUEST_DISPENSATION',
+          // 'APPROVAL_DISPENSATION',
+          // 'REMINDER_CHECKIN_OVERTIME',
+          // 'REMINDER_CHECKOUT_OVERTIME',
+          // 'APPROVAL_OUTSITE',
+          // 'SKPD_VERIFY_OUTSITE',
+          // 'PARTICIPANT_OUTSITE',
+          // 'REQUEST_OUTSITE',
+        ].contains(payload['key'].toString().toUpperCase())) {
+      // vars
+      final String? id = payload['id']?.toString();
+      final String approvalId = (payload['approvalId'] ?? '').toString();
+      final routeName = payload['redirectRoute'];
+      final String dataListRouteName = routeName.split('/:id')[0];
+
+      if (id == null || id.isEmpty) return;
+
+      // update the main menu key to home
+      String key = MainVars.tHome;
+      mainC.updateMenuKey(key);
+
+      // if the app is not terminated, we can redirect to the main screen
+      Get.offAllNamed(RouteKeys().main);
+      const Duration(milliseconds: 500);
+
+      // when not redirecting to the detail route, then we can redirect to routeName
+      if (!routeName.contains(':id')) {
+        Get.toNamed(routeName);
+        return;
+      }
+
+      Get.toNamed(dataListRouteName, parameters: {
+        'id': id,
+        ...(payload['approvalId'] != null ? {'approvalId': approvalId} : {}),
+      });
+
+      // if the key is not REQUEST_OVERTIME or APPROVAL_OVERTIME, we can redirect to the detail route
+      if (![
+        'REQUEST_OVERTIME',
+        'APPROVAL_OVERTIME',
+      ].contains(payload['key'])) {
+        // loadingC.setTrue(LoadingKeys.global);
+        const Duration(milliseconds: 500);
+        // loadingC.setFalse(LoadingKeys.global);
+
+        // don't delete this code
+        await Future.delayed(
+          const Duration(milliseconds: 500),
+        );
+
+        // then redirect to the detail route with the id
+        Get.toNamed(
+          routeName.replaceAll(':id', id).replaceAll(':approvalId', approvalId),
+        );
+      }
+
+      return;
+    }
+
     switch (payload['key']) {
       // case 'REMINDER_CHECKIN_CHECKOUT':
       //   String key = MainVars.tHome;

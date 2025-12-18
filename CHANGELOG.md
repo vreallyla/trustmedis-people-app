@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
--
+- Notifikasi Fitur Cuti [21355](https://redmine.trustmedis.net/issues/21355)
 
 ### Changed
 

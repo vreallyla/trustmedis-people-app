@@ -29,6 +29,8 @@ class NotificationRow extends StatelessWidget {
               Get.toNamed(
                 RouteKeys().announceDetails.replaceFirst(':id', rowData.id),
               );
+            } else if (rowData.onDirect != null) {
+              return rowData.onDirect!();
             } else {
               Get.toNamed(RouteKeys().main,
                   arguments: {'isFocusAttendCard': true});
