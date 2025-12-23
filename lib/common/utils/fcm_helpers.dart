@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -94,7 +95,28 @@ class FcmHelpers {
   }
 
   Future<String?> getFcmToken() async {
-    await _fcm.requestPermission();
+    await _fcm.requestPermission(alert: true, badge: true, sound: true);
+
+    if (Platform.isIOS) {
+      // 2) iOS: tunggu APNS token ready
+      String? apns = await _fcm.getAPNSToken();
+
+      var retry = 0;
+      while (apns == null && retry < 10) {
+        await Future.delayed(const Duration(milliseconds: 500));
+        apns = await _fcm.getAPNSToken();
+        retry++;
+      }
+
+      if (apns == null) {
+        Logger().error(
+            'APNS token belum tersedia. Skip getToken dulu (sering terjadi di simulator / first install).');
+        return null;
+      }
+
+      Logger().info('APNS Token: $apns');
+    }
+
     final token = await _fcm.getToken();
     Logger().info('FCM Token: $token');
 

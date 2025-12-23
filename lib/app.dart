@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:in_app_update/in_app_update.dart';
+import 'package:new_version_plus/new_version_plus.dart';
 import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
 import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
 import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
@@ -33,22 +34,62 @@ class App extends StatefulWidget {
 class _AppState extends State<App> {
   final authC = Get.put(AuthCredentialController());
 
-  void checkForUpdate() async {
-    if (!Platform.isAndroid) return;
+  /// Android: InAppUpdate (immediate)
+  /// iOS: Upgrader dialog (App Store)
+  Future<void> checkForUpdate() async {
+    // --- ANDROID ---
+    if (Platform.isAndroid) {
+      try {
+        final info = await InAppUpdate.checkForUpdate();
 
-    try {
-      final info = await InAppUpdate.checkForUpdate();
-
-      if (info.updateAvailability == UpdateAvailability.updateAvailable) {
-        // Wajib update: layar penuh dari Play Core, user tak bisa lanjut tanpa update
-        await InAppUpdate.performImmediateUpdate();
-        // Setelah selesai, app akan kembali (atau direstart oleh sistem).
+        if (info.updateAvailability == UpdateAvailability.updateAvailable) {
+          // Immediate update (force via Play Core UI)
+          await InAppUpdate.performImmediateUpdate();
+        }
+      } catch (e) {
+        debugPrint('[InAppUpdate] error: $e');
       }
-    } catch (e) {
-      // Gagal cek/update (mis. bukan dari Play Store / tidak ada update).
-      // Biarkan user lanjut pakai app, atau tampilkan log saja.
-      debugPrint('[InAppUpdate] error: $e');
+      return;
     }
+
+    // --- IOS ---
+    if (Platform.isIOS) {
+      try {
+        final iOSAppId = F.iOSId; // <-- ganti dengan App Store ID kamu (angka)
+
+        final newVersion = NewVersionPlus(
+          iOSId: iOSAppId,
+          iOSAppStoreCountry: 'ID',
+          // iOS store non-US? set country untuk lookup yang tepat
+          // country: 'id',
+        );
+
+        final status = await newVersion.getVersionStatus();
+        if (status == null) return;
+
+        if (!context.mounted) return;
+
+        if (status.canUpdate) {
+          // IMPORTANT: showUpdateDialog() return void => JANGAN pakai await
+          newVersion.showUpdateDialog(
+            // ignore: use_build_context_synchronously
+            context: context,
+            versionStatus: status,
+            dialogTitle: 'Update tersedia',
+            dialogText:
+                'Versi baru (${status.storeVersion}) tersedia. Kamu pakai versi ${status.localVersion}.',
+            updateButtonText: 'Update',
+            dismissButtonText: 'Nanti',
+            allowDismissal: true,
+          );
+        }
+      } catch (e) {
+        debugPrint('[Upgrader] error: $e');
+      }
+      return;
+    }
+
+    // Platform lain: no-op
   }
 
   @override
