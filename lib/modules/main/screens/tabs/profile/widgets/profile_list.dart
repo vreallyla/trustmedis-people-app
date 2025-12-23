@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
-import 'package:salesiq_mobilisten/salesiq_mobilisten.dart';
+// import 'package:salesiq_mobilisten/salesiq_mobilisten.dart';
 import 'package:trustmedis_careezy/common/constants/assets.dart';
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
 import 'package:trustmedis_careezy/common/models/dialog_confirm_model.dart';
@@ -85,10 +85,13 @@ class ProfileList extends StatelessWidget {
                 hasHr: true,
                 hasChevron: true,
                 onPressed: () {
-                  ZohoSalesIQ.setVisitorName(
-                      c.authC.vars.value.employeeName ?? '');
-                  ZohoSalesIQ.setVisitorEmail(c.authC.vars.value.email ?? '');
-                  ZohoSalesIQ.show();
+// TODO: ENABLE WHEN USING IOS ZOHO SALESIQ SDK
+                  ErrorHelpers().toComingSoon();
+
+                  // ZohoSalesIQ.setVisitorName(
+                  //     c.authC.vars.value.employeeName ?? '');
+                  // ZohoSalesIQ.setVisitorEmail(c.authC.vars.value.email ?? '');
+                  // ZohoSalesIQ.show();
                 },
               )
             else

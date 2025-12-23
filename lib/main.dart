@@ -7,7 +7,8 @@ import 'package:get_storage/get_storage.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:graphql/client.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:salesiq_mobilisten/salesiq_mobilisten.dart';
+// TODO: ENABLE WHEN USING IOS ZOHO SALESIQ SDK
+// import 'package:salesiq_mobilisten/salesiq_mobilisten.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:trustmedis_careezy/common/controllers/storage_controller.dart';
@@ -45,15 +46,15 @@ FutureOr<void> main() async {
   await GetStorage.init();
 
   // SalesIQ Mobilisten init
-  if (dotenv.env['ZOHO_SALESIQ_APP_KEY'] != null &&
-      dotenv.env['ZOHO_SALESIQ_ACCESS_KEY'] != null) {
-    final SalesIQConfiguration configuration = SalesIQConfiguration(
-      appKey: dotenv.env['ZOHO_SALESIQ_APP_KEY']!,
-      accessKey: dotenv.env['ZOHO_SALESIQ_ACCESS_KEY']!,
-    );
-    await ZohoSalesIQ.initialize(configuration);
-    ZohoSalesIQ.launcher.show(VisibilityMode.never);
-  }
+  // if (dotenv.env['ZOHO_SALESIQ_APP_KEY'] != null &&
+  //     dotenv.env['ZOHO_SALESIQ_ACCESS_KEY'] != null) {
+  //   final SalesIQConfiguration configuration = SalesIQConfiguration(
+  //     appKey: dotenv.env['ZOHO_SALESIQ_APP_KEY']!,
+  //     accessKey: dotenv.env['ZOHO_SALESIQ_ACCESS_KEY']!,
+  //   );
+  //   await ZohoSalesIQ.initialize(configuration);
+  //   ZohoSalesIQ.launcher.show(VisibilityMode.never);
+  // }
 
   // Inisialisasi data zona waktu
   tz.initializeTimeZones();
