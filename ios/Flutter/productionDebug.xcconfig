@@ -4,3 +4,6 @@
 ASSET_PREFIX=production
 BUNDLE_NAME=Cirql by Trustmedis
 BUNDLE_DISPLAY_NAME=Cirql by Trustmedis
+GOOGLESERVICE_INFO_PLIST=$(SRCROOT)/firebase/production/GoogleService-Info.plist
+IPHONEOS_DEPLOYMENT_TARGET = 15.0
+

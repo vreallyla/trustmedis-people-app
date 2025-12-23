@@ -4,3 +4,6 @@
 ASSET_PREFIX=development
 BUNDLE_NAME=Cirql [Dev]
 BUNDLE_DISPLAY_NAME=Cirql [Dev]
+GOOGLESERVICE_INFO_PLIST=$(SRCROOT)/firebase/development/GoogleService-Info.plist
+IPHONEOS_DEPLOYMENT_TARGET = 15.0
+
