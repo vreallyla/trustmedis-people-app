@@ -87,7 +87,7 @@ class OvertimeReqDetailController extends GetxController {
     }
 
     final fetch =
-        await gql.run(ROvertimeQuery.reqDetail, variables: {'id': id});
+        await gql.run(ROvertimeQuery.reqDetail, variables: {'id': id},showQuery: true);
 
     if (fetch == null || fetch['__typename'] != 'OvertimeRequest') {
       Get.offNamed(RouteKeys().errorNotFound);

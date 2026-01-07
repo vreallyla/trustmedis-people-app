@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:trustmedis_careezy/common/utils/error_helpers.dart';
 import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
 
 class ButtonIcon extends StatelessWidget {
@@ -7,7 +8,7 @@ class ButtonIcon extends StatelessWidget {
     super.key,
     this.width,
     this.height,
-    required this.onPressed,
+    this.onPressed,
     this.bg,
     this.borderColor,
     required this.imgUrl,
@@ -55,7 +56,13 @@ class ButtonIcon extends StatelessWidget {
           ),
         ),
       ),
-      onPressed: onPressed,
+      onPressed: onPressed != null
+          ? () {
+              FocusScope.of(context).unfocus();
+
+              return onPressed!();
+            }
+          : ErrorHelpers().toComingSoon,
     );
 
     return width == null && height == null

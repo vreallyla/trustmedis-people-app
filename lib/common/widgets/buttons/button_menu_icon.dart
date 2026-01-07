@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:trustmedis_careezy/common/utils/error_helpers.dart';
 import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
 import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
 import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
@@ -22,7 +23,13 @@ class ButtonMenuIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextButton(
-        onPressed: onPressed,
+        onPressed: onPressed != null
+            ? () {
+                FocusScope.of(context).unfocus();
+
+                return onPressed!();
+              }
+            : ErrorHelpers().toComingSoon,
         style: TextButton.styleFrom(
           padding: EdgeInsets.zero,
           minimumSize: const Size(0, 0),

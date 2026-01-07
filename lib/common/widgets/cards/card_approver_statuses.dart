@@ -30,9 +30,9 @@ class CardApproverStatuses extends StatelessWidget {
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(
-            children: (isLoading && approvers.isEmpty
+            children: (isLoading || approvers.isEmpty
                     ? List.generate(
-                        3,
+                        2,
                         (index) => CardApproverModel(
                           name: 'Loading...',
                           position: 'Loading',

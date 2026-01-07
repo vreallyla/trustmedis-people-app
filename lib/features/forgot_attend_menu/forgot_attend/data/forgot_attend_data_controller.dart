@@ -14,7 +14,11 @@ class ForgotAttendDataController extends GetxController {
       DataListWithDateAndCategoryFilterVars.statusRowAll.obs;
   final Rx<DateTime> groupMonthYear = DateTime.now().obs;
 
-  final tabActive = ForgotAttendTabEnum.requester.toString().obs;
+  final params = Get.parameters;
+
+  final tabActive = (Get.parameters['approvalId'] != null)
+      ? ForgotAttendTabEnum.approver.toString().obs
+      : ForgotAttendTabEnum.requester.toString().obs;
 
   final authC = Get.find<AuthCredentialController>();
 
@@ -31,6 +35,25 @@ class ForgotAttendDataController extends GetxController {
       if (listCategory.value !=
           DataListWithDateAndCategoryFilterVars.statusRowAll) {
         listCategory.value = DataListWithDateAndCategoryFilterVars.statusRowAll;
+      }
+    });
+  }
+
+  @override
+  void onReady() {
+    super.onReady();
+    final approvalId = params['approvalId'];
+    final requestId = params['requestId'];
+
+    Future.delayed(Duration(milliseconds: 250), () {
+      if (approvalId != null) {
+        Get.toNamed(RouteKeys()
+            .forgotAttendApprovalDetails
+            .replaceAll(':id', approvalId));
+      } else if (requestId != null) {
+        Get.toNamed(RouteKeys()
+            .forgotAttendDetails
+            .replaceAll(':id', requestId));
       }
     });
   }

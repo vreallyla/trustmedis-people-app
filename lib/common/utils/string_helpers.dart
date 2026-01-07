@@ -1,3 +1,5 @@
+import 'dart:math';
+
 abstract class StringHelpers {
   // 90 -> (00:01:30) |  3600 -> 01:00:00 (hideHoursNone = false)
   // 90 -> (01:30) |  3600 -> 01:00:00 (hideHoursNone = true)
@@ -51,5 +53,13 @@ abstract class StringHelpers {
       if (word.isEmpty) return '';
       return word[0].toUpperCase() + word.substring(1).toLowerCase();
     }).join(' ');
+  }
+
+  static String generateRandomString(int len) {
+    var r = Random();
+    const _chars =
+        'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz1234567890';
+    return List.generate(len, (index) => _chars[r.nextInt(_chars.length)])
+        .join();
   }
 }

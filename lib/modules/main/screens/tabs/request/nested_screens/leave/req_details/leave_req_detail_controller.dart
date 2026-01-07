@@ -71,6 +71,7 @@ class LeaveReqDetailController extends GetxController {
   }
 
   Future<void> getDetails({bool withLoading = true}) async {
+
     try {
       if (withLoading) loading.value = true;
 
@@ -80,11 +81,18 @@ class LeaveReqDetailController extends GetxController {
         return;
       }
 
-      final fetch = await gql.run(RLeaveQuery.reqOne, variables: {'id': id});
+      final fetch = await gql.run(
+        RLeaveQuery.reqOne,
+        variables: {'id': id},
+        showQuery: true,
+      );
 
-      if (fetch is! Map || fetch == null || fetch.keys.isEmpty) return;
+      print('fetch leave detail: $fetch');
 
-      if (fetch['__typename'] != 'LeaveRequest') {
+      if (fetch is! Map ||
+          fetch == null ||
+          fetch.keys.isEmpty ||
+          fetch['__typename'] != 'LeaveRequest') {
         Get.offNamed(RouteKeys().errorNotFound);
         return;
       }
@@ -103,6 +111,7 @@ class LeaveReqDetailController extends GetxController {
       loading.value = false;
       Logger().error({'message': e.toString()});
       Get.back();
+      Get.offNamed(RouteKeys().errorNotFound);
     }
   }
 

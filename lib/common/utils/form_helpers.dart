@@ -226,7 +226,7 @@ class FormHelpers {
         ...resp,
         key: toIntKeys.where((ref) => ref == key).isEmpty
             ? value
-            : int.parse(value)
+            : int.parse(value.toString())
       };
     }
 
