@@ -15,6 +15,12 @@ enum NotificationEnum {
   dispensationRequest, // to dispensation approval details
   dispensationApproval, // to dispensation request details
   announcement, // to announcement details
+  forgotAttendanceRequest, // to forgot attendance details
+  forgotAttendanceApproval, // to forgot attendance details
+  forgotOvertimeRequest, // to forgot Overtime details
+  forgotOvertimeApproval, // to forgot Overtime details
+  shiftChangeApproval, // to shift change details
+  shiftChangeRequest, // to shift change details
   others,
 }
 

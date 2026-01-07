@@ -91,37 +91,48 @@ class LeaveApprovalDetailController extends GetxController {
       return;
     }
 
-    final fetch = await gql.run(RLeaveQuery.approvalOne, variables: {'id': id});
+    try {
+      final fetch = await gql.run(
+        RLeaveQuery.approvalOne,
+        variables: {'id': id},
+        showQuery: true,
+        showError: false,
+      );
 
-    if (fetch is! Map || fetch == null || fetch.keys.isEmpty) return;
+      if (fetch is! Map ||
+          fetch == null ||
+          fetch.keys.isEmpty ||
+          fetch['__typename'] != 'LeaveApproval') {
+        Get.offNamed(RouteKeys().errorNotFound);
+        return;
+      }
 
-    if (fetch['__typename'] != 'LeaveApproval') {
+      Logger().info(fetch);
+      LeaveDetails.value = fetch['leaveRequest'] ?? {};
+
+      approvalDetails.value = LeaveDetails['approvals'] ?? [];
+      final approveIndex =
+          approvalDetails.indexWhere((e) => e['id']?.toString() == id);
+
+      isApproveable.value = approvalDetails.isNotEmpty &&
+          (approveIndex == 0 ||
+              approvalDetails[approveIndex - 1]['status'] == 'APPROVED') &&
+          approvalDetails[approveIndex]['status'] == 'PENDING';
+
+      details.value = fetch;
+      employeeDetails.value = (fetch['leaveRequest'] ?? {})['employee'] ?? {};
+
+      if (fetch['status'] is String) {
+        isConfirmed.value = fetch['status'] !=
+            DataListWithDateAndCategoryFilterVars.getStatusQuery(
+                DataListWithDateAndCategoryFilterVars.statusRowPending);
+      }
+
+      if (withLoading) loading.value = false;
+    } catch (e) {
+      loading.value = false;
       Get.offNamed(RouteKeys().errorNotFound);
-      return;
     }
-
-    Logger().info(fetch);
-    LeaveDetails.value = fetch['leaveRequest'] ?? {};
-
-    approvalDetails.value = LeaveDetails['approvals'] ?? [];
-    final approveIndex =
-        approvalDetails.indexWhere((e) => e['id']?.toString() == id);
-
-    isApproveable.value = approvalDetails.isNotEmpty &&
-        (approveIndex == 0 ||
-            approvalDetails[approveIndex - 1]['status'] == 'APPROVED') &&
-        approvalDetails[approveIndex]['status'] == 'PENDING';
-
-    details.value = fetch;
-    employeeDetails.value = (fetch['leaveRequest'] ?? {})['employee'] ?? {};
-
-    if (fetch['status'] is String) {
-      isConfirmed.value = fetch['status'] !=
-          DataListWithDateAndCategoryFilterVars.getStatusQuery(
-              DataListWithDateAndCategoryFilterVars.statusRowPending);
-    }
-
-    if (withLoading) loading.value = false;
   }
 
   void onOpenForm(LeaveApprovalStatus status) async {

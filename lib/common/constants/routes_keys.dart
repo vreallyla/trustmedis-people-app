@@ -15,22 +15,22 @@ class RouteKeys {
   final String overtimeNew = '/overtime/new';
   final String overtimeDetails = '/overtime/:id';
   final String overtimeEdit = '/overtime/:id/edit';
-  final String overtimeApprovalDetails = '/overtime/:id/:approvalId';
+  final String overtimeApprovalDetails = '/overtime/:id/approval';
 
   final String forgotAttendMenu = '/forgot-attend-menu';
 
-  final String forgotAttend = '/forgot-attend';
-  final String forgotAttendNew = '/forgot-attend/new';
-  final String forgotAttendDetails = '/forgot-attend/:id';
-  final String forgotAttendEdit = '/forgot-attend/:id/edit';
-  final String forgotAttendApprovalDetails = '/forgot-attend/:id/approval';
+  final String forgotAttend = '/forgot-attendance';
+  final String forgotAttendNew = '/forgot-attendance/new';
+  final String forgotAttendDetails = '/forgot-attendance/:id';
+  final String forgotAttendEdit = '/forgot-attendance/:id/edit';
+  final String forgotAttendApprovalDetails = '/forgot-attendance/:id/approval';
 
-  final String forgotOvertime = '/forgot-overtime';
-  final String forgotOvertimeNew = '/forgot-overtime/new';
-  final String forgotOvertimeDetails = '/forgot-overtime/:id';
-  final String forgotOvertimeEdit = '/forgot-overtime/:id/edit';
-  final String forgotOvertimeApprovalDetails = '/forgot-overtime/:id/approval';
-
+  final String forgotOvertime = '/forgot-attendance-overtime';
+  final String forgotOvertimeNew = '/forgot-attendance-overtime/new';
+  final String forgotOvertimeDetails = '/forgot-attendance-overtime/:id';
+  final String forgotOvertimeEdit = '/forgot-attendance-overtime/:id/edit';
+  final String forgotOvertimeApprovalDetails = '/forgot-attendance-overtime/:id/approval';
+  
   final String dispensation = '/dispensation';
   final String dispensationEdit = '/dispensation/:id/edit';
   final String dispensationNew = '/dispensation/new';

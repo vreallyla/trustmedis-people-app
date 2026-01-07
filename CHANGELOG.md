@@ -7,6 +7,11 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - Notifikasi Fitur Cuti [21355](https://redmine.trustmedis.net/issues/21355)
+- Notifikasi Fitur Lupa Presensi Lembur [21364](https://redmine.trustmedis.net/issues/21364)
+- Notifikasi Fitur Ganti Shift [21370](https://redmine.trustmedis.net/issues/21370)
+- Notifikasi Fitur Lupa Presensi [21367](https://redmine.trustmedis.net/issues/21367)
+- Notifikasi Fitur Lembur [21361](https://redmine.trustmedis.net/issues/21361)
+- Notifikasi Fitur Dispensasi [21358](https://redmine.trustmedis.net/issues/21358)
 
 ### Changed
 

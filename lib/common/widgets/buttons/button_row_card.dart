@@ -19,8 +19,9 @@ class ButtonRowCard extends StatelessWidget {
   Widget build(BuildContext context) {
     void beforePressed() {
       if (data.onPressed == null) {
-        ErrorHelpers().toComingSoon();
+        return ErrorHelpers().toComingSoon();
       }
+      FocusScope.of(context).unfocus();
 
       data.onPressed!();
     }

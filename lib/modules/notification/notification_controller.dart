@@ -116,10 +116,19 @@ class NotificationController extends GetxController {
     refreshController.loadComplete();
   }
 
+  String escapeForRegexCI(String input) {
+    final escaped = RegExp.escape(input);
+    // ubah setiap huruf jadi [aA], [bB], dst
+    return escaped.replaceAllMapped(RegExp(r'[A-Za-z]'), (m) {
+      final ch = m.group(0)!;
+      return '[${ch.toLowerCase()}${ch.toUpperCase()}]';
+    });
+  }
+
   NotificationParseResult _buildNotificationRichText(
     Map ref,
     Map e,
-    String feat,
+    String featR,
     bool isRequest,
   ) {
     final rawTitle = ref['body'] as String? ?? '';
@@ -130,17 +139,48 @@ class NotificationController extends GetxController {
     final subtitle =
         '${getCurrentDate(date: localDate)} | ${getCurrentTime(date: localDate)} ${getTimezoneLabel()}';
 
-    final pattern1 =
-        r'mengajukan ' + RegExp.escape(feat) + r' pada (tanggal|pukul)';
-    final pattern2 =
-        r'pengajuan ' + RegExp.escape(feat) + r' anda di(tolak|setujui) oleh';
+    final featRx = escapeForRegexCI(featR);
+    final feat = featR.toLowerCase();
+
+    final patternRequestAny =
+        r'^(.+?)\s+mengajukan\b.*?\s+pada\s+(tanggal|pukul)\s+(.+)$';
+
+    final pattern1 = r'mengajukan ' + featRx + r' pada (tanggal|pukul)';
+    final pattern2 = r'pengajuan ' + featRx + r' anda di(tolak|setujui) oleh';
     final pattern3 = r'terdapat pengajuan ' +
-        RegExp.escape(feat) +
+        featRx +
         r' baru dari (.+?) yang perlu diverifikasi';
     final pattern4 = r'pengajuan ' +
-        RegExp.escape(feat) +
+        featRx +
         r' anda telah diverifikasi oleh (.+)$'; // <- match name di akhir
-    final patterns = [pattern1, pattern2, pattern3, pattern4];
+
+    // ✅ pattern5: khusus "membatalkan ... pada tanggal/pukul ..."
+// - group(1) = nama
+// - group(2) = tanggal/pukul
+// - group(3) = isi tanggal/jam (yang kamu mau bold)
+    final pattern5 =
+        r'^(.+?)\s+membatalkan\b.*?\s+pada\s+(tanggal|pukul)\s+(.+)$';
+
+    final pattern6 = r'^\s*terdapat pengajuan\s+' +
+        featRx +
+        r'\s+yang memerlukan persetujuan anda\.?\s*$';
+    final pattern7 = r'^(.+?)\s+mengajukan\b.*?\s+pada\s+(.+)$';
+    final pattern8 = r'^(.+?)\s+membatalkan\b.*?\s+pada\s+(.+)$';
+
+// group(1) = nama
+// group(2) = tanggal (07-07 Januari 2026)
+
+    final patterns = [
+      patternRequestAny,
+      pattern1,
+      pattern2,
+      pattern3,
+      pattern4,
+      pattern5,
+      pattern6,
+      pattern7,
+      pattern8,
+    ];
 
     Match? match;
     String? matchedPattern;
@@ -162,35 +202,60 @@ class NotificationController extends GetxController {
     if (match != null && matchedPattern != null) {
       if (matchedPattern == pattern4) {
         final name = match.group(1) ?? '';
-
         titleWidget = RichText(
           text: TextSpan(
             style: const TextStyle(
-              fontSize: 14,
-              color: Colors.black,
-              fontWeight: FontWeight.w400, // normal
-            ),
+                fontSize: 14, color: Colors.black, fontWeight: FontWeight.w400),
             children: [
+              TextSpan(text: rawTitle.replaceFirst(name, '')),
               TextSpan(
-                text: rawTitle.replaceFirst(name, ''), // everything before name
-              ),
-              TextSpan(
-                text: name,
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
+                  text: name,
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
             ],
           ),
         );
       } else if (matchedPattern == pattern3) {
         final featIndex = rawTitle.toLowerCase().indexOf(feat.toLowerCase());
-        final featText = rawTitle.substring(featIndex, featIndex + feat.length);
-        final beforeFeat = rawTitle.substring(0, featIndex);
-        final afterFeat = rawTitle.substring(featIndex + feat.length);
+        if (featIndex < 0) {
+          // fallback aman
+          titleWidget = Text(rawTitle,
+              style: TextStyle(
+                  color: MColors.dark.l4,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400));
+        } else {
+          final featText =
+              rawTitle.substring(featIndex, featIndex + feat.length);
+          final beforeFeat = rawTitle.substring(0, featIndex);
+          final afterFeat = rawTitle.substring(featIndex + feat.length);
 
-        final dariIndex = afterFeat.toLowerCase().indexOf('dari');
-        final nameStart = featIndex + feat.length + dariIndex + 5;
-        final nameEnd = rawTitle.toLowerCase().indexOf('yang perlu');
-        final name = rawTitle.substring(nameStart, nameEnd).trim();
+          final dariIndex = afterFeat.toLowerCase().indexOf('dari');
+          final nameStart = featIndex + feat.length + dariIndex + 5;
+          final nameEnd = rawTitle.toLowerCase().indexOf('yang perlu');
+          final name = rawTitle.substring(nameStart, nameEnd).trim();
+
+          titleWidget = RichText(
+            text: TextSpan(
+              style: TextStyle(
+                  color: MColors.dark.l4,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400),
+              children: [
+                TextSpan(text: beforeFeat),
+                TextSpan(text: featText),
+                const TextSpan(text: ' baru dari '),
+                TextSpan(
+                    text: name,
+                    style: const TextStyle(fontWeight: FontWeight.bold)),
+                const TextSpan(text: ' yang perlu diverifikasi.'),
+              ],
+            ),
+          );
+        }
+      } else if (matchedPattern == pattern5) {
+        // membatalkan: bold nama + tanggal (sesuai request kamu sebelumnya)
+        final name = (match.group(1) ?? '').trim();
+        final whenText = (match.group(3) ?? '').trim();
 
         titleWidget = RichText(
           text: TextSpan(
@@ -199,19 +264,162 @@ class NotificationController extends GetxController {
                 fontSize: 14,
                 fontWeight: FontWeight.w400),
             children: [
-              TextSpan(text: beforeFeat),
-              TextSpan(
-                  text: featText,
-                  style: const TextStyle(fontWeight: FontWeight.w400)),
-              const TextSpan(text: ' baru dari '),
               TextSpan(
                   text: name,
                   style: const TextStyle(fontWeight: FontWeight.bold)),
-              const TextSpan(text: ' yang perlu diverifikasi.'),
+              TextSpan(
+                  text: rawTitle
+                      .replaceFirst(name, '')
+                      .replaceFirst(whenText, '')),
+              TextSpan(
+                  text: whenText,
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
             ],
           ),
         );
+      } else if (matchedPattern == pattern6) {
+        // bold semua
+        titleWidget = Text(
+          rawTitle,
+          style: TextStyle(
+              color: MColors.dark.l4,
+              fontSize: 14,
+              fontWeight: FontWeight.w600),
+        );
+      } else if (matchedPattern == pattern7) {
+        final name = (match.group(1) ?? '').trim();
+        final whenText = (match.group(2) ?? '').trim();
+
+        final afterName = rawTitle.replaceFirst(
+          RegExp('^\\s*${RegExp.escape(name)}\\s*', caseSensitive: false),
+          '',
+        );
+
+        final whenIdx = afterName.toLowerCase().indexOf(whenText.toLowerCase());
+        if (whenIdx >= 0) {
+          final beforeWhen = afterName.substring(0, whenIdx);
+          final afterWhen = afterName.substring(whenIdx + whenText.length);
+
+          titleWidget = RichText(
+            text: TextSpan(
+              style: TextStyle(
+                color: MColors.dark.l4,
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+              ),
+              children: [
+                TextSpan(
+                  text: name,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                TextSpan(text: ' $beforeWhen'),
+                TextSpan(
+                  text: whenText,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                TextSpan(text: afterWhen),
+              ],
+            ),
+          );
+        } else {
+          // fallback kalau parsing aneh
+          titleWidget = Text(
+            rawTitle,
+            style: TextStyle(
+              color: MColors.dark.l4,
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+            ),
+          );
+        }
+      } else if (matchedPattern == pattern8) {
+        final name = (match.group(1) ?? '').trim();
+        final whenText = (match.group(2) ?? '').trim();
+
+        final afterName = rawTitle.replaceFirst(
+          RegExp('^\\s*${RegExp.escape(name)}\\s*', caseSensitive: false),
+          '',
+        );
+
+        final whenIdx = afterName.toLowerCase().indexOf(whenText.toLowerCase());
+        if (whenIdx >= 0) {
+          final beforeWhen = afterName.substring(0, whenIdx);
+          final afterWhen = afterName.substring(whenIdx + whenText.length);
+
+          titleWidget = RichText(
+            text: TextSpan(
+              style: TextStyle(
+                color: MColors.dark.l4,
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+              ),
+              children: [
+                TextSpan(
+                  text: name,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                TextSpan(text: ' $beforeWhen'),
+                TextSpan(
+                  text: whenText,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                TextSpan(text: afterWhen),
+              ],
+            ),
+          );
+        } else {
+          titleWidget = Text(
+            rawTitle,
+            style: TextStyle(
+              color: MColors.dark.l4,
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+            ),
+          );
+        }
+      } else if (matchedPattern == patternRequestAny) {
+        // ✅ mengajukan: bold nama + tanggal saja (fitur/modul bebas)
+        final name = (match.group(1) ?? '').trim();
+        final whenText = (match.group(3) ?? '').trim();
+
+        // ambil sisa kalimat setelah nama, lalu bold tanggalnya
+        final afterName = rawTitle.replaceFirst(
+          RegExp('^\\s*${RegExp.escape(name)}\\s*', caseSensitive: false),
+          '',
+        );
+
+        final whenIdx = afterName.toLowerCase().indexOf(whenText.toLowerCase());
+        if (whenIdx >= 0) {
+          final beforeWhen = afterName.substring(0, whenIdx);
+          final afterWhen = afterName.substring(whenIdx + whenText.length);
+
+          titleWidget = RichText(
+            text: TextSpan(
+              style: TextStyle(
+                  color: MColors.dark.l4,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400),
+              children: [
+                TextSpan(
+                    text: name,
+                    style: const TextStyle(fontWeight: FontWeight.bold)),
+                TextSpan(text: ' $beforeWhen'),
+                TextSpan(
+                    text: whenText,
+                    style: const TextStyle(fontWeight: FontWeight.bold)),
+                TextSpan(text: afterWhen),
+              ],
+            ),
+          );
+        } else {
+          titleWidget = Text(rawTitle,
+              style: TextStyle(
+                  color: MColors.dark.l4,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400));
+        }
       } else if (isRequest) {
+        // fallback request lama kamu
         final start = rawTitle.substring(0, match.start);
         final middle = rawTitle.substring(match.start, match.end);
         final end = rawTitle.substring(match.end);
@@ -254,14 +462,7 @@ class NotificationController extends GetxController {
           ),
         );
       }
-    } else {
-      titleWidget = Text(
-        rawTitle,
-        style: TextStyle(
-            color: MColors.dark.l4, fontSize: 14, fontWeight: FontWeight.w400),
-      );
     }
-
     // icon
     final icon = ref['icon'] ?? 'tabler:user-filled';
     final iconType = ref['icon'] is String && ref['icon'].isNotEmpty
@@ -306,11 +507,8 @@ class NotificationController extends GetxController {
         'limit': rowLimit,
         'offset': paginate.rowOffside.value,
       },
-      //
       "filter": {
-        "employeeID": {
-          "eq": int.parse(employeeID.toString()),
-        },
+        "employeeID": {'eq': int.parse(employeeID.toString())},
         "status": {"eq": "PUBLISH"},
         "isActive": {"is": true},
         "and": [
@@ -332,8 +530,8 @@ class NotificationController extends GetxController {
       }
     };
 
-    final fetch =
-        await gql.run(NotificationQuery.list, variables: vars, showQuery: true);
+    final fetch = await gql.run(NotificationQuery.listV2,
+        variables: vars, showQuery: true);
 
     if (fetch is! Map ||
         fetch == null ||
@@ -346,7 +544,7 @@ class NotificationController extends GetxController {
     data.value = [
       ...(isNext ? data : []),
       ...(fetch['nodes'] ?? []).map<NotificationModel>((e) {
-        String id = e['id'];
+        String id = e['id'].toString();
 
         // Default values
         String title = 'Tidak diketahui';
@@ -361,9 +559,12 @@ class NotificationController extends GetxController {
         void Function()? onDirect;
 
         final ref = e['content'] ?? {};
-        final typeString = ref['type'];
-        final isRequest =
-            ref['type']?.toString().startsWith('REQUEST_') ?? false;
+        final employee = e['senderEmployee'] ?? {};
+        final typeString = ref['type']?.toString().toUpperCase();
+        final isRequest = e['type'] == 'REQUEST' ||
+            typeString?.startsWith('REQUEST_') == true ||
+            typeString?.startsWith('REMINDER_') == true ||
+            typeString?.startsWith('ATTENDANCE_') == true;
 
         // Shared notification render handler
         void handleWrite(String feat, NotificationEnum setType) {
@@ -371,40 +572,129 @@ class NotificationController extends GetxController {
           title = result.title;
           titleWidget = result.titleWidget;
           type = setType;
-          icon = result.icon;
           iconColor = result.iconColor;
           iconBgColor = result.iconBgColor;
           iconType = result.iconType;
           subtitle = result.subtitle;
         }
 
-        if (['CHECK_IN', 'CHECK_OUT']
-            .contains((ref['type'] ?? '')?.toUpperCase())) {
+        if (['CHECK_IN', 'CHECK_OUT'].contains((typeString))) {
           title = ref['title'];
+          final isCheckIn = typeString == 'CHECK_IN';
 
-          icon = ref['icon'];
-          iconColor = Color(int.parse('0xFF${ref['iconColor'].substring(1)}'));
-          iconBgColor =
-              Color(int.parse('0xFF${ref['iconBgColor'].substring(1)}'));
+          icon = isCheckIn ? 'tabler:clock-hour-8' : 'tabler:clock-hour-5';
+
+          iconColor = isCheckIn ? MColors.red.l6 : MColors.yellow.l6;
+          iconBgColor = isCheckIn ? MColors.red.l1 : MColors.yellow.l1;
+
           type = NotificationEnum.attendance;
-        }
-
-        if ((e['type'] ?? '')?.toUpperCase() == 'ANNOUNCEMENT') {
-          final data = e['mNotif'] ?? {};
-          final author = data['authorEmployee'] ?? {};
-
-          title =
-              '${author['pegawaiNama'] ?? 'Nama kosong'} Memposting Pengumuman';
-
-          icon = (author?['filePhoto']?['pathUrl']) != null
-              ? author['filePhoto']['pathUrl']
+        } else {
+          icon = (employee?['filePhoto']?['pathUrl']) != null
+              ? employee['filePhoto']['pathUrl']
               : Assets.userPlaceHolder;
 
-          type = NotificationEnum.announcement;
+          if ((typeString ?? '') == 'ANNOUNCEMENT') {
+            final data = e['mNotif'] ?? {};
 
-          id = data['id'];
-          subtitle = getCurrentDateWithTime(
-              date: DateTime.parse(data['date']).toLocal());
+            icon = (employee?['filePhoto']?['pathUrl']) != null
+                ? employee['filePhoto']['pathUrl']
+                : Assets.userPlaceHolder;
+
+            type = NotificationEnum.announcement;
+
+            id = data['id'];
+            subtitle = getCurrentDateWithTime(
+                date: DateTime.parse(data['date']).toLocal());
+          } else {
+            onDirect = () async {
+              final routeBase =
+                  (ref['navigate_to'] ?? '').split('/').sublist(0, 2).join('/');
+              Logger().info([
+                'on redirect to ${ref['navigate_to']} with id ${ref['data']['id']}',
+                routeBase,
+              ], title: 'notification redirect');
+
+              Get.toNamed(
+                routeBase,
+                parameters: {
+                  isRequest ? 'approvalId' : 'requestId':
+                      ref['data']['id'].toString(),
+                },
+              );
+            };
+
+            // MARK: FORGOT OVERTIME
+            if ([
+              'REQUEST_FORGOT_ATTENDANCE_OVERTIME',
+              'APPROVAL_FORGOT_ATTENDANCE_OVERTIME'
+            ].contains(typeString)) {
+              handleWrite(
+                  'lupa presensi',
+                  isRequest
+                      ? NotificationEnum.forgotOvertimeApproval
+                      : NotificationEnum.forgotOvertimeRequest);
+            }
+
+            // MARK: Dispensation
+            if (['REQUEST_DISPENSATION', 'APPROVAL_DISPENSATION']
+                .contains(typeString)) {
+              handleWrite(
+                  'dispensasi',
+                  isRequest
+                      ? NotificationEnum.dispensationApproval
+                      : NotificationEnum.dispensationRequest);
+            }
+
+            // MARK: overtime
+            if ([
+              'REQUEST_OVERTIME',
+              'APPROVAL_OVERTIME',
+              'ATTENDANCE_OVERTIME_IN',
+              'ATTENDANCE_OVERTIME_OUT',
+              'REMINDER_CHECKIN_OVERTIME',
+              'REMINDER_CHECKOUT_OVERTIME',
+            ].contains(typeString)) {
+              handleWrite(
+                  'Lembur',
+                  isRequest
+                      ? NotificationEnum.overtimeApproval
+                      : NotificationEnum.overtimeRequest);
+            }
+
+            // Leave
+            if (['REQUEST_LEAVE', 'APPROVAL_LEAVE'].contains(typeString)) {
+              handleWrite(
+                  'cuti',
+                  isRequest
+                      ? NotificationEnum.leaveApproval
+                      : NotificationEnum.leaveRequest);
+            }
+
+            // MARK: SHIFT CHANGE
+            if ([
+              'REQUEST_SHIFT_CHANGE',
+              'APPROVAL_SHIFT_CHANGE',
+              'REMINDER_CHECKIN_SHIFT_CHANGE',
+              'REMINDER_CHECKOUT_SHIFT_CHANGE',
+            ].contains(typeString)) {
+              handleWrite(
+                  'Tukar Shift',
+                  isRequest
+                      ? NotificationEnum.shiftChangeApproval
+                      : NotificationEnum.shiftChangeRequest);
+            }
+
+            // MARK: FORGOT ATTENDANCE
+            if (['REQUEST_FORGOT_ATTENDANCE', 'APPROVAL_FORGOT_ATTENDANCE']
+                .contains(typeString)) {
+              handleWrite(
+                'lupa presensi lembur',
+                isRequest
+                    ? NotificationEnum.forgotAttendanceApproval
+                    : NotificationEnum.forgotAttendanceRequest,
+              );
+            }
+          }
         }
 
         // Leave

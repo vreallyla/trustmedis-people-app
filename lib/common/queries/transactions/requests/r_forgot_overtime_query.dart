@@ -108,7 +108,10 @@ abstract class RForgotOvertimeQuery {
   static String reqOne = r"""
     query RequestForgotAttendanceOvertimeOne($id: ID!) {
       requestForgotAttendanceOvertimeOne(id: $id) {
-        approvals(filter: { isActive: { is: true } }, sorting: []) {
+        approvals(
+          filter: { isActive: { is: true } }, 
+          sorting: [{ field: level, direction: ASC }]
+        ) {
           id
           comment
           level

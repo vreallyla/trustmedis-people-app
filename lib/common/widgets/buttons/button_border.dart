@@ -49,6 +49,8 @@ class ButtonBorder extends StatelessWidget {
 
     void excPressed() {
       if (!isDisabled && !isLoading && onPressed != null) {
+        FocusScope.of(context).unfocus();
+
         onPressed!();
       } else if (isLoading) {
         ToastHelpers().run(

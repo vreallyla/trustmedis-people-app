@@ -117,7 +117,10 @@ abstract class RLeaveQuery {
       requestLeaveOne(id: $id) {
         cancellationReason
         actualTotalDays
-        approvals(filter: { isActive: { is: true } }, sorting: []) {
+        approvals(
+          filter: { isActive: { is: true } }
+          sorting: [{ direction: ASC, field: level }]
+        ) {
           id
           comment
           level

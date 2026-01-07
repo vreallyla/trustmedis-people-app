@@ -14,7 +14,11 @@ class ForgotOvertimeDataController extends GetxController {
       DataListWithDateAndCategoryFilterVars.statusRowAll.obs;
   final Rx<DateTime> groupMonthYear = DateTime.now().obs;
 
-  final tabActive = ForgotOvertimeTabEnum.requester.toString().obs;
+  final params = Get.parameters;
+
+  final tabActive = (Get.parameters['approvalId'] != null)
+      ? ForgotOvertimeTabEnum.approver.toString().obs
+      : ForgotOvertimeTabEnum.requester.toString().obs;
 
   final authC = Get.find<AuthCredentialController>();
 
@@ -30,6 +34,24 @@ class ForgotOvertimeDataController extends GetxController {
       if (listCategory.value !=
           DataListWithDateAndCategoryFilterVars.statusRowAll) {
         listCategory.value = DataListWithDateAndCategoryFilterVars.statusRowAll;
+      }
+    });
+  }
+
+  @override
+  void onReady() {
+    super.onReady();
+    final approvalId = params['approvalId'];
+    final requestId = params['requestId'];
+
+    Future.delayed(Duration(milliseconds: 250), () {
+      if (approvalId != null) {
+        Get.toNamed(RouteKeys()
+            .forgotOvertimeApprovalDetails
+            .replaceAll(':id', approvalId));
+      } else if (requestId != null) {
+        Get.toNamed(
+            RouteKeys().forgotOvertimeDetails.replaceAll(':id', requestId));
       }
     });
   }
@@ -181,7 +203,6 @@ class ForgotOvertimeDataController extends GetxController {
     String? status = request['status'];
     status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
         status == 'CANCELLED' ? status : dt['status']);
-        
 
     return DataListWithDateAndCategoryFilterRowModel(
       title: employee['pegawaiNama'] ?? 'Tidak diketahui',

@@ -39,13 +39,13 @@ class NotificationRow extends StatelessWidget {
           level: ButtonCardLevel.sm,
           removePaddingBottom: true,
           title: rowData.title,
+          titleWidget: rowData.titleWidget,
           subtitle: rowData.subtitle,
-          imageType: rowData.type == NotificationEnum.announcement
-              ? (rowData.icon != null &&
-                      rowData.icon?.startsWith('http') == true
-                  ? ButtonCardType.network
-                  : ButtonCardType.assetImage)
-              : ButtonCardType.iconify,
+          imageType: rowData.icon?.startsWith('http') == true
+              ? ButtonCardType.network
+              : (rowData.icon?.startsWith('assets') == true
+                  ? ButtonCardType.assetImage
+                  : ButtonCardType.iconify),
           imageUrl: rowData.icon ?? 'tabler:brand-unity',
           imageColor: rowData.iconColor ?? MColors.grey.l6,
           imageBg: rowData.iconBgColor ?? MColors.grey.l2,

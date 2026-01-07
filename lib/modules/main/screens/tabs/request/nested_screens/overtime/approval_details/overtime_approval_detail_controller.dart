@@ -81,14 +81,15 @@ class OvertimeApprovalDetailController extends GetxController {
       return;
     }
 
-    final fetch =
-        await gql.run(ROvertimeQuery.reqDetail, variables: {'id': id});
+    final data =
+        await gql.run(ROvertimeQuery.approveDetail, variables: {'id': id});
 
-    if (fetch == null || fetch['__typename'] != 'OvertimeRequest') {
+    if (data == null) {
       Get.offNamed(RouteKeys().errorNotFound);
       return;
     }
 
+    final fetch = data['overtimeRequest'] ?? {};
     approvalDetails.value = (fetch['approvals'] ?? []).toList();
     details.value = fetch;
     overtimeDetails.value = fetch['overtime'] ?? {};
@@ -117,7 +118,7 @@ class OvertimeApprovalDetailController extends GetxController {
 
     if (dateInterval != null) dateInterval!.cancel();
 
-    final String id = Get.parameters['approvalId'] ?? '';
+    final String id = Get.parameters['id'] ?? '';
 
     final String setStatus = status == OvertimeApprovalStatus.approved
         ? DataListWithDateAndCategoryFilterVars.statusRowApprove

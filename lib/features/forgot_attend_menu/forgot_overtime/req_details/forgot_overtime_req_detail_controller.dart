@@ -13,6 +13,7 @@ import 'package:trustmedis_careezy/common/utils/form_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/keyboard_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/location_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
 import 'package:trustmedis_careezy/common/widgets/bottom_sheets/bottom_sheet_form_textarea.dart';
 import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
 import 'package:trustmedis_careezy/features/forgot_attend_menu/forgot_overtime/data/forgot_overtime_data_controller.dart';
@@ -94,6 +95,10 @@ class ForgotOvertimeReqDetailController extends GetxController {
 
     comment.value = ((fetch['approvals'] ?? [])[0] ?? {})['comment'] ?? '-';
 
+    Logger().info(
+        ['count: ${(fetch['approvals'] ?? []).length}', fetch['approvals']],
+        title: 'Approvals');
+
     if (withLoading) loading.value = false;
   }
 
@@ -128,8 +133,8 @@ class ForgotOvertimeReqDetailController extends GetxController {
       BottomSheetFormTextArea(
         labelReason: 'Pembatalan',
         onSubmit: onCancel,
-        controller:
-            formHelpers.getTextController(ForgotOvertimeVars.cancellationReason),
+        controller: formHelpers
+            .getTextController(ForgotOvertimeVars.cancellationReason),
         name: ForgotOvertimeVars.cancellationReason,
         formHelpers: formHelpers,
       ),

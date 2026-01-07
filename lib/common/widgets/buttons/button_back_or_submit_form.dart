@@ -38,12 +38,15 @@ class ButtonBackOrSubmitForm extends StatelessWidget {
       if (isSubmitDisabled || isLoading || onSubmit == null) {
         return ErrorHelpers().toComingSoon();
       }
+      FocusScope.of(context).unfocus();
       onSubmit!();
     }
 
     void runBack() {
       if (isBackDisabled || isLoading || isBackLoading) return;
       if (onBack == null) return Get.back();
+      FocusScope.of(context).unfocus();
+
       onBack!();
     }
 

@@ -92,6 +92,78 @@ abstract class ROvertimeQuery {
 
   """;
 
+  static String approveDetail= r"""
+    query ApprovalOvertimeOne($id: ID!) {
+      approvalOvertimeOne(id: $id) {
+        __typename
+        id
+        overtimeRequest {
+          cancellationReason
+          status
+          checkRadius
+          checkin
+          checkout
+          approvals(filter: { isActive: { is: true } }, sorting: []) {
+            comment
+            dateApproval
+            employee {
+              pegawaiNama
+              filePhoto {
+                pathUrl
+              }
+              jabatan {
+                jabatan_nama
+              }
+              pegawaiNomor
+              divisi {
+                name
+              }
+              subDivisi {
+                name
+              }
+            }
+            id
+            level
+            status
+            updatedAt
+            updatedBy
+          }
+          createdAt
+          createdBy
+          startDate
+          checkRadius
+          endDate
+          description
+          employee {
+            pegawaiNama
+            pegawaiNomor
+            divisi {
+              name
+            }
+            subDivisi {
+              name
+            }
+          }
+          employeeId
+          endHour
+          id
+          isActive
+          overtime {
+            id
+            name
+          }
+          startHour
+          target
+          totalMinute
+          updatedAt
+          updatedBy
+        }
+        updatedAt
+        updatedBy
+      }
+    }
+  """;
+
   static String reqDetail = r"""
     query RequestOvertimeOne($id: ID!) {
       requestOvertimeOne(id: $id) {
@@ -106,7 +178,13 @@ abstract class ROvertimeQuery {
           employee {
             pegawaiNama
             pegawaiNomor
-            divisi{
+            filePhoto {
+              pathUrl
+            }
+            jabatan {
+              jabatan_nama
+            }
+            divisi {
               name
             }
             subDivisi{

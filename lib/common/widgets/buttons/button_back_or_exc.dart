@@ -40,7 +40,12 @@ class ButtonBackOrExc extends StatelessWidget {
                 textButton: labelBack,
                 isDisabled: disabledBack,
                 level: ButtonLevel.md,
-                onPressed: onBack ?? DialogHelpers().commingSoon,
+                onPressed: onBack != null
+                    ? () {
+                        FocusScope.of(context).unfocus();
+                        return onBack!();
+                      }
+                    : DialogHelpers().commingSoon,
                 width: double.infinity,
                 isDanger: true,
               ),
@@ -53,7 +58,13 @@ class ButtonBackOrExc extends StatelessWidget {
                 textButton: labelExc,
                 isDisabled: disabledExc,
                 level: ButtonLevel.md,
-                onPressed: onExc ?? DialogHelpers().commingSoon,
+                onPressed: onExc != null
+                    ? () {
+                        FocusScope.of(context).unfocus();
+
+                        return onExc!();
+                      }
+                    : DialogHelpers().commingSoon,
                 width: double.infinity,
               ),
             ),
