@@ -12,6 +12,8 @@ All notable changes to this project will be documented in this file.
 - Notifikasi Fitur Lupa Presensi [21367](https://redmine.trustmedis.net/issues/21367)
 - Notifikasi Fitur Lembur [21361](https://redmine.trustmedis.net/issues/21361)
 - Notifikasi Fitur Dispensasi [21358](https://redmine.trustmedis.net/issues/21358)
+- Pembatasan Backdate pada Pengajuan Cuti [21912](https://redmine.trustmedis.net/issues/21912)
+
 
 ### Changed
 

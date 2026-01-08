@@ -106,8 +106,9 @@ class LeaveForm extends StatelessWidget {
         CardWithHead(
           titleBgGradients: headVariantGrey,
           title: 'Lembar Isian',
-          child: Obx(
-            () => Skeletonizer(
+          child: Obx(() {
+            final now = DateTime.now();
+            return Skeletonizer(
               enabled: c.isLoadDataPending.value || c.detailC.loading.value,
               child: Column(
                 children: [
@@ -125,6 +126,10 @@ class LeaveForm extends StatelessWidget {
                       return ComboBoxModel.parseFromMap(
                           valueKey: 'id',
                           labelKey: 'name',
+                          othersKeys: [
+                            'isBackdate',
+                            'backdateLimitation',
+                          ],
                           data: await c.fetchLeaveTypes(q));
                     },
                   ),
@@ -176,7 +181,15 @@ class LeaveForm extends StatelessWidget {
                   InputDate(
                     name: kStartDate,
                     withBottomSheet: true,
-                    lastDate: dateAddTime(from: DateTime.now(), days: 364 * 20),
+                    firstDate: dateAddTime(
+                      from: DateTime(now.year, now.month, now.day),
+                      days: c.limitBackDate.value > 0
+                          ? -c.limitBackDate.value + 1
+                          : 0,
+                    ),
+                    lastDate: dateAddTime(
+                        from: DateTime(now.year, now.month, now.day),
+                        days: 364 * 20),
                     rules: const [InputDateRules.required],
                     label: LeaveLabel.startDate,
                     isSmall: true,
@@ -235,8 +248,8 @@ class LeaveForm extends StatelessWidget {
                   // END: FILE
                 ],
               ),
-            ),
-          ),
+            );
+          }),
         ),
       ],
     );

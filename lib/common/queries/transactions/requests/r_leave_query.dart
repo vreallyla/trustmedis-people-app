@@ -284,6 +284,8 @@ abstract class RLeaveQuery {
           id
           name
           balance
+          isBackdate
+          backdateLimitation
         }
         pageInfo {
           hasNextPage
