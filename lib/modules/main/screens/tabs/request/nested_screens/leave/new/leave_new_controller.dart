@@ -30,6 +30,7 @@ class LeaveNewController extends GetxController {
   final gql = GraphQLHelper();
 
   final leaveBalance = 0.obs;
+  final limitBackDate = 0.obs;
 
   final formHelpers = FormHelpers(formData: {
     LeaveVars.employeeCode: TextEditingController().obs,
@@ -68,8 +69,25 @@ class LeaveNewController extends GetxController {
         formHelpers.formData[LeaveVars.startDate].value = null;
       }
     });
-    _everLeaveTypeChanges = ever(formHelpers.formData[LeaveVars.leaveId], (_) {
-      setBalances();
+    _everLeaveTypeChanges =
+        ever(formHelpers.formData[LeaveVars.leaveId], (val) {
+      if (val is List && val.isNotEmpty) {
+        final startDate = formHelpers.getDateValues(LeaveVars.startDate).value;
+        limitBackDate.value = int.parse(
+            (((val as List<ComboBoxModel>)[0].others ??
+                        {})['backdateLimitation'] ??
+                    0)
+                .toString());
+
+        if (startDate != null &&
+            startDate.isBefore(dateAddTime(
+              from: DateTime.now(),
+              days: limitBackDate.value > 0 ? -limitBackDate.value : 0,
+            ))) {
+          formHelpers.formData[LeaveVars.startDate].value = null;
+        }
+        setBalances();
+      }
     });
   }
 
