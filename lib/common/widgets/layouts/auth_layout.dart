@@ -33,18 +33,19 @@ class AuthLayout extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(0),
-        child: AppBar(
-          systemOverlayStyle: SystemUiOverlayStyle(
-            statusBarColor: MColors.primary.l1,
-            statusBarIconBrightness: Brightness.dark,
-          ),
-        ),
-      ),
+      // appBar: PreferredSize(
+      //   preferredSize: const Size.fromHeight(0),
+      //   child: AppBar(
+      //     systemOverlayStyle: SystemUiOverlayStyle(
+      //       statusBarColor: MColors.primary.l1,
+      //       statusBarIconBrightness: Brightness.dark,
+      //     ),
+      //   ),
+      // ),
       resizeToAvoidBottomInset: false, // Coba ubah ini menjadi false
       backgroundColor: Colors.white,
       body: SafeArea(
+        top: false,
         child: SizedBox(
           child: Column(
             children: [

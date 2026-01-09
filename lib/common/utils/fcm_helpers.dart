@@ -51,10 +51,11 @@ class FcmHelpers {
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       RemoteNotification? notification = message.notification;
       AndroidNotification? android = message.notification?.android;
+      AppleNotification? ios = message.notification?.apple;
 
       // String? imageUrl = message.notification?.android?.imageUrl;
 
-      if (notification != null && android != null) {
+      if (notification != null && (android != null || ios != null)) {
         flutterLocalNotificationsPlugin.show(
           notification.hashCode,
           notification.title,
@@ -67,6 +68,11 @@ class FcmHelpers {
               color: Colors.blue,
               playSound: true,
               // icon: 'mipmap-mdpi/ic_lancher',
+            ),
+            iOS: const DarwinNotificationDetails(
+              presentAlert: true,
+              presentBadge: true,
+              presentSound: true,
             ),
           ),
           payload: jsonEncode(message.data),
@@ -95,30 +101,47 @@ class FcmHelpers {
   }
 
   Future<String?> getFcmToken() async {
-    await _fcm.requestPermission(alert: true, badge: true, sound: true);
+    final settingsBefore = await _fcm.getNotificationSettings();
+    print('[FCM] settings(before): ${settingsBefore.authorizationStatus}');
+
+    final perm =
+        await _fcm.requestPermission(alert: true, badge: true, sound: true);
+    print('[FCM] requestPermission: ${perm.authorizationStatus}');
+
+    final settingsAfter = await _fcm.getNotificationSettings();
+    print('[FCM] settings(after): ${settingsAfter.authorizationStatus}');
+
+    // 2) Force auto-init
+    await _fcm.setAutoInitEnabled(true);
 
     if (Platform.isIOS) {
-      // 2) iOS: tunggu APNS token ready
+      // 3) iOS: cek APNs token
       String? apns = await _fcm.getAPNSToken();
+      print('[FCM] APNS(first): $apns');
 
       var retry = 0;
-      while (apns == null && retry < 10) {
+      while (apns == null && retry < 20) {
         await Future.delayed(const Duration(milliseconds: 500));
         apns = await _fcm.getAPNSToken();
         retry++;
       }
+      print('[FCM] APNS(final): $apns (retry=$retry)');
 
       if (apns == null) {
-        Logger().error(
-            'APNS token belum tersedia. Skip getToken dulu (sering terjadi di simulator / first install).');
+        print(
+            '[FCM] APNS token NULL -> root issue ada di iOS push setup / device / entitlements.');
         return null;
       }
-
-      Logger().info('APNS Token: $apns');
     }
 
-    final token = await _fcm.getToken();
-    Logger().info('FCM Token: $token');
+    String? token = await _fcm.getToken();
+    print('[FCM] FCM(getToken): $token');
+
+    if (token == null) {
+      await _fcm.deleteToken();
+      token = await _fcm.getToken();
+      print('[FCM] FCM(after deleteToken+getToken): $token');
+    }
 
     return token;
   }

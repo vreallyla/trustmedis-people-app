@@ -4,3 +4,5 @@
 ASSET_PREFIX=staging
 BUNDLE_NAME=Cirql [Staging]
 BUNDLE_DISPLAY_NAME=Cirql [Staging]
+FLUTTER_TARGET=lib/main_staging.dart
+

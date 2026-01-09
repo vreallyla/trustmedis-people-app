@@ -29,12 +29,11 @@ class F {
       };
 
   static String get iOSId => switch (appFlavor) {
-          Flavor.development => '6756601357',
-          Flavor.staging => '6756601392',
-          Flavor.production => '6756601392',
-        }
-     ;
-     
+        Flavor.development => '6756601357',
+        Flavor.staging => '6756601392',
+        Flavor.production => '6756601392',
+      };
+
   static String get packageName => Platform.isIOS
       ? switch (appFlavor) {
           Flavor.development => 'com.trustmedis.cirql.dev',

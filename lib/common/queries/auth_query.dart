@@ -56,12 +56,10 @@ abstract class AuthQuery {
       $email: String!
       $password: String!
       $otp: String!
-      $deviceId: String!
-      $token: String!
-      $deviceInfo: String
+      $fcm: UserFcmCreateInput!
     ) {
       loginByEmailAndOtp(
-        fcm: { deviceId: $deviceId, token: $token, deviceInfo: $deviceInfo }
+        fcm: $fcm
         input: { email: $email, password: $password, otp: $otp }
       ) {
         __typename

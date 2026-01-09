@@ -7,6 +7,8 @@ import 'package:get_storage/get_storage.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:graphql/client.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:salesiq_mobilisten/salesiq_mobilisten.dart';
 // TODO: ENABLE WHEN USING IOS ZOHO SALESIQ SDK
 // import 'package:salesiq_mobilisten/salesiq_mobilisten.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -41,20 +43,37 @@ FutureOr<void> main() async {
 
   // init env
   await dotenv.load(fileName: F.envFilename);
+  print('Loaded env: ${F.envFilename}');
+  print('Loaded env: $appFlavor');
+
+  final info = await PackageInfo.fromPlatform();
+
+  // iOS: info.packageName == CFBundleIdentifier
+  // Android: info.packageName == applicationId
+  print('App name: ${info.appName}');
+  print('Package/BUNDLE ID: ${info.packageName}');
+  print('Version: ${info.version} (${info.buildNumber})');
 
   // init: localstorage
   await GetStorage.init();
 
+  try{
+
   // SalesIQ Mobilisten init
-  // if (dotenv.env['ZOHO_SALESIQ_APP_KEY'] != null &&
-  //     dotenv.env['ZOHO_SALESIQ_ACCESS_KEY'] != null) {
-  //   final SalesIQConfiguration configuration = SalesIQConfiguration(
-  //     appKey: dotenv.env['ZOHO_SALESIQ_APP_KEY']!,
-  //     accessKey: dotenv.env['ZOHO_SALESIQ_ACCESS_KEY']!,
-  //   );
-  //   await ZohoSalesIQ.initialize(configuration);
-  //   ZohoSalesIQ.launcher.show(VisibilityMode.never);
-  // }
+  if (dotenv.env['ZOHO_SALESIQ_APP_KEY'] != null &&
+      dotenv.env['ZOHO_SALESIQ_ACCESS_KEY'] != null) {
+    final SalesIQConfiguration configuration = SalesIQConfiguration(
+      appKey: dotenv.env['ZOHO_SALESIQ_APP_KEY']!,
+      accessKey: dotenv.env['ZOHO_SALESIQ_ACCESS_KEY']!,
+    );
+    await ZohoSalesIQ.initialize(configuration);
+    ZohoSalesIQ.launcher.show(VisibilityMode.never);
+  }
+  }catch(e){
+    print('SalesIQ init error: ${dotenv.env['ZOHO_SALESIQ_APP_KEY']}');
+    print('SalesIQ init error: $e');
+  }
+
 
   // Inisialisasi data zona waktu
   tz.initializeTimeZones();

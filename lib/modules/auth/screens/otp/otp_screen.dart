@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:get/get.dart';
+import 'package:iconify_design/iconify_design.dart';
 import 'package:trustmedis_careezy/common/constants/assets.dart';
 import 'package:trustmedis_careezy/common/utils/string_helpers.dart';
 import 'package:trustmedis_careezy/common/widgets/badge/badge_basic.dart';
@@ -219,6 +220,7 @@ class _OtpScreenState extends State<OtpScreen> {
               onPressed: submitEvent,
             ),
             // END: BUTTON VERIFY
+
             // START: GAP
             const MSpacingGap(
               level: SpacingLevel.l3,
@@ -235,6 +237,21 @@ class _OtpScreenState extends State<OtpScreen> {
               isLoading: loadResendBtn,
             ),
             // END: RESEND CODE BUTTON
+
+            MSpacingGap(level: SpacingLevel.l2),
+
+            ButtonBorder(
+              textButton: 'Kembali',
+              isDisabled:
+                  isSubmitBtnDisabled() || authC.isOtpSubmitActive.value,
+              level: ButtonLevel.lg,
+              onPressed: Get.back,
+              width: double.infinity,
+              prefixIcon: IconifyIcon(
+                icon: 'basil:arrow-left-outline',
+                color: MColors.dark.l8,
+              ),
+            ),
 
             // START: GAP
             const MSpacingGap(

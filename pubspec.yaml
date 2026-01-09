@@ -77,8 +77,9 @@ dependencies:
   flutter_flavorizr: ^2.3.0
   connectivity_plus: ^7.0.0
   flutter_hooks: ^0.21.3+1
-  # salesiq_mobilisten: ^6.5.4
+  salesiq_mobilisten: ^6.6.0
   new_version_plus: ^0.1.1
+  package_info_plus: ^8.3.1
 
 dev_dependencies:
   flutter_test:

@@ -30,6 +30,19 @@
         "lib/main_development.dart"
       ]
     },
+    {
+      "name": "dev [release]",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": [
+        "--release",
+        "--flavor",
+        "development",
+        "--target",
+        "lib/main_development.dart"
+      ]
+    },
     /// Staging
     {
       "name": "staging [debug]",

@@ -4,6 +4,7 @@
 - webview (url_launcher, webview_flutter)
 - file man. (file_picker, permission_handler, file_picker)
 - device info (device_info_plus)
+- package untuk update app tidak support iOS, cari substitusi
 
 ### notifications (SP 13) nunggu apple dev
 - notifikasi

@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:iconify_design/iconify_design.dart';
 import 'package:trustmedis_careezy/common/constants/assets.dart';
 import 'package:trustmedis_careezy/common/constants/loading_keys.dart';
 import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
+import 'package:trustmedis_careezy/common/widgets/buttons/button_border.dart';
 import 'package:trustmedis_careezy/common/widgets/buttons/button_primary.dart';
 import 'package:trustmedis_careezy/common/widgets/forms/input_text.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/auth_layout.dart';
 import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
 import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
 import 'package:trustmedis_careezy/modules/auth/screens/forgot_password/forgot_password_controller.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class ForgotPasswordScreen extends StatelessWidget {
   const ForgotPasswordScreen({super.key});
@@ -87,6 +90,22 @@ class ForgotPasswordScreen extends StatelessWidget {
                 width: double.infinity,
                 textButton: 'Kirim',
                 onPressed: controller.formSendEmailToCheck,
+              ),
+            ),
+
+            MSpacingGap(level: SpacingLevel.l2),
+
+            Obx(
+              () => ButtonBorder(
+                textButton: 'Kembali',
+                isDisabled: loadingC.getVars(LoadingKeys.submit),
+                level: ButtonLevel.lg,
+                onPressed: Get.back,
+                width: double.infinity,
+                prefixIcon: IconifyIcon(
+                  icon: 'basil:arrow-left-outline',
+                  color: MColors.dark.l8,
+                ),
               ),
             ),
           ],

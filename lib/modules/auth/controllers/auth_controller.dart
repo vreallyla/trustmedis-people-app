@@ -144,14 +144,20 @@ class AuthController extends GetxController {
       await StorageController().updateFcmCredentials();
       await StorageController().setDeviceId();
 
+      final tokenFcm = StorageController().getFcmCredentials();
+
       // graphql vars
       final vars = {
         'email': email.value,
         'password': password.value,
         'otp': otpValue.value.text,
-        "deviceId": StorageController().getDeviceId(),
-        "token": StorageController().getFcmCredentials(),
-        "deviceInfo": await DeviceInfo.deviceName(),
+        'fcm': tokenFcm == null
+            ? null
+            : {
+                "deviceId": StorageController().getDeviceId(),
+                "token": tokenFcm,
+                "deviceInfo": await DeviceInfo.deviceName(),
+              }
       };
 
       ///  use graphql utils

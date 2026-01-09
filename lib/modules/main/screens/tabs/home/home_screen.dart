@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
 import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
@@ -8,7 +7,6 @@ import 'package:trustmedis_careezy/modules/main/screens/tabs/home/home_controlle
 import 'package:trustmedis_careezy/modules/main/screens/tabs/home/widget/header_background.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/home/widget/home_head.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/home/widget/home_menu_card.dart';
-import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -85,58 +83,44 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final c = Get.put(HomeController());
 
-    return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(0.0),
-        child: AppBar(
-          systemOverlayStyle: SystemUiOverlayStyle(
-            // Status bar color
-            statusBarColor: MColors.primary.l1,
-            statusBarIconBrightness: Brightness.dark,
-          ),
-        ),
-      ),
-      backgroundColor: MColors.grey.l1,
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: () async {
-            await c.reload();
-          },
-          child: ListView.builder(
-            itemCount: 1,
-            controller: _scrollController,
-            itemBuilder: (__, ___) => Stack(
-              children: [
-                const HeaderBackground(),
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: spacingList[SpacingLevel.l2]!,
-                  ),
-                  child: Column(
-                    children: [
-                      // LOGO & NOTIF
-                      HomeHead(focusNode: focusNode),
-
-                      // GAP
-                      const MSpacingGap(
-                        level: SpacingLevel.l2,
-                      ),
-
-                      // MENU
-                      const HomeMenuCard(),
-
-                      // GAP
-                      const MSpacingGap(
-                        level: SpacingLevel.l2,
-                      ),
-                    ],
-                  ),
+    return 
+       RefreshIndicator(
+        onRefresh: () async {
+          await c.reload();
+        },
+        child: ListView.builder(
+          itemCount: 1,
+          controller: _scrollController,
+          itemBuilder: (__, ___) => Stack(
+            children: [
+              const HeaderBackground(),
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: spacingList[SpacingLevel.l2]!,
                 ),
-              ],
-            ),
+                child: Column(
+                  children: [
+                    // LOGO & NOTIF
+                    HomeHead(focusNode: focusNode),
+
+                    // GAP
+                    const MSpacingGap(
+                      level: SpacingLevel.l2,
+                    ),
+
+                    // MENU
+                    const HomeMenuCard(),
+
+                    // GAP
+                    const MSpacingGap(
+                      level: SpacingLevel.l2,
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
-      ),
     );
   }
 }

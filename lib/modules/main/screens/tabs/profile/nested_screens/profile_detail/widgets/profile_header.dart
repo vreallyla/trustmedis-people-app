@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconify_design/iconify_design.dart';
 import 'package:trustmedis_careezy/common/constants/assets.dart';
 import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
 import 'package:trustmedis_careezy/common/widgets/buttons/button_icon.dart';
@@ -54,40 +55,45 @@ class ProfileHeader extends StatelessWidget {
             children: [
               Column(
                 children: [
-                  // ClipRect(
-                  //   child: BackdropFilter(
-                  //     filter: ImageFilter.blur(
-                  //       sigmaX: 5.0,
-                  //       sigmaY: 5.0,
-                  //     ),
-                  //     child: Container(
-                  //       alignment: Alignment.center,
-                  //       width: double.infinity,
-                  //       height: Get.statusBarHeight / 3,
-                  //       decoration: BoxDecoration(
-                  //         color: MColors.grey.l6.withAlpha((0.4 * 255).toInt()),
-                  //         borderRadius: BorderRadius.circular(100),
-                  //       ),
-                  //     ),
-                  //   ),
-                  // ),
-                  MSpacingSide(
-                    topLevel: SpacingLevel.l1,
-                    rightLevel: SpacingLevel.l2,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        ButtonIcon(
-                          onPressed: () =>
-                              profileC.openProfilePhotoBottomSheet(),
-                          iconHeight: 32,
-                          iconWidth: 32,
-                          imgUrl: Assets.iconCamera,
-                          isRound: true,
-                          hasBorder: false,
-                          bg: Colors.transparent,
+                  ClipRect(
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(
+                        sigmaX: 5.0,
+                        sigmaY: 5.0,
+                      ),
+                      child: Container(
+                        alignment: Alignment.center,
+                        width: double.infinity,
+                        height: 52,
+                        decoration: BoxDecoration(
+                          color: MColors.grey.l6.withAlpha((0.4 * 255).toInt()),
                         ),
-                      ],
+                        child: MSpacingSide(
+                          topLevel: SpacingLevel.l1,
+                          rightLevel: SpacingLevel.l2,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              IconButton(
+                                  onPressed: Get.back,
+                                  icon: IconifyIcon(
+                                      icon: 'tabler:chevron-left',
+                                      size: 24,
+                                      color: Colors.white)),
+                              ButtonIcon(
+                                onPressed: () =>
+                                    profileC.openProfilePhotoBottomSheet(),
+                                iconHeight: 32,
+                                iconWidth: 32,
+                                imgUrl: Assets.iconCamera,
+                                isRound: true,
+                                hasBorder: false,
+                                bg: Colors.transparent,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ],

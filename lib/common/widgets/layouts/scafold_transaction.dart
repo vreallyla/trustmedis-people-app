@@ -47,140 +47,141 @@ class ScaffoldTransaction extends StatelessWidget {
       ErrorHelpers().toComingSoon();
     }
 
-    return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(0.0),
-        child: AppBar(
-          toolbarHeight: 0,
-          backgroundColor: Colors.white,
-          systemOverlayStyle: SystemUiOverlayStyle(
-            statusBarColor:
-                MColors.primary.l3, // Warna latar belakang status bar
-            statusBarIconBrightness: Brightness.dark, // Warna ikon status bar
-            statusBarBrightness:
-                Brightness.dark, // Warna teks status bar (untuk iOS)
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.white, // background status bar
+        statusBarIconBrightness: Brightness.dark, // Android: icon/jam hitam
+        statusBarBrightness:
+            Brightness.light, // iOS: icon/jam gelap (lihat catatan)
+      ),
+      child: Scaffold(
+        appBar: PreferredSize(
+          preferredSize: const Size.fromHeight(0.0),
+          child: AppBar(
+            toolbarHeight: 0,
+            backgroundColor: Colors.white,
           ),
         ),
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            // START TITLE SECTION ---------------------------------------------
-            Container(
-              height: 80,
-              decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [MColors.primary.l6, MColors.primary.l8],
-                    begin: Alignment.centerRight,
-                    end: Alignment.centerLeft,
-                  ),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Colors.black26,
-                      blurRadius: 15.0,
-                      spreadRadius: -5.0,
-                      offset: Offset(0, 5),
+        body: SafeArea(
+          child: Column(
+            children: [
+              // START TITLE SECTION ---------------------------------------------
+              Container(
+                height: 80,
+                decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [MColors.primary.l6, MColors.primary.l8],
+                      begin: Alignment.centerRight,
+                      end: Alignment.centerLeft,
                     ),
-                  ]),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  // BACK BUTTON
-                  IconButton(
-                    onPressed: () => Get.back(),
-                    padding: EdgeInsets.only(
-                        bottom: spacingList[SpacingLevel.l1_5]!),
-                    icon: const IconifyIcon(
-                      icon: 'tabler:chevron-left',
-                      size: 24,
-                      color: Colors.white,
-                    ),
-                  ),
-                  // TITLE
-                  Expanded(
-                    child: MSpacingSide(
-                      bottomLevel: SpacingLevel.l2_5,
-                      child: MText(
-                        text: title,
-                        color: Colors.white,
-                        isBold: true,
-                        align: TextAlign.center,
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Colors.black26,
+                        blurRadius: 15.0,
+                        spreadRadius: -5.0,
+                        offset: Offset(0, 5),
                       ),
-                    ),
-                  ),
-                  // PLUS BUTTON
-                  if (onPlusPressed != null)
+                    ]),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // BACK BUTTON
                     IconButton(
-                      onPressed: handdlePlusPressed,
+                      onPressed: () => Get.back(),
                       padding: EdgeInsets.only(
                           bottom: spacingList[SpacingLevel.l1_5]!),
                       icon: const IconifyIcon(
-                        icon: 'tabler:plus',
+                        icon: 'tabler:chevron-left',
                         size: 24,
                         color: Colors.white,
                       ),
                     ),
-
-                  // EDIT BUTTON
-                  if (onEditPressed != null)
-                    IconButton(
-                      onPressed: onEditPressed,
-                      padding: EdgeInsets.only(
-                          bottom: spacingList[SpacingLevel.l1_5]!),
-                      icon: const IconifyIcon(
-                        icon: 'tabler:edit',
-                        size: 24,
-                        color: Colors.white,
-                      ),
-                    ),
-
-                  if (onEditPressed == null && onPlusPressed == null)
-                    SizedBox(
-                      width: spacingList[SpacingLevel.l6]!,
-                    ),
-                ],
-              ),
-            ),
-            // END TITLE SECTION -----------------------------------------------
-
-            // HEAD SECTION ----------------------------------------------------
-            if (head != null) head!,
-
-            // GAP
-            if (!noPadding)
-              const MSpacingGap(
-                level: SpacingLevel.l1,
-              ),
-
-            // CHILD SECTION ---------------------------------------------------
-            Expanded(
-              child: withScroll!
-                  ? onRefresh != null
-                      ? RefreshIndicator(
-                          onRefresh: onRefresh!,
-                          child: ListView.builder(
-                            itemCount: 1,
-                            itemBuilder: (__, ___) => bodyContent(),
-                          ),
-                        )
-                      : bodyContent()
-                  : noPadding
-                      ? child
-                      : MSpacing(
-                          level: SpacingLevel.l2,
-                          symmetric: withoutPaddingVertical
-                              ? MSpacingType.horizontal
-                              : null,
-                          child: child,
+                    // TITLE
+                    Expanded(
+                      child: MSpacingSide(
+                        bottomLevel: SpacingLevel.l2_5,
+                        child: MText(
+                          text: title,
+                          color: Colors.white,
+                          isBold: true,
+                          align: TextAlign.center,
                         ),
-            ),
+                      ),
+                    ),
+                    // PLUS BUTTON
+                    if (onPlusPressed != null)
+                      IconButton(
+                        onPressed: handdlePlusPressed,
+                        padding: EdgeInsets.only(
+                            bottom: spacingList[SpacingLevel.l1_5]!),
+                        icon: const IconifyIcon(
+                          icon: 'tabler:plus',
+                          size: 24,
+                          color: Colors.white,
+                        ),
+                      ),
 
-            if (foot != null) foot!,
-          ],
+                    // EDIT BUTTON
+                    if (onEditPressed != null)
+                      IconButton(
+                        onPressed: onEditPressed,
+                        padding: EdgeInsets.only(
+                            bottom: spacingList[SpacingLevel.l1_5]!),
+                        icon: const IconifyIcon(
+                          icon: 'tabler:edit',
+                          size: 24,
+                          color: Colors.white,
+                        ),
+                      ),
+
+                    if (onEditPressed == null && onPlusPressed == null)
+                      SizedBox(
+                        width: spacingList[SpacingLevel.l6]!,
+                      ),
+                  ],
+                ),
+              ),
+              // END TITLE SECTION -----------------------------------------------
+
+              // HEAD SECTION ----------------------------------------------------
+              if (head != null) head!,
+
+              // GAP
+              if (!noPadding)
+                const MSpacingGap(
+                  level: SpacingLevel.l1,
+                ),
+
+              // CHILD SECTION ---------------------------------------------------
+              Expanded(
+                child: withScroll!
+                    ? onRefresh != null
+                        ? RefreshIndicator(
+                            onRefresh: onRefresh!,
+                            child: ListView.builder(
+                              itemCount: 1,
+                              itemBuilder: (__, ___) => bodyContent(),
+                            ),
+                          )
+                        : bodyContent()
+                    : noPadding
+                        ? child
+                        : MSpacing(
+                            level: SpacingLevel.l2,
+                            symmetric: withoutPaddingVertical
+                                ? MSpacingType.horizontal
+                                : null,
+                            child: child,
+                          ),
+              ),
+
+              if (foot != null) foot!,
+            ],
+          ),
         ),
+        backgroundColor: bgColor ?? MColors.grey.l1,
       ),
-      backgroundColor: bgColor ?? MColors.grey.l1,
     );
   }
 

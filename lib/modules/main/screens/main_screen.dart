@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/controllers/storage_controller.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
 import 'package:trustmedis_careezy/modules/main/main_controller.dart';
 import 'package:trustmedis_careezy/modules/main/main_vars.dart';
 import 'package:trustmedis_careezy/modules/main/widgets/main_menu_bar.dart';
+import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -43,9 +45,21 @@ class MainScreenState extends State<MainScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(child: Obx(() => controller.widgetContent())),
-      bottomNavigationBar: SafeArea(child: const MainMenuBar()),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.white, // background status bar
+        statusBarIconBrightness: Brightness.dark, // Android: icon/jam hitam
+        statusBarBrightness:
+            Brightness.light, // iOS: icon/jam gelap (lihat catatan)
+      ),
+      child: Scaffold(
+        backgroundColor: MColors.grey.l1,
+        body: SafeArea(
+          top: false,
+          child: Obx(() => controller.widgetContent()),
+        ),
+        bottomNavigationBar: SafeArea(child: const MainMenuBar()),
+      ),
     );
   }
 }
