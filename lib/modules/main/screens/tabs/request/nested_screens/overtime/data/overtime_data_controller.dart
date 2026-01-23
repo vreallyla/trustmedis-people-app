@@ -6,6 +6,7 @@ import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dar
 import 'package:trustmedis_careezy/common/queries/auth_query.dart';
 import 'package:trustmedis_careezy/common/utils/datetime_helpers.dart';
 import 'package:trustmedis_careezy/common/utils/graphql_helpers.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
 
 import 'package:trustmedis_careezy/common/widgets/cards/models/card_trans_filter_model.dart';
 import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_model.dart';
@@ -19,9 +20,13 @@ class OvertimeDataController extends GetxController {
 
   final Rx<bool> canReqOvertime = false.obs;
 
-  final switchReloadData = false.obs;
+  final params = Get.parameters;
 
-  final actAs = (OverTimeRoleEnum.requester.toString()).obs;
+  final actAs = (Get.parameters['approvalId'] != null)
+      ? OverTimeRoleEnum.approver.toString().obs
+      : OverTimeRoleEnum.requester.toString().obs;
+
+  final switchReloadData = false.obs;
 
   final authC = Get.find<AuthCredentialController>();
 
@@ -110,7 +115,13 @@ class OvertimeDataController extends GetxController {
       subtitle2: "${(((dt)['totalMinute'] ?? 0) / 60).round()} Jam",
       statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
       statusValue: status,
-      onTap: () => Get.toNamed("${RouteKeys().overtime}/${dt['id']}"),
+      onTap: () {
+        Logger().info(
+            'on redirect overtime request id: ${dt['id']} | ${RouteKeys().overtimeDetails.replaceAll(':id', dt['id'].toString())}');
+        Get.toNamed(
+          RouteKeys().overtimeDetails.replaceAll(':id', dt['id'].toString()),
+        );
+      },
     );
   }
 
@@ -249,13 +260,19 @@ class OvertimeDataController extends GetxController {
       statusOpts: DataListWithDateAndCategoryFilterVars.statusOpts,
       statusValue: status,
       onTap: () => Get.toNamed(
-          "${RouteKeys().overtime}/${request['id'] ?? ''}/${dt['id']}"),
+        RouteKeys()
+            .overtimeApprovalDetails
+            .replaceAll(':id', dt['id'].toString()),
+      ),
     );
   }
 
   void checkRole() async {
     final fetch =
         await gql.run(AuthQuery.check, loadingKey: LoadingKeys.global);
+
+    final approvalId = params['approvalId'];
+    final requestId = params['requestId'];
 
     if (fetch == null || fetch['__typename'] != 'User') {
       Get.offNamed(RouteKeys().errorNotFound);
@@ -266,5 +283,14 @@ class OvertimeDataController extends GetxController {
 
     canReqOvertime.value = employee['pegawaiLemburStatus'] is bool &&
         employee['pegawaiLemburStatus'];
+
+    Future.delayed(Duration(milliseconds: 250), () {
+      if (approvalId != null) {
+        Get.toNamed(
+            RouteKeys().overtimeApprovalDetails.replaceAll(':id', approvalId));
+      } else if (requestId != null) {
+        Get.toNamed(RouteKeys().overtimeDetails.replaceAll(':id', requestId));
+      }
+    });
   }
 }

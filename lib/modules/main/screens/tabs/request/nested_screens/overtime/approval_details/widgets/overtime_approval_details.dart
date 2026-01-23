@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/widgets/badge/badge_round_with_opts.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/card_approver_statuses.dart';
 import 'package:trustmedis_careezy/common/widgets/cards/card_with_head.dart';
 import 'package:trustmedis_careezy/common/widgets/cards/card_row_details.dart';
+import 'package:trustmedis_careezy/common/widgets/cards/models/card_approver_model.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
+import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model.dart';
 import 'package:trustmedis_careezy/features/data_list_with_date_n_category_filter/data_list_with_date_n_category_filter_vars.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/approval_details/overtime_approval_detail_controller.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/request/nested_screens/overtime/overtime_vars.dart';
@@ -83,6 +87,29 @@ class OvertimeApprovalDetails extends StatelessWidget {
         enabled: c.loading.value,
         child: Column(
           children: [
+            if (c.loading.value || c.approvalDetails.length > 1) ...[
+              CardApproverStatuses(
+                approvers: [...c.approvalDetails]
+                    .map((e) => CardApproverModel(
+                          description: e['comment'],
+                          imageUrl: e['employee']?['filePhoto']?['pathUrl'],
+                          name: (e['employee']?['pegawaiNama']) ?? 'Loading...',
+                          position: (e['employee']?['jabatan']
+                                  ?['jabatan_nama']) ??
+                              'Loading',
+                          status: e['status'] == 'APPROVED'
+                              ? CardApproverStatus.approved
+                              : e['status'] == 'REJECTED'
+                                  ? CardApproverStatus.rejected
+                                  : CardApproverStatus.pending,
+                        ))
+                    .toList(),
+                isLoading: c.loading.value,
+              ),
+              MSpacingGap(
+                level: SpacingLevel.l2,
+              ),
+            ],
             // DATA DETAILS
             CardWithHead(
               titleBgGradients: headVariantBlue,
@@ -101,7 +128,7 @@ class OvertimeApprovalDetails extends StatelessWidget {
                                       .statusRowPending) ==
                               status;
 
-                      if (isPending) return;
+                      if (isPending || c.approvalDetails.length > 1) return;
 
                       Get.bottomSheet(
                         OvertimeCommentBottomSheet(

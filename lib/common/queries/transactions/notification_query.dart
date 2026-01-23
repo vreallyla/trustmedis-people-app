@@ -48,7 +48,40 @@ abstract class NotificationQuery {
   }
   """;
 
-  static String announceDetails=r"""
+  static String listV2 = r"""
+    query NotificationMany(
+      $filter: NotificationFilter! = { isActive: { is: true } }
+      $paging: OffsetPaging! = { limit: 10 }
+      $sorting: [NotificationSort!]! = { field: id, direction: DESC }
+    ) {
+      notificationMany(sorting: $sorting, paging: $paging, filter: $filter) {
+        totalCount
+        nodes {
+          type
+          content
+          createdAt
+          createdBy
+          date
+          employeeID
+          id
+          isActive
+          readAt
+          status
+          type
+          senderEmployee {
+            pegawaiNama
+            filePhoto {
+              pathKey
+              pathUrl
+              mimeType
+            }
+          }
+        }
+      }
+    }
+  """;
+
+  static String announceDetails = r"""
   query MasterNotificationOne($id: ID!) {
     masterNotificationOne(id: $id) {
       __typename

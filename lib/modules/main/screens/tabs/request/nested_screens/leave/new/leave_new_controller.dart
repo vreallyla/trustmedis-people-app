@@ -30,6 +30,7 @@ class LeaveNewController extends GetxController {
   final gql = GraphQLHelper();
 
   final leaveBalance = 0.obs;
+  final limitBackDate = 0.obs;
 
   final formHelpers = FormHelpers(formData: {
     LeaveVars.employeeCode: TextEditingController().obs,
@@ -68,8 +69,25 @@ class LeaveNewController extends GetxController {
         formHelpers.formData[LeaveVars.startDate].value = null;
       }
     });
-    _everLeaveTypeChanges = ever(formHelpers.formData[LeaveVars.leaveId], (_) {
-      setBalances();
+    _everLeaveTypeChanges =
+        ever(formHelpers.formData[LeaveVars.leaveId], (val) {
+      if (val is List && val.isNotEmpty) {
+        final startDate = formHelpers.getDateValues(LeaveVars.startDate).value;
+        limitBackDate.value = int.parse(
+            (((val as List<ComboBoxModel>)[0].others ??
+                        {})['backdateLimitation'] ??
+                    0)
+                .toString());
+
+        if (startDate != null &&
+            startDate.isBefore(dateAddTime(
+              from: DateTime.now(),
+              days: limitBackDate.value > 0 ? -limitBackDate.value : 0,
+            ))) {
+          formHelpers.formData[LeaveVars.startDate].value = null;
+        }
+        setBalances();
+      }
     });
   }
 
@@ -114,41 +132,43 @@ class LeaveNewController extends GetxController {
     if (fetch['__typename'] != 'TotalDaysLeave') return;
 
     formHelpers.formData[LeaveVars.countDate].value = TextEditingController(
-        text:
-            '${fetch['totalDays'] is! int ? 0 : fetch['totalDays']} Hari');
+        text: '${fetch['totalDays'] is! int ? 0 : fetch['totalDays']} Hari');
   }
 
-  Future<void> setBalances() async {
-    final leaveId = formHelpers
-        .getValues(toIntKeys: [LeaveVars.leaveId])[LeaveVars.leaveId] as int;
+  void setBalances() {
+    final leaveId = formHelpers.getValues()[LeaveVars.leaveId].toString();
+
+    if (leaveId.trim().isEmpty) return;
 
     final int employeeId = authC.vars.value.employeeId ?? 0;
 
-    final fetch = await gql.run(
-      RLeaveQuery.typeDetails,
-      showQuery: true,
-      loadingKey: LoadingKeys.global,
-      variables: {
-        'id': leaveId,
-        'employeeId': employeeId,
-        'period': dateParseToYmd(DateTime.now()),
-      },
-    );
+    Future.delayed(const Duration(milliseconds: 250), () async {
+      final fetch = await gql.run(
+        RLeaveQuery.typeDetails,
+        showQuery: true,
+        loadingKey: LoadingKeys.global,
+        variables: {
+          'id': int.parse(leaveId),
+          'employeeId': employeeId,
+          'period': dateParseToYmd(DateTime.now()),
+        },
+      );
 
-    if (fetch is! Map || fetch == null || fetch.keys.isEmpty) return;
+      if (fetch is! Map || fetch == null || fetch.keys.isEmpty) return;
 
-    if (fetch['__typename'] != 'MasterLeave') return;
+      if (fetch['__typename'] != 'MasterLeave') return;
 
-    Future.delayed(const Duration(milliseconds: 250));
+      Future.delayed(const Duration(milliseconds: 250));
 
-    if (fetch['balance'] == 0) {
-      leaveBalance.value = -1;
-    } else if (fetch['employeeBalances'] is List &&
-        fetch['employeeBalances'].isNotEmpty) {
-      leaveBalance.value = fetch['employeeBalances'][0]['finalBalance'] ?? 0;
-    } else {
-      leaveBalance.value = 0;
-    }
+      if (fetch['balance'] == 0) {
+        leaveBalance.value = -1;
+      } else if (fetch['employeeBalances'] is List &&
+          fetch['employeeBalances'].isNotEmpty) {
+        leaveBalance.value = fetch['employeeBalances'][0]['finalBalance'] ?? 0;
+      } else {
+        leaveBalance.value = 0;
+      }
+    });
   }
 
   bool checkDateInputInvalid() {

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:iconify_design/iconify_design.dart';
 import 'package:trustmedis_careezy/common/constants/assets.dart';
+import 'package:trustmedis_careezy/common/utils/error_helpers.dart';
 import 'package:trustmedis_careezy/common/widgets/image_network.dart';
 import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_gap.dart';
 import 'package:trustmedis_careezy/common/widgets/spacing/m_spacing_side.dart';
@@ -27,6 +28,7 @@ class ButtonCard extends StatelessWidget {
     this.usePadding = false,
     required this.imageUrl,
     required this.title,
+    this.titleWidget,
     this.subtitle,
     this.onPressed,
     this.level = ButtonCardLevel.md,
@@ -43,6 +45,7 @@ class ButtonCard extends StatelessWidget {
   final Color imageBg;
   final Color imageColor;
   final String title;
+  final Widget? titleWidget;
   final String? subtitle;
   final ButtonCardLevel level;
   final void Function()? onPressed;
@@ -124,13 +127,14 @@ class ButtonCard extends StatelessWidget {
                       replacement: Bone.text(
                         words: Random.secure().nextInt(4) + 1,
                       ),
-                      child: MText(
-                        text: title,
-                        level: ButtonCardLevel.md == level
-                            ? MTextLevel.sm
-                            : MTextLevel.xs,
-                        isBold: true,
-                      ),
+                      child: titleWidget ??
+                          MText(
+                            text: title,
+                            level: ButtonCardLevel.md == level
+                                ? MTextLevel.sm
+                                : MTextLevel.xs,
+                            isBold: true,
+                          ),
                     ),
                     const MSpacingGap(
                       level: SpacingLevel.l0,
@@ -164,7 +168,13 @@ class ButtonCard extends StatelessWidget {
     return SizedBox(
       width: double.infinity,
       child: InkWell(
-        onTap: onPressed,
+        onTap: onPressed != null
+            ? () {
+                FocusScope.of(context).unfocus();
+
+                return onPressed!();
+              }
+            : ErrorHelpers().toComingSoon,
         child: Container(
           decoration: BoxDecoration(
               border: Border(

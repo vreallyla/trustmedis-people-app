@@ -14,7 +14,12 @@ class DispensationDataController extends GetxController {
       DataListWithDateAndCategoryFilterVars.statusRowAll.obs;
   final Rx<DateTime> groupMonthYear = DateTime.now().obs;
 
-  final tabActive = DispensationTabEnum.requester.toString().obs;
+  final params = Get.parameters;
+
+  final tabActive = ((Get.parameters['approvalId'] != null)
+          ? DispensationTabEnum.approver.toString()
+          : DispensationTabEnum.requester.toString())
+      .obs;
 
   final authC = Get.find<AuthCredentialController>();
 
@@ -30,6 +35,24 @@ class DispensationDataController extends GetxController {
       if (listCategory.value !=
           DataListWithDateAndCategoryFilterVars.statusRowAll) {
         listCategory.value = DataListWithDateAndCategoryFilterVars.statusRowAll;
+      }
+    });
+  }
+
+  @override
+  void onReady() {
+    super.onReady();
+    final approvalId = params['approvalId'];
+    final requestId = params['requestId'];
+
+    Future.delayed(Duration(milliseconds: 250), () {
+      if (approvalId != null) {
+        Get.toNamed(RouteKeys()
+            .dispensationApprovalDetails
+            .replaceAll(':id', approvalId));
+      } else if (requestId != null) {
+        Get.toNamed(
+            RouteKeys().dispensationDetails.replaceAll(':id', requestId));
       }
     });
   }
@@ -213,7 +236,6 @@ class DispensationDataController extends GetxController {
       startDayDate =
           startDayDate[0] == '0' ? startDayDate.substring(1) : startDayDate;
     }
-    
 
     return DataListWithDateAndCategoryFilterRowModel(
       title: employee['pegawaiNama'] ?? 'Pegawai tidak diketahui',

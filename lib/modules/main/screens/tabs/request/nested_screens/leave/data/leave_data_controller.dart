@@ -14,7 +14,11 @@ class LeaveDataController extends GetxController {
       DataListWithDateAndCategoryFilterVars.statusRowAll.obs;
   final Rx<DateTime> groupMonthYear = DateTime.now().obs;
 
-  final tabActive = LeaveTabEnum.requester.toString().obs;
+  final params = Get.parameters;
+
+  final tabActive = (Get.parameters['approvalId'] != null)
+      ? LeaveTabEnum.approver.toString().obs
+      : LeaveTabEnum.requester.toString().obs;
 
   final authC = Get.find<AuthCredentialController>();
 
@@ -30,6 +34,25 @@ class LeaveDataController extends GetxController {
       if (listCategory.value !=
           DataListWithDateAndCategoryFilterVars.statusRowAll) {
         listCategory.value = DataListWithDateAndCategoryFilterVars.statusRowAll;
+      }
+    });
+  }
+
+  @override
+  void onReady() {
+    super.onReady();
+    final approvalId = params['approvalId'];
+    final requestId = params['requestId'];
+
+    Future.delayed(Duration(milliseconds: 250), () {
+      if (approvalId != null) {
+        Get.toNamed(RouteKeys()
+            .leaveApprovalDetails
+            .replaceAll(':id', approvalId));
+      } else if (requestId != null) {
+        Get.toNamed(RouteKeys()
+            .leaveDetails
+            .replaceAll(':id', requestId));
       }
     });
   }

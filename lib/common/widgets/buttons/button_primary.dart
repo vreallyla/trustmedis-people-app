@@ -56,6 +56,7 @@ class ButtonPrimary extends StatelessWidget {
 
     void beforePressed() {
       if (!isDisabled && !isLoading && onPressed != null) {
+        FocusScope.of(context).unfocus();
         onPressed!();
       } else if (isLoading) {
         ToastHelpers().run(

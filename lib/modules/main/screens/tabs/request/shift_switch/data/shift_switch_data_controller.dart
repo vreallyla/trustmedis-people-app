@@ -16,9 +16,52 @@ class ShiftSwitchDataController extends GetxController {
   final Rx<DateTime> groupMonthYear = DateTime.now().obs;
 
   final authC = Get.find<AuthCredentialController>();
-  final tabActive = ShiftSwitchTabEnum.requester.toString().obs;
+
+  final params = Get.parameters;
+
+  final tabActive = (Get.parameters['approvalId'] != null)
+      ? ShiftSwitchTabEnum.approver.toString().obs
+      : ShiftSwitchTabEnum.requester.toString().obs;
 
   final gql = GraphQLHelper();
+
+  late Worker _everTabActive;
+
+  @override
+  void onInit() {
+    super.onInit();
+
+    _everTabActive = ever(tabActive, (callback) {
+      if (listCategory.value !=
+          DataListWithDateAndCategoryFilterVars.statusRowAll) {
+        listCategory.value = DataListWithDateAndCategoryFilterVars.statusRowAll;
+      }
+    });
+  }
+
+  @override
+  void onReady() {
+    super.onReady();
+    final approvalId = params['approvalId'];
+    final requestId = params['requestId'];
+
+    Future.delayed(Duration(milliseconds: 250), () {
+      if (approvalId != null) {
+        Get.toNamed(RouteKeys()
+            .shiftSwitchApprovalDetails
+            .replaceAll(':id', approvalId));
+      } else if (requestId != null) {
+        Get.toNamed(
+            RouteKeys().shiftSwitchDetails.replaceAll(':id', requestId));
+      }
+    });
+  }
+
+  @override
+  void onClose() {
+    _everTabActive.dispose();
+    super.onClose();
+  }
 
   void onUpdateListFilter(CardTransFilterValue resp) {
     listCategory.value = resp.category;
@@ -173,7 +216,6 @@ class ShiftSwitchDataController extends GetxController {
     String? status = dt['status'];
     status = DataListWithDateAndCategoryFilterVars.getStatusLabel(
         status == 'CANCELLED' ? status : row['status']);
-
 
     return DataListWithDateAndCategoryFilterRowModel(
       title: dt['pegawaiPemohon']?['pegawaiNama'] ?? "Pengaju tidak diketahui",
