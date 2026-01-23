@@ -17,22 +17,29 @@ class InputMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (helpers == null) {
+      return const SizedBox(height: 0);
+    }
+
     return Obx(
-      () => helpers == null && helpers!.getValidateMessage(childrenKey).isEmpty
-          ? const SizedBox(
-              height: 0,
-            )
-          : Column(
-              mainAxisSize: MainAxisSize.min,
-              children: helpers!
-                  .getValidateMessage(childrenKey)
-                  .map((e) => MText(
-                        text: e,
-                        level: MTextLevel.xxs,
-                        color: MColors.red.l6,
-                      ))
-                  .toList(),
-            ),
+      () {
+        // Access the observable to register the dependency
+        final _ = helpers!.validateC.validates;
+        final messages = helpers!.getValidateMessage(childrenKey);
+        
+        return messages.isEmpty
+            ? const SizedBox(height: 0)
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                children: messages
+                    .map((e) => MText(
+                          text: e,
+                          level: MTextLevel.xxs,
+                          color: MColors.red.l6,
+                        ))
+                    .toList(),
+              );
+      },
     );
   }
 }
