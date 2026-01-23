@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -35,7 +37,9 @@ class Example extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Flutter Simple Example')),
-      body: SafeArea(child: WebViewWidget(controller: controller())),
+      body: SafeArea(
+          bottom: Platform.isAndroid,
+          child: WebViewWidget(controller: controller())),
     );
   }
 }

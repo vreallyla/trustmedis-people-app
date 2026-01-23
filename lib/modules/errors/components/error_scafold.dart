@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -53,6 +55,7 @@ class ErrorScafold extends StatelessWidget {
         ),
       ),
       body: SafeArea(
+        bottom: Platform.isAndroid,
         child: Container(
           color: MColors.grey.l0,
           child: MSpacing(
@@ -64,12 +67,12 @@ class ErrorScafold extends StatelessWidget {
                 children: [
                   // IMAGE ICON
                   Image.asset(iconAssetPath),
-        
+
                   // GAP
                   const MSpacingGap(
                     level: SpacingLevel.l3,
                   ),
-        
+
                   // TITLE
                   MText(
                     text: title,
@@ -77,12 +80,12 @@ class ErrorScafold extends StatelessWidget {
                     level: MTextLevel.md,
                     isBold: true,
                   ),
-        
+
                   // GAP
                   const MSpacingGap(
                     level: SpacingLevel.l1,
                   ),
-        
+
                   // DETAIL
                   MText(
                     text: detail,
@@ -90,12 +93,12 @@ class ErrorScafold extends StatelessWidget {
                     level: MTextLevel.sm,
                     align: TextAlign.center,
                   ),
-        
+
                   // GAP
                   const MSpacingGap(
                     level: SpacingLevel.l4,
                   ),
-        
+
                   // BUTTON
                   ButtonPrimary(
                     textButton: textButton!,
@@ -104,7 +107,7 @@ class ErrorScafold extends StatelessWidget {
                       if (onButtonPressed == null) {
                         return Get.back();
                       }
-        
+
                       onButtonPressed!();
                     },
                     width: double.infinity,
