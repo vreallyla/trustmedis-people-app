@@ -4,7 +4,6 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/constants/assets.dart';
-import 'package:trustmedis_careezy/common/constants/config.dart';
 import 'package:trustmedis_careezy/common/constants/keys.dart';
 import 'package:trustmedis_careezy/common/constants/loading_keys.dart';
 import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
@@ -268,7 +267,7 @@ class CardAttendanceController extends GetxController {
     final getLoc = await loc.determinePosition(withLoading: withLoading);
 
     // except if you need to check if the location is mocked
-    if (getLoc.isMock && F.appFlavor!= Flavor.production) {
+    if (getLoc.isMock && F.appFlavor == Flavor.production) {
       if (isOpened) {
         Get.back();
       }
@@ -283,7 +282,7 @@ class CardAttendanceController extends GetxController {
     }
 
     // except if device is rooted or developer mode is enabled
-    if (F.appFlavor!= Flavor.production &&
+    if (F.appFlavor == Flavor.production &&
         (await DeviceSecurity.isDeveloperModeEnabled() ||
             await DeviceSecurity.isDeviceRooted())) {
       if (isOpened) {
