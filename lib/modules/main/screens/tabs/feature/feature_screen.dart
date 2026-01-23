@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:trustmedis_careezy/common/widgets/cards/card_no_data.dart';
 
@@ -6,8 +8,9 @@ class FeatureScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: SafeArea(
+        bottom: Platform.isAndroid,
         child: Center(
           child: CardNoData(
             message: 'still on progress',
