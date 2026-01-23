@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -56,9 +58,13 @@ class MainScreenState extends State<MainScreen> {
         backgroundColor: MColors.grey.l1,
         body: SafeArea(
           top: false,
+          bottom: Platform.isAndroid,
           child: Obx(() => controller.widgetContent()),
         ),
-        bottomNavigationBar: SafeArea(child: const MainMenuBar()),
+        bottomNavigationBar: SafeArea(
+          bottom: Platform.isAndroid,
+          child: const MainMenuBar(),
+        ),
       ),
     );
   }
