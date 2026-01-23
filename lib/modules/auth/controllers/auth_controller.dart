@@ -160,6 +160,19 @@ class AuthController extends GetxController {
               }
       };
 
+        await Sentry.configureScope((scope) {
+          scope.setUser(SentryUser(
+            id: null,
+            name: null,
+            email: email.value,
+            data: {
+              'Branch': branchCode,
+              'Url Endpoint': dotenv.env['GRAPHQL_URL'] ?? '',
+            },
+            ipAddress: "{{auto}}",
+          ));
+        });
+
       ///  use graphql utils
       /// -> send login req.
       final fetch = await gql.run(
