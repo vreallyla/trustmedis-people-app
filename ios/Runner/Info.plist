@@ -2,8 +2,6 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>We need access to save images/videos to your Photo Library.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
@@ -47,6 +45,8 @@
 	<string>Kami memerlukan lokasi Anda untuk verifikasi presensi.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Post videos to profile</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>We need access to save images/videos to your Photo Library.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Kami memerlukan akses galeri untuk memilih foto.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
