@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
@@ -41,6 +43,7 @@ class TnCScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: MColors.blueIHC.l4,
       body: SafeArea(
+        bottom: Platform.isAndroid,
         child: Container(
           color: Colors.white,
           child: Column(
