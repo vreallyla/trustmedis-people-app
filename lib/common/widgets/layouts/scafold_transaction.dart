@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -63,6 +65,7 @@ class ScaffoldTransaction extends StatelessWidget {
           ),
         ),
         body: SafeArea(
+          bottom: Platform.isAndroid,
           child: Column(
             children: [
               // START TITLE SECTION ---------------------------------------------

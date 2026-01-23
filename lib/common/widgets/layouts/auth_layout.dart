@@ -1,5 +1,6 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/constants/assets.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/header_logo.dart';
@@ -9,7 +10,6 @@ import 'package:trustmedis_careezy/common/widgets/spacing/models/m_spacing_model
 import 'package:trustmedis_careezy/common/widgets/typography/m_text.dart';
 import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model.dart';
 import 'package:trustmedis_careezy/common/widgets/typography/models/typography_model.dart';
-import 'package:trustmedis_careezy/styles/m_colors.dart';
 
 class AuthLayout extends StatelessWidget {
   const AuthLayout({
@@ -46,6 +46,7 @@ class AuthLayout extends StatelessWidget {
       backgroundColor: Colors.white,
       body: SafeArea(
         top: false,
+        bottom: Platform.isAndroid,
         child: SizedBox(
           child: Column(
             children: [

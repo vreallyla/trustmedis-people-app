@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/constants/assets.dart';
@@ -27,6 +29,7 @@ class ButtomSheetCavas extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
+      bottom: Platform.isAndroid,
       child: Container(
         height: 68 + (height ?? Get.height / 2),
         decoration: const BoxDecoration(

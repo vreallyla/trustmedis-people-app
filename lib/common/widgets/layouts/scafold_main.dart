@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -58,6 +60,7 @@ class ScafoldMain extends StatelessWidget {
         ),
       ),
       body: SafeArea(
+        bottom: Platform.isAndroid,
         child: Column(
           children: [
             header ?? const SizedBox(),

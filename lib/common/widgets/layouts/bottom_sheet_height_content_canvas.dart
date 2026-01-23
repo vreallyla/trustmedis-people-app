@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/constants/assets.dart';
@@ -29,6 +31,7 @@ class XBottomSheetHeightCotentCanvas extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
+      bottom: Platform.isAndroid,
       child: Container(
         // No fixed height here — let content define it
         decoration: const BoxDecoration(
@@ -87,7 +90,8 @@ class XBottomSheetHeightCotentCanvas extends StatelessWidget {
                       // only scroll when allowed
                       padding: withoutPadding
                           ? EdgeInsets.zero
-                          : const EdgeInsets.all(0), // keep spacing via MSpacing
+                          : const EdgeInsets.all(
+                              0), // keep spacing via MSpacing
                       child: withoutPadding
                           ? child
                           : MSpacing(level: SpacingLevel.l2, child: child),

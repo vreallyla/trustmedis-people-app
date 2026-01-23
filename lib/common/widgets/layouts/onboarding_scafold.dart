@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:trustmedis_careezy/styles/text.dart';
 import 'package:trustmedis_careezy/common/widgets/buttons/button_primary.dart';
@@ -23,6 +25,7 @@ class OnboardingScafold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
+        bottom: Platform.isAndroid,
         child: Column(
           children: <Widget>[
             Stack(
