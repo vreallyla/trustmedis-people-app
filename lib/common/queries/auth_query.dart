@@ -56,7 +56,7 @@ abstract class AuthQuery {
       $email: String!
       $password: String!
       $otp: String!
-      $fcm: UserFcmCreateInput!
+      $fcm: UserFcmCreateInput
     ) {
       loginByEmailAndOtp(
         fcm: $fcm
