@@ -23,6 +23,7 @@ import 'package:trustmedis_careezy/common/widgets/typography/models/m_text_model
 import 'package:trustmedis_careezy/features/card_attendance/models/attend_model.dart';
 import 'package:trustmedis_careezy/features/card_attendance/widgets/location_bottom_sheet.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:trustmedis_careezy/flavors.dart';
 
 // test
 class CardAttendanceController extends GetxController {
@@ -267,7 +268,7 @@ class CardAttendanceController extends GetxController {
     final getLoc = await loc.determinePosition(withLoading: withLoading);
 
     // except if you need to check if the location is mocked
-    if (getLoc.isMock) {
+    if (getLoc.isMock && F.appFlavor!= Flavor.production) {
       if (isOpened) {
         Get.back();
       }
@@ -282,7 +283,7 @@ class CardAttendanceController extends GetxController {
     }
 
     // except if device is rooted or developer mode is enabled
-    if (!Config.isDev &&
+    if (F.appFlavor!= Flavor.production &&
         (await DeviceSecurity.isDeveloperModeEnabled() ||
             await DeviceSecurity.isDeviceRooted())) {
       if (isOpened) {
