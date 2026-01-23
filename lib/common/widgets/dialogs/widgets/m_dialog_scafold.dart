@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/widgets/dialogs/m_dialog_vars.dart';
@@ -31,6 +33,7 @@ class MDialogScafold extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: SafeArea(
+          bottom: Platform.isAndroid,
           child: Stack(
             children: [
               GestureDetector(
