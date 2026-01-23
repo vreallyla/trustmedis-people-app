@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/modules/main/screens/tabs/profile/profile_controller.dart';
@@ -15,6 +17,7 @@ class ProfileScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
+        bottom: Platform.isAndroid,
         child: RefreshIndicator(
           onRefresh: () async {
             await controller.getProfiles();
