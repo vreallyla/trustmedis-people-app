@@ -8,10 +8,10 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:graphql/client.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:salesiq_mobilisten/salesiq_mobilisten.dart';
 // TODO: ENABLE WHEN USING IOS ZOHO SALESIQ SDK
 // import 'package:salesiq_mobilisten/salesiq_mobilisten.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:trustmedis_careezy/common/constants/config.dart';
 
 import 'package:trustmedis_careezy/common/controllers/storage_controller.dart';
 import 'package:trustmedis_careezy/common/utils/fcm_helpers.dart';
@@ -43,37 +43,41 @@ FutureOr<void> main() async {
 
   // init env
   await dotenv.load(fileName: F.envFilename);
-  print('Loaded env: ${F.envFilename}');
-  print('Loaded env: $appFlavor');
+  if (Config.isDev) {
+    print('Loaded env: ${F.envFilename}');
+    print('Loaded env: $appFlavor');
+  }
 
   final info = await PackageInfo.fromPlatform();
 
   // iOS: info.packageName == CFBundleIdentifier
   // Android: info.packageName == applicationId
-  print('App name: ${info.appName}');
-  print('Package/BUNDLE ID: ${info.packageName}');
-  print('Version: ${info.version} (${info.buildNumber})');
+  if (Config.isDev) {
+    print('App name: ${info.appName}');
+    print('Package/BUNDLE ID: ${info.packageName}');
+    print('Version: ${info.version} (${info.buildNumber})');
+  }
 
   // init: localstorage
   await GetStorage.init();
 
-  try{
-
-  // SalesIQ Mobilisten init
-  if (dotenv.env['ZOHO_SALESIQ_APP_KEY'] != null &&
-      dotenv.env['ZOHO_SALESIQ_ACCESS_KEY'] != null) {
-    final SalesIQConfiguration configuration = SalesIQConfiguration(
-      appKey: dotenv.env['ZOHO_SALESIQ_APP_KEY']!,
-      accessKey: dotenv.env['ZOHO_SALESIQ_ACCESS_KEY']!,
-    );
-    await ZohoSalesIQ.initialize(configuration);
-    ZohoSalesIQ.launcher.show(VisibilityMode.never);
-  }
-  }catch(e){
-    print('SalesIQ init error: ${dotenv.env['ZOHO_SALESIQ_APP_KEY']}');
-    print('SalesIQ init error: $e');
-  }
-
+// TODO:: ENABLE WHEN USING IOS ZOHO SALESIQ SDK
+  // try {
+  //   // SalesIQ Mobilisten init
+  //   if (F.appFlavor == Flavor.production &&
+  //       dotenv.env['ZOHO_SALESIQ_APP_KEY'] != null &&
+  //       dotenv.env['ZOHO_SALESIQ_ACCESS_KEY'] != null) {
+  //     final SalesIQConfiguration configuration = SalesIQConfiguration(
+  //       appKey: dotenv.env['ZOHO_SALESIQ_APP_KEY']!,
+  //       accessKey: dotenv.env['ZOHO_SALESIQ_ACCESS_KEY']!,
+  //     );
+  //     await ZohoSalesIQ.initialize(configuration);
+  //     ZohoSalesIQ.launcher.show(VisibilityMode.never);
+  //   }
+  // } catch (e) {
+  //   print('SalesIQ init error: ${dotenv.env['ZOHO_SALESIQ_APP_KEY']}');
+  //   print('SalesIQ init error: $e');
+  // }
 
   // Inisialisasi data zona waktu
   tz.initializeTimeZones();
@@ -94,24 +98,6 @@ FutureOr<void> main() async {
   }
   await FcmHelpers().initToken();
   FcmHelpers().onInit();
-
-  await SentryFlutter.init(
-    (options) {
-      options.dsn = dotenv.env['SENTRY_DSN'];
-      // Set tracesSampleRate to 1.0 to capture 100% of transactions for tracing.
-      // We recommend adjusting this value in production.
-      options.tracesSampleRate = 0.1;
-      // The sampling rate for profiling is relative to tracesSampleRate
-      // Setting to 1.0 will profile 100% of sampled transactions:
-      options.profilesSampleRate = 0.1;
-    },
-    appRunner: () {
-      // Initialize the locale data
-      initializeDateFormatting('id_ID', null).then((_) {
-        runApp(const App());
-      });
-    },
-  );
 
   await SentryFlutter.init(
     (options) {
@@ -215,7 +201,7 @@ FutureOr<void> main() async {
 
         // ----------- Decision -----------
 
-        if (shouldIgnore) {
+        if (shouldIgnore && F.appFlavor == Flavor.production) {
           // Do not send known or harmless errors
           return null;
         }
@@ -232,5 +218,5 @@ FutureOr<void> main() async {
     },
   );
 
-  runApp(const App());
+  // runApp(const App());
 }
