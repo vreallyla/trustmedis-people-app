@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:trustmedis_careezy/common/constants/routes_keys.dart';
@@ -98,6 +100,7 @@ class ProfileDetailScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
+        bottom: Platform.isAndroid,
         child: RefreshIndicator(
           onRefresh: c.onLoad,
           child: SingleChildScrollView(
