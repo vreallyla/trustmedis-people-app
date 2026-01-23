@@ -4,6 +4,7 @@ import 'package:iconify_design/iconify_design.dart';
 import 'package:intl/intl.dart';
 import 'package:trustmedis_careezy/common/constants/assets.dart';
 import 'package:trustmedis_careezy/common/controllers/auth_global_controller.dart';
+import 'package:trustmedis_careezy/common/utils/log.dart';
 import 'package:trustmedis_careezy/common/widgets/buttons/button_primary.dart';
 import 'package:trustmedis_careezy/common/widgets/icons/m_icon_circle.dart';
 import 'package:trustmedis_careezy/common/widgets/layouts/bottom_sheet_canvas.dart';
@@ -33,6 +34,15 @@ class LocationBottomSheet extends StatefulWidget {
 class _LocationBottomSheetState extends State<LocationBottomSheet> {
   final authC = Get.find<AuthCredentialController>();
   final c = Get.find<CardAttendanceController>();
+  late final String mapUrl;
+
+  @override
+  void initState() {
+    super.initState();
+    // Generate URL once during initialization
+    mapUrl = 'https://hcm-dev.trustmedis.net/map?lat=${(c.attendData.value.lat ?? 0).toString()}&lng=${(c.attendData.value.long ?? 0).toString()}&token=${authC.vars.value.token}';
+    Logger().info('Build LocationBottomSheet: $mapUrl');
+  }
 
   void onProgress(int progress) {
     // Logger().info({
@@ -80,8 +90,7 @@ class _LocationBottomSheetState extends State<LocationBottomSheet> {
                   children: [
                     WebView(
                       onProgress: onProgress,
-                      url:
-                          'https://hcm-dev.trustmedis.net/map?lat=${(c.attendData.value.lat ?? 0).toString()}&lng=${(c.attendData.value.long ?? 0).toString()}&token=${authC.vars.value.token}',
+                      url: mapUrl,
                     ),
                     if (!c.loadingMap.value)
                       Padding(
