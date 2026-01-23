@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:trustmedis_careezy/common/utils/log.dart';
 
@@ -6,6 +8,7 @@ class DeviceSecurity {
 
   // Cek apakah Developer Mode aktif
   static Future<bool> isDeveloperModeEnabled() async {
+    if (Platform.isIOS) return false;
     try {
       final bool isDevMode = await _channel.invokeMethod('isDeveloperMode');
       return isDevMode;
@@ -17,6 +20,7 @@ class DeviceSecurity {
 
   // Cek apakah perangkat dalam kondisi root
   static Future<bool> isDeviceRooted() async {
+    if (Platform.isIOS) return false;
     try {
       final bool isRooted = await _channel.invokeMethod('isDeviceRooted');
       return isRooted;
