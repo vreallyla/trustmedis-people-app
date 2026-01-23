@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -160,6 +161,7 @@ class _InputComboBoxDialogState extends State<InputComboBoxDialog> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: SafeArea(
+        bottom: Platform.isAndroid,
         child: Stack(
           children: [
             GestureDetector(
