@@ -5,10 +5,11 @@ flutter_launcher_icons:
 
   # (opsional) fallback untuk build tanpa flavor
   image_path: assets/cirql-logo.png
+  remove_alpha_ios: true
 
   flavors:
     development:
-      image_path: assets/cirql-logo-dev.png
+      image_path: assets/cirql-logo.png
       # adaptive_icon_background: "#093B70"   # optional
       # adaptive_icon_foreground: assets/fg-dev.png
     staging:
