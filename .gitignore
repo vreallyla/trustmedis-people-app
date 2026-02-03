@@ -65,3 +65,12 @@ lib/graphql/schema.graphql.dart
 
 firebase.json
 lib/firebase_options*.dart
+
+# ios
+**/*.p8
+**/*.p12
+**/*.mobileprovision
+**/*.cer
+**/*.pem
+**/*.key
+**/*.csr
