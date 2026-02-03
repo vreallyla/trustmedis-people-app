@@ -1,8 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import 'package:trustmedis_careezy/common/constants/assets.dart';
 import 'package:trustmedis_careezy/common/constants/keys.dart';
@@ -31,6 +33,7 @@ import 'package:trustmedis_careezy/common/utils/device_info_helpers.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:http/http.dart' as http;
+import 'package:trustmedis_careezy/flavors.dart';
 
 class AuthController extends GetxController {
   final onboardingCarouselIndex = 0.obs;
@@ -42,6 +45,8 @@ class AuthController extends GetxController {
   final isOtpSubmitActive = true.obs;
   final isLoadedTnC = false.obs;
   final isRedirectToTnCPage = false.obs;
+
+  final debug = ''.obs;
 
   final otpDurationInMinutes = 0.obs;
 
@@ -146,32 +151,44 @@ class AuthController extends GetxController {
 
       final tokenFcm = StorageController().getFcmCredentials();
 
-      // graphql vars
-      final vars = {
+      // graphql vars - only include FCM data if token is available
+      final Map<String, dynamic> vars = {
         'email': email.value,
         'password': password.value,
         'otp': otpValue.value.text,
-        'fcm': tokenFcm == null
-            ? null
-            : {
-                "deviceId": StorageController().getDeviceId(),
-                "token": tokenFcm,
-                "deviceInfo": await DeviceInfo.deviceName(),
-              }
       };
 
-        await Sentry.configureScope((scope) {
-          scope.setUser(SentryUser(
-            id: null,
-            name: null,
-            email: email.value,
-            data: {
-              'Branch': branchCode,
-              'Url Endpoint': dotenv.env['GRAPHQL_URL'] ?? '',
-            },
-            ipAddress: "{{auto}}",
-          ));
-        });
+      // Only add FCM data if token is available
+      if (tokenFcm != null) {
+        try {
+          vars['fcm'] = {
+            "deviceId": StorageController().getDeviceId(),
+            "token": tokenFcm,
+            "deviceInfo": await DeviceInfo.deviceName(),
+          };
+          Logger().info('FCM token included in login request');
+        } catch (e) {
+          Logger().error('Error adding FCM data: $e');
+          // Continue without FCM data
+        }
+      } else {
+        Logger().info(
+            'FCM token not available - login without notification support');
+      }
+
+      await Sentry.configureScope((scope) {
+        scope.setUser(SentryUser(
+          id: null,
+          name: null,
+          email: email.value,
+          data: {
+            'Branch': branchCode,
+            'Url Endpoint': dotenv.env['GRAPHQL_URL'] ?? '',
+            'FCM Available': (tokenFcm != null).toString(),
+          },
+          ipAddress: "{{auto}}",
+        ));
+      });
 
       ///  use graphql utils
       /// -> send login req.
@@ -284,6 +301,8 @@ class AuthController extends GetxController {
       // todo:: show error dialog
       Logger().error({"error": e, "line": i, 'a': e.runtimeType, 'v': e is Map},
           title: 'login submit');
+
+      await Sentry.captureException(e, stackTrace: i);
 
       DialogHelpers().run(
         DialogMessageModel(
