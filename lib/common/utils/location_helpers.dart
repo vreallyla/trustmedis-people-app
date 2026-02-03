@@ -1,5 +1,6 @@
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:trustmedis_careezy/common/controllers/dialog_message_controller.dart';
 import 'package:trustmedis_careezy/common/controllers/loading_controller.dart';
 import 'package:trustmedis_careezy/common/models/dialog_message_model.dart';
@@ -19,7 +20,7 @@ class LocationHelpers {
 
   Future<LocationModel> determinePosition({bool withLoading = true}) async {
     bool serviceEnabled;
-    LocationPermission permission;
+    PermissionStatus permission;
 
 // open loading global
     if (withLoading) loadingC.globalTrue();
@@ -36,10 +37,14 @@ class LocationHelpers {
       error = ('Lokasi GPS mati. harap nyalakan GPS');
     }
 
-    permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) {
+    // Check permission status
+    permission = await Permission.locationWhenInUse.status;
+
+    if (permission.isDenied) {
+      // Request permission
+      permission = await Permission.locationWhenInUse.request();
+
+      if (permission.isDenied) {
         // Permissions are denied, next time you could try
         // requesting permissions again (this is also where
         // Android's shouldShowRequestPermissionRationale
@@ -49,7 +54,7 @@ class LocationHelpers {
       }
     }
 
-    if (permission == LocationPermission.deniedForever) {
+    if (permission.isPermanentlyDenied) {
       // Permissions are denied forever, handle appropriately.
       error =
           ('Akses Lokasi tidak bisa diakses secara permanent, buka pengaturan aplikasi untuk memberikan akses lokasi.');
