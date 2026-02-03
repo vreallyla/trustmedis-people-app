@@ -42,7 +42,9 @@ class LeaveReqDetailScreen extends StatelessWidget {
           final kDesc = c.details[LeaveVars.description];
           final kComment = c.details[LeaveVars.status] == 'CANCELLED'
               ? c.details[LeaveVars.cancellationReason]
-              : c.details[LeaveVars.comment];
+              : (c.details['approvals'] ?? []).isNotEmpty
+                  ? (c.details['approvals'] as List)[0][LeaveVars.comment]
+                  : c.details[LeaveVars.comment];
 
           return LeaveDetails(
               isLoading: c.loading.value,
