@@ -75,3 +75,4 @@ lib/firebase_options*.dart
 **/*.key
 **/*.csr
 ios/**/GoogleService-Info.plist
+ios/**/GoogleService-Info.plist
