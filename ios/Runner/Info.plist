@@ -26,46 +26,45 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSExceptionDomains</key>
-		<dict>
-			<key>example-internal.com</key>
-			<dict>
-				<key>NSIncludesSubdomains</key>
-				<true/>
-			</dict>
-		</dict>
-	</dict>
+
+	<!-- Privacy - Purpose Strings (HRIS) -->
 	<key>NSCameraUsageDescription</key>
-	<string>Kami memerlukan kamera untuk mengambil foto.</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Kami memerlukan lokasi untuk mendukung fitur aplikasi (mis. presensi) saat digunakan.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Kami memerlukan lokasi Anda untuk verifikasi presensi.</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>Post videos to profile</string>
-	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>We need access to save images/videos to your Photo Library.</string>
+	<string>Kami memerlukan akses kamera untuk mengambil foto yang akan diunggah ke aplikasi, misalnya untuk mengganti foto profil atau mengambil foto dokumen pendukung pengajuan cuti/izin (contoh: surat dokter).</string>
+
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Kami memerlukan akses galeri untuk memilih foto.</string>
+	<string>Kami memerlukan akses Foto untuk memilih gambar dari galeri, misalnya untuk mengunggah foto profil atau memilih dokumen pendukung pengajuan cuti/izin.</string>
+
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Kami memerlukan izin untuk menyimpan file dari aplikasi ke galeri, misalnya menyimpan gambar/bukti pengajuan atau lampiran yang Anda unduh.</string>
+
+	<!-- Location: gunakan "When In Use" untuk verifikasi presensi -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Kami memerlukan akses lokasi saat aplikasi digunakan untuk verifikasi presensi, misalnya mencocokkan lokasi Anda dengan titik lokasi kantor saat check-in/check-out.</string>
+
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Kami memerlukan akses lokasi untuk verifikasi presensi. Lokasi hanya digunakan saat Anda memakai aplikasi (contoh: saat check-in/check-out) dan tidak digunakan untuk pelacakan lokasi terus-menerus di latar belakang.</string>	
+
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
 		<string>remote-notification</string>
 	</array>
+
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
+
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
