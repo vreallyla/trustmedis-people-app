@@ -25,7 +25,7 @@ abstract class DeviceInfo {
       final iosDeviceInfo = await deviceInfo.iosInfo;
       return (iosDeviceInfo.identifierForVendor ?? '') +
           StringHelpers.generateRandomString(Random().nextInt(16 - 8 + 1));
-      ;
+      
     } else if (Platform.isAndroid) {
       final androidDeviceInfo = await deviceInfo.androidInfo;
 
