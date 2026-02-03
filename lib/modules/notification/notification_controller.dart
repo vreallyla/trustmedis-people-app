@@ -607,12 +607,16 @@ class NotificationController extends GetxController {
                 date: DateTime.parse(data['date']).toLocal());
           } else {
             onDirect = () async {
-              final routeBase =
+              String routeBase =
                   (ref['navigate_to'] ?? '').split('/').sublist(0, 2).join('/');
               Logger().info([
                 'on redirect to ${ref['navigate_to']} with id ${ref['data']['id']}',
                 routeBase,
               ], title: 'notification redirect');
+
+              if (routeBase[routeBase.length - 1] == '/') {
+                routeBase = routeBase.substring(0, routeBase.length - 1);
+              }
 
               Get.toNamed(
                 routeBase,
@@ -706,7 +710,12 @@ class NotificationController extends GetxController {
                   : NotificationEnum.leaveApproval);
 
           onDirect = () async {
-            final routeBase = (ref['navigate_to'] ?? '').split(':id')[0];
+            String routeBase =
+                (ref['navigate_to'] ?? '').split('/').sublist(0, 2).join('/');
+
+            if (routeBase[routeBase.length - 1] == '/') {
+              routeBase = routeBase.substring(0, routeBase.length - 1);
+            }
             final routeWithId = (ref['navigate_to'] ?? '')
                 .replaceAll(':id', '${ref['data']?['id']}');
             Get.toNamed(routeBase);
